@@ -673,6 +673,51 @@ img,video,canvas,svg{max-width:100%}
   #mcPrintArea *{visibility:visible!important}
   @page{margin:12mm}
 }
+
+/* ===== Muse Arch stories + alignment fix (27 Dec 2026) ===== */
+.story-arch{position:relative;margin:2px 0 20px;padding:54px 10px 14px;border-radius:30px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface));
+  border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.story-arch::before{content:"";position:absolute;left:50%;top:16px;transform:translateX(-50%);
+  width:min(300px,72%);height:118px;border:2px solid color-mix(in srgb,#c9a35c 75%,transparent);
+  border-bottom:0;border-radius:170px 170px 0 0;pointer-events:none}
+.arch-muse{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:52px;height:52px;
+  border-radius:50%;background:linear-gradient(135deg,#0e7c66,#14919b);border:3px solid var(--surface);
+  box-shadow:0 10px 22px -8px rgba(14,124,102,.65);z-index:2}
+.arch-eye{position:absolute;top:20px;width:6px;height:9px;border-radius:99px;background:#fff}
+.arch-eye:first-child{left:15px}.arch-eye:nth-child(2){right:15px}
+.arch-smile{position:absolute;left:50%;top:27px;transform:translateX(-50%);width:18px;height:10px;
+  border:2.5px solid #fff;border-top:0;border-left-color:transparent;border-right-color:transparent;
+  border-radius:0 0 99px 99px}
+.arch-caption{position:relative;z-index:1;text-align:center;margin:16px 0 12px;font-size:11px;
+  font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.story-arch .stories{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding:4px 2px 2px;justify-content:flex-start;align-items:flex-start}
+.story-arch .stories::-webkit-scrollbar{display:none}
+.story-arch .story{position:relative;flex:0 0 72px;width:72px;text-align:center}
+.story-arch .story .ring{display:block;width:64px;height:64px;margin:0 auto}
+.story-arch .story>span:not(.ring):not(.live-pill){display:block;margin-top:7px;font-size:11.5px;
+  font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-arch .story small{display:block;margin-top:2px;font-size:10.5px;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-arch .story .live-pill{position:absolute;top:54px;left:50%;transform:translateX(-50%);
+  margin:0;z-index:3;white-space:nowrap}
+@media(min-width:861px){.story-arch .stories{justify-content:center}}
+/* Home blocks: one rhythm, nothing drifting */
+.feed-head{margin:0 0 16px}
+.pathway-card,.cv-card{margin:0 0 16px}
+.pathway-routes{display:flex;flex-wrap:wrap;gap:8px}
+.pathway-actions{display:flex;gap:10px;flex-wrap:wrap}
+.pathway-actions .btn{flex:1 1 180px;justify-content:center}
+.cv-card>div:last-child{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.cv-card>div:last-child .btn{flex:1 1 160px;justify-content:center}
+.chip-row{align-items:center}
+.composer{align-items:center}
+/* Bottom bar: 4 tabs + centre Create, equal assignment */
+.bottomnav{align-items:stretch}
+.bottomnav button[data-nav]{flex:1 1 0;min-width:0}
+.bottomnav .nav-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bottomnav .create-fab{align-self:center;flex:0 0 52px}
 </style>
 </head>
 <body>
@@ -707,8 +752,13 @@ img,video,canvas,svg{max-width:100%}
       <section class="view" id="view-home">
         <div class="home-grid">
           <div class="feed-col">
+            <div class="story-arch">
+              <div class="arch-muse" aria-hidden="true"><span class="arch-eye"></span><span class="arch-eye"></span><span class="arch-smile"></span></div>
+              <p class="arch-caption">Today in ilm.</p>
+              <div class="stories" id="stories"></div>
+            </div>
             <div class="feed-head">
-              <p class="live-label"><span></span>Real openings • Checked 21 Dec 2026</p>
+              <p class="live-label"><span></span>Real openings • Checked 27 Dec 2026</p>
               <h1>Kerala alerts, <em>without the noise</em></h1>
               <p>Arabic & Islamic Studies first, then urgent Kerala programme and job deadlines.</p>
               <div class="safety-note">Always confirm on official site • Never pay anyone for a job</div>
@@ -726,7 +776,6 @@ img,video,canvas,svg{max-width:100%}
               <p class="cv-privacy">Your CV is read on your device only. It is not sent or stored.</p></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" data-cv-open>Upload CV</button><button class="btn ghost" data-cv-create>Create My CV</button></div>
             </div>
-            <div class="stories" id="stories"></div>
             <div class="chip-row" id="feedChips"></div>
             <button class="composer" data-create>
               <span class="avatar sm" style="background:linear-gradient(135deg,#0e7c66,#14919b)">You</span>
@@ -1427,7 +1476,7 @@ function renderNav(){
       return '<button data-nav="'+n.id+'" class="'+(state.view===n.id?"active":"")+'">'+icon(n.icon)+esc(n.label)+(n.dot?'<span class="dot">'+esc(n.dot)+'</span>':"")+"</button>";
     }).join("") +
     '<button data-notify>'+icon("bell")+'Notifications'+(notifications.some(function(n){return n.unread;})?'<span class="dot">'+notifications.filter(function(n){return n.unread;}).length+"</span>":"")+"</button>";
-  var mobile = [NAV[0], NAV[1], null, NAV[2], NAV[3], NAV[4]];
+  var mobile = [NAV[0], NAV[1], null, NAV[2], NAV[3]]; /* Profile/You stays top-right only */
   $("#bottomNav").innerHTML = mobile.map(function(n){
     if(!n) return '<button class="create-fab" data-create aria-label="Create post" title="Create">'+icon("plus")+"</button>";
     var inner = n.id==="profile"
@@ -3009,7 +3058,7 @@ loadExternalData(false);
   if(!nav)return;
   var dragging=false,moved=false,startX=0,currentBtn=null,suppressClick=false;
 
-  function buttons(){return Array.prototype.slice.call(nav.querySelectorAll("button"));}
+  function buttons(){return Array.prototype.slice.call(nav.querySelectorAll("button[data-nav]"));}
   function ensurePill(){
     var pill=nav.querySelector(".nav-pill");
     if(!pill){pill=document.createElement("span");pill.className="nav-pill";pill.setAttribute("aria-hidden","true");nav.insertBefore(pill,nav.firstChild);}
@@ -3027,12 +3076,12 @@ loadExternalData(false);
     var tip=nav.querySelector(".nav-tip");
     if(tip){tip.style.left=(x+w/2)+"px";tip.textContent=btn.getAttribute("aria-label")||"";}
   }
-  function snapToActive(){placePill(nav.querySelector("button.active")||buttons()[0]);}
+  function snapToActive(){var a=nav.querySelector("button.active");var pill=ensurePill();pill.style.opacity=a?"1":"0";if(a)placePill(a);}
   function btnAtX(clientX){
     var bs=buttons();if(!bs.length)return null;
-    for(var i=0;i<bs.length;i++){var r=bs[i].getBoundingClientRect();if(clientX>=r.left&&clientX<=r.right)return bs[i];}
-    var first=bs[0].getBoundingClientRect(),last=bs[bs.length-1].getBoundingClientRect();
-    return clientX<first.left?bs[0]:bs[bs.length-1];
+    var best=bs[0],bestD=1e9;
+    for(var i=0;i<bs.length;i++){var r=bs[i].getBoundingClientRect();var d=clientX<r.left?r.left-clientX:(clientX>r.right?clientX-r.right:0);if(d<bestD){bestD=d;best=bs[i];}}
+    return best; /* nearest real tab — centre Create is tap-only */
   }
   function activate(btn){
     if(!btn||btn===currentBtn)return;
@@ -3054,6 +3103,7 @@ loadExternalData(false);
 
   nav.addEventListener("pointerdown",function(e){
     if(e.pointerType==="mouse"&&e.button!==0)return;
+    if(e.target.closest&&e.target.closest(".create-fab"))return;
     dragging=true;moved=false;startX=e.clientX;currentBtn=null;
     try{nav.setPointerCapture(e.pointerId);}catch(err){}
     nav.classList.add("dragging");
