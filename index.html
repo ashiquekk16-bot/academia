@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="ilm. — Kerala's academic home. Real programmes, jobs and study alerts for students, Arabic &amp; Islamic Studies first.">
-<meta name="theme-color" content="#0e7c66">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0e12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -589,7 +590,7 @@ button:active{transform:scale(.97)}
   .pathway-card,.cv-card{border-radius:24px}
 }
 /* install banner */
-.install-banner{position:fixed;z-index:90;left:50%;transform:translate(-50%,140%);bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:22px;box-shadow:var(--shadow-lg);padding:12px 12px 12px 14px;transition:transform .45s cubic-bezier(.32,.72,.24,1)}
+.install-banner{position:fixed;z-index:90;left:50%;transform:translate(-50%,140%);bottom:calc(104px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:22px;box-shadow:var(--shadow-lg);padding:12px 12px 12px 14px;transition:transform .45s cubic-bezier(.32,.72,.24,1)}
 .install-banner.on{transform:translate(-50%,0)}
 .install-banner img{width:46px;height:46px;border-radius:13px;flex:0 0 auto}
 .install-banner .ib-copy{flex:1;min-width:0}
@@ -2732,22 +2733,51 @@ loadExternalData(false);
   }
   var banner=document.getElementById("installBanner"),btn=document.getElementById("installBtn"),
       hint=document.getElementById("installHint"),deferred=null;
-  var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-  var dismissed=false;try{dismissed=localStorage.getItem("ilm-install-dismissed")==="1";}catch(e){}
-  if(standalone||dismissed)return;
+  function isStandalone(){
+    return window.matchMedia("(display-mode: standalone)").matches
+      ||window.matchMedia("(display-mode: fullscreen)").matches
+      ||window.matchMedia("(display-mode: minimal-ui)").matches
+      ||window.navigator.standalone===true
+      ||document.referrer.indexOf("android-app://")===0;
+  }
+  function rememberInstalled(){try{localStorage.setItem("ilm-installed","1");localStorage.setItem("ilm-install-dismissed","1");}catch(e){}}
+  function hideForever(){banner.classList.remove("on");banner.style.display="none";rememberInstalled();}
+  var dismissed=false,installed=false;
+  try{dismissed=localStorage.getItem("ilm-install-dismissed")==="1";installed=localStorage.getItem("ilm-installed")==="1";}catch(e){}
+  if(isStandalone()||installed){hideForever();return;}
+  if(dismissed){banner.style.display="none";return;}
+  // If the app is already installed on this device, never show the banner again.
+  if(navigator.getInstalledRelatedApps){
+    navigator.getInstalledRelatedApps().then(function(apps){
+      if(apps&&apps.length){hideForever();}
+    }).catch(function(){});
+  }
   var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  function show(){setTimeout(function(){banner.classList.add("on");},1400);}
+  function show(){
+    if(isStandalone()){hideForever();return;}
+    setTimeout(function(){if(!isStandalone())banner.classList.add("on");},1400);
+  }
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;show();});
   if(isIOS){hint.textContent="Tap Share, then \u201cAdd to Home Screen\u201d.";btn.textContent="Got it";show();}
   btn.addEventListener("click",function(){
-    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;banner.classList.remove("on");});}
-    else{banner.classList.remove("on");}
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(choice){
+        deferred=null;
+        if(choice&&choice.outcome==="accepted"){hideForever();}
+        else{banner.classList.remove("on");}
+      }).catch(function(){banner.classList.remove("on");});
+    }else{hideForever();}
   });
   document.getElementById("installClose").addEventListener("click",function(){
-    banner.classList.remove("on");
+    banner.classList.remove("on");banner.style.display="none";
     try{localStorage.setItem("ilm-install-dismissed","1");}catch(e){}
   });
-  window.addEventListener("appinstalled",function(){banner.classList.remove("on");});
+  window.addEventListener("appinstalled",function(){hideForever();});
+  // Re-check when returning to the app after installing
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&isStandalone())hideForever();
+  });
 })();
 </script>
 
