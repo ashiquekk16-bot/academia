@@ -598,6 +598,27 @@ button:active{transform:scale(.97)}
 .install-banner .btn{flex:0 0 auto}
 .install-banner .ib-close{width:36px;height:36px;border-radius:50%;color:var(--ink3);display:grid;place-items:center;flex:0 0 auto;font-size:17px}
 @media(min-width:861px){.install-banner{left:auto;right:24px;transform:translateY(160%);bottom:24px}.install-banner.on{transform:none}}
+
+/* ===== Instagram-style floating pill bottom bar + drag-to-switch ===== */
+@media(max-width:860px){
+  .bottomnav{left:50%;right:auto;transform:translateX(-50%);width:min(440px,calc(100vw - 26px));bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:999px;padding:7px;gap:2px;background:rgba(16,21,27,.92);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 22px 48px -14px rgba(4,18,14,.55);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .25s cubic-bezier(.32,.72,.24,1)}
+  .bottomnav.dragging{transform:translateX(-50%) scale(1.025)}
+  .bottomnav .nav-pill{position:absolute;top:7px;bottom:7px;left:0;border-radius:999px;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);z-index:0;pointer-events:none;transition:transform .3s cubic-bezier(.32,.72,.24,1),width .3s cubic-bezier(.32,.72,.24,1)}
+  .bottomnav.dragging .nav-pill{transition:none;background:rgba(255,255,255,.22)}
+  .bottomnav button{position:relative;z-index:1;flex:1;min-height:52px;border-radius:999px;color:rgba(255,255,255,.62);font-size:0;gap:0;padding:6px 2px}
+  .bottomnav button svg{width:25px;height:25px}
+  .bottomnav button.active{color:#fff;background:transparent;box-shadow:none}
+  .bottomnav button.drag-over{color:#fff}
+  .bottomnav button.drag-over svg,.bottomnav button.drag-over .nav-avatar{transform:scale(1.16)}
+  .bottomnav button svg,.bottomnav .nav-avatar{transition:transform .18s cubic-bezier(.32,.72,.24,1)}
+  .bottomnav .nav-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bottomnav .nav-avatar{width:29px;height:29px;font-size:11px;border:2px solid rgba(255,255,255,.35)}
+  .bottomnav button.active .nav-avatar{border-color:#fff}
+  .bottomnav .create-fab{flex:0 0 auto;width:50px;height:50px;align-self:center;background:var(--grad);color:#fff;box-shadow:0 10px 22px -8px rgba(14,124,102,.8)}
+  .bottomnav .nav-tip{position:absolute;bottom:calc(100% + 12px);transform:translateX(-50%) translateY(4px);background:rgba(16,21,27,.94);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;z-index:2}
+  .bottomnav.dragging .nav-tip{opacity:1;transform:translateX(-50%)}
+  .wrap{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -1575,10 +1596,13 @@ function renderNav(){
       return '<button data-nav="'+n.id+'" class="'+(state.view===n.id?"active":"")+'">'+icon(n.icon)+esc(n.label)+(n.dot?'<span class="dot">'+esc(n.dot)+'</span>':"")+"</button>";
     }).join("") +
     '<button data-notify>'+icon("bell")+'Notifications'+(notifications.some(function(n){return n.unread;})?'<span class="dot">'+notifications.filter(function(n){return n.unread;}).length+"</span>":"")+"</button>";
-  var mobile = [NAV[0], NAV[1], null, NAV[2], NAV[3]];
+  var mobile = [NAV[0], NAV[1], null, NAV[2], NAV[3], NAV[4]];
   $("#bottomNav").innerHTML = mobile.map(function(n){
-    if(!n) return '<button class="create-fab" data-create aria-label="Create post">'+icon("plus")+"</button>";
-    return '<button data-nav="'+n.id+'" class="'+(state.view===n.id?"active":"")+'">'+icon(n.icon)+esc(n.label)+"</button>";
+    if(!n) return '<button class="create-fab" data-create aria-label="Create post" title="Create">'+icon("plus")+"</button>";
+    var inner = n.id==="profile"
+      ? '<span class="avatar nav-avatar" style="background:linear-gradient(135deg,#0e7c66,#14919b)">MS</span>'
+      : icon(n.icon);
+    return '<button data-nav="'+n.id+'" aria-label="'+esc(n.label)+'" title="'+esc(n.label)+'"'+(state.view===n.id?' aria-current="page"':"")+' class="'+(state.view===n.id?"active":"")+'">'+inner+'<span class="nav-label">'+esc(n.label)+"</span></button>";
   }).join("");
   $$("[data-create]").forEach(function(b){
     if(b.classList.contains("create-btn")) b.innerHTML = icon("plus") + "Create";
@@ -1596,7 +1620,7 @@ function go(view){
   state.view = view;
   $$(".view").forEach(function(v){ v.classList.toggle("on", v.id === "view-"+view); });
   renderNav();
-  window.scrollTo({top:0, behavior:"smooth"});
+  if(!window.__ilmTabDragging) window.scrollTo({top:0, behavior:"smooth"});
   if(view === "profile") renderProfile();
   if(view === "jobs") renderJobs();
 }
@@ -2724,6 +2748,98 @@ loadExternalData(false);
     try{localStorage.setItem("ilm-install-dismissed","1");}catch(e){}
   });
   window.addEventListener("appinstalled",function(){banner.classList.remove("on");});
+})();
+</script>
+
+<script>
+/* Finger-drag tab switching on the floating bottom bar (Instagram-style).
+   Touch the bar and slide without lifting: views switch live under the finger. */
+(function(){
+  var nav=document.getElementById("bottomNav");
+  if(!nav)return;
+  var dragging=false,moved=false,startX=0,currentBtn=null,suppressClick=false;
+
+  function buttons(){return Array.prototype.slice.call(nav.querySelectorAll("button"));}
+  function ensurePill(){
+    var pill=nav.querySelector(".nav-pill");
+    if(!pill){pill=document.createElement("span");pill.className="nav-pill";pill.setAttribute("aria-hidden","true");nav.insertBefore(pill,nav.firstChild);}
+    var tip=nav.querySelector(".nav-tip");
+    if(!tip){tip=document.createElement("span");tip.className="nav-tip";tip.setAttribute("aria-hidden","true");nav.appendChild(tip);}
+    return pill;
+  }
+  function placePill(btn,followX){
+    var pill=ensurePill();if(!btn)return;
+    var nr=nav.getBoundingClientRect(),br=btn.getBoundingClientRect();
+    var w=br.width,x=br.left-nr.left;
+    if(typeof followX==="number"){x=Math.max(7,Math.min(nr.width-w-7,followX-nr.left-w/2));}
+    pill.style.width=w+"px";
+    pill.style.transform="translateX("+x+"px)";
+    var tip=nav.querySelector(".nav-tip");
+    if(tip){tip.style.left=(x+w/2)+"px";tip.textContent=btn.getAttribute("aria-label")||"";}
+  }
+  function snapToActive(){placePill(nav.querySelector("button.active")||buttons()[0]);}
+  function btnAtX(clientX){
+    var bs=buttons();if(!bs.length)return null;
+    for(var i=0;i<bs.length;i++){var r=bs[i].getBoundingClientRect();if(clientX>=r.left&&clientX<=r.right)return bs[i];}
+    var first=bs[0].getBoundingClientRect(),last=bs[bs.length-1].getBoundingClientRect();
+    return clientX<first.left?bs[0]:bs[bs.length-1];
+  }
+  function activate(btn){
+    if(!btn||btn===currentBtn)return;
+    if(currentBtn)currentBtn.classList.remove("drag-over");
+    currentBtn=btn;btn.classList.add("drag-over");
+    var view=btn.getAttribute("data-nav");
+    if(view&&typeof go==="function"){
+      window.__ilmTabDragging=true;
+      go(view); /* re-renders nav buttons; capture lives on the container, so drag survives */
+      currentBtn=nav.querySelector('button[data-nav="'+view+'"]')||btn;
+      currentBtn.classList.add("drag-over");
+    }
+    if(navigator.vibrate){try{navigator.vibrate(10);}catch(e){}}
+  }
+  new MutationObserver(function(){ensurePill();if(!dragging)snapToActive();}).observe(nav,{childList:true});
+  window.addEventListener("resize",function(){if(!dragging)snapToActive();});
+  ensurePill();snapToActive();
+  setTimeout(snapToActive,300);
+
+  nav.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    dragging=true;moved=false;startX=e.clientX;currentBtn=null;
+    try{nav.setPointerCapture(e.pointerId);}catch(err){}
+    nav.classList.add("dragging");
+    var btn=btnAtX(e.clientX);
+    activate(btn);placePill(currentBtn||btn,e.clientX);
+    e.preventDefault();
+  });
+  nav.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    if(Math.abs(e.clientX-startX)>6)moved=true;
+    var btn=btnAtX(e.clientX);
+    activate(btn);
+    placePill(currentBtn||btn,e.clientX);
+    e.preventDefault();
+  });
+  function endDrag(e){
+    if(!dragging)return;
+    dragging=false;window.__ilmTabDragging=false;
+    nav.classList.remove("dragging");
+    buttons().forEach(function(b){b.classList.remove("drag-over");});
+    if(moved)suppressClick=true; /* a drag must not also fire tap actions (e.g. Create) */
+    currentBtn=null;
+    snapToActive();
+  }
+  nav.addEventListener("pointerup",endDrag);
+  nav.addEventListener("pointercancel",endDrag);
+  nav.addEventListener("click",function(e){
+    if(suppressClick){suppressClick=false;e.preventDefault();e.stopPropagation();}
+  },true);
+  nav.addEventListener("contextmenu",function(e){e.preventDefault();});
+  nav.addEventListener("keydown",function(e){
+    if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+    var bs=buttons(),i=bs.indexOf(document.activeElement);if(i<0)return;
+    var n=bs[(i+(e.key==="ArrowRight"?1:-1)+bs.length)%bs.length];
+    n.focus();e.preventDefault();
+  });
 })();
 </script>
 </body>
