@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<meta name="description" content="ilm. — Kerala's academic home. Real programmes, jobs and study alerts for students, Arabic &amp; Islamic Studies first.">
+<meta name="theme-color" content="#0e7c66">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ilm.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>ilm — Academic Social App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -531,6 +539,65 @@ a{color:var(--accent)}
 .admin-panel details p,.admin-panel details li{color:var(--ink2);font-size:13.5px;line-height:1.55}
 .admin-panel pre{background:var(--surface2);border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--ink)}
 @media (max-width:600px){.admin-actions .btn{flex:1 1 100%}.data-bar .btn{flex:1}}
+
+/* ===== 2026 polish: Apple-clean UI/UX + installable app ===== */
+:root{--r:22px;--shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.16);--shadow-lg:0 28px 60px -20px rgba(16,24,40,.38)}
+body{background:radial-gradient(900px 480px at 85% -10%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 60%),radial-gradient(700px 420px at -10% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 55%),var(--bg);background-attachment:fixed;letter-spacing:-.006em;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.97)}
+.btn,.chip,.nav button,.bottomnav button,.act,.seg button{transition:transform .16s cubic-bezier(.32,.72,.24,1),background .16s,color .16s,border-color .16s,box-shadow .16s}
+.btn{min-height:44px;border-radius:14px;letter-spacing:-.01em}
+.btn.primary{background:linear-gradient(120deg,#0e7c66,#14919b);box-shadow:0 10px 22px -10px rgba(14,124,102,.65)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 14px 26px -10px rgba(14,124,102,.7)}
+.btn.small{min-height:38px}
+.chip{min-height:38px;padding:8px 16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.chip.active{box-shadow:0 8px 18px -8px rgba(16,24,40,.5)}
+.chip-row,.quick-chip-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:16px;margin:0 -2px}
+.chip-row::-webkit-scrollbar,.quick-chip-row::-webkit-scrollbar,.stories::-webkit-scrollbar{display:none}
+.chip-row .chip,.quick-chip-row .chip{flex:0 0 auto}
+.post,.prog-card,.job-card,.rail-card,.hub-card,.cv-card,.profile-card,.mini-row,.composer,.search,.job-filters{border-color:color-mix(in srgb,var(--line) 78%,transparent)}
+.post,.prog-card,.job-card{border-radius:26px}
+@media(hover:hover){.post,.prog-card,.job-card,.hub-card,.tile{transition:transform .25s cubic-bezier(.32,.72,.24,1),box-shadow .25s}.post:hover,.prog-card:hover,.job-card:hover,.hub-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}}
+.post-media img{aspect-ratio:4/3}
+.stories{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 2px 18px}
+.story .ring{transition:transform .2s cubic-bezier(.32,.72,.24,1)}
+.story:active .ring{transform:scale(.93)}
+.feed-head h1,.page-head h1{letter-spacing:-.02em}
+.search{border-radius:17px;box-shadow:var(--shadow)}
+.search input,.field input,.field select,.field textarea,.comment-form input{font-size:16px}
+.field input,.field select,.field textarea{border-radius:14px}
+.field input:focus,.field select:focus,.field textarea:focus,.comment-form input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.icon-btn{width:44px;height:44px}
+.act{min-height:44px}
+.sidebar{background:color-mix(in srgb,var(--surface) 66%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5)}
+.nav button{min-height:46px;border-radius:15px}
+.nav button.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+.create-btn{min-height:50px;border-radius:17px}
+.view.on{animation:rise .4s cubic-bezier(.32,.72,.24,1) both}
+.modal{border-radius:28px}
+.drawer{border-radius:28px 0 0 28px}
+@media(max-width:860px){
+  .wrap{padding:18px 14px calc(132px + env(safe-area-inset-bottom,0px))}
+  .topbar{padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+  .bottomnav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:27px;padding:7px;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 18px 44px -14px rgba(8,20,16,.38)}
+  .bottomnav button{min-height:54px;border-radius:19px}
+  .bottomnav button.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent)}
+  .bottomnav .create-fab{width:54px;height:54px}
+  .modal{border-radius:28px 28px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .feed-head h1{font-size:34px}
+  .pathway-card,.cv-card{border-radius:24px}
+}
+/* install banner */
+.install-banner{position:fixed;z-index:90;left:50%;transform:translate(-50%,140%);bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:22px;box-shadow:var(--shadow-lg);padding:12px 12px 12px 14px;transition:transform .45s cubic-bezier(.32,.72,.24,1)}
+.install-banner.on{transform:translate(-50%,0)}
+.install-banner img{width:46px;height:46px;border-radius:13px;flex:0 0 auto}
+.install-banner .ib-copy{flex:1;min-width:0}
+.install-banner b{display:block;font-size:14.5px;line-height:1.25}
+.install-banner span{color:var(--ink2);font-size:12.5px;line-height:1.35;display:block}
+.install-banner .btn{flex:0 0 auto}
+.install-banner .ib-close{width:36px;height:36px;border-radius:50%;color:var(--ink3);display:grid;place-items:center;flex:0 0 auto;font-size:17px}
+@media(min-width:861px){.install-banner{left:auto;right:24px;transform:translateY(160%);bottom:24px}.install-banner.on{transform:none}}
 </style>
 </head>
 <body>
@@ -2626,6 +2693,38 @@ renderDataBar();
 go("home");
 loadExternalData(false);
 
+</script>
+
+<div class="install-banner" id="installBanner" role="dialog" aria-label="Install ilm. app">
+  <img src="icon.svg" alt="">
+  <div class="ib-copy"><b>Install ilm. app</b><span id="installHint">Faster, full-screen, works offline. One tap.</span></div>
+  <button class="btn primary small" id="installBtn">Install</button>
+  <button class="ib-close" id="installClose" aria-label="Not now">✕</button>
+</div>
+<script>
+(function(){
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+  }
+  var banner=document.getElementById("installBanner"),btn=document.getElementById("installBtn"),
+      hint=document.getElementById("installHint"),deferred=null;
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  var dismissed=false;try{dismissed=localStorage.getItem("ilm-install-dismissed")==="1";}catch(e){}
+  if(standalone||dismissed)return;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  function show(){setTimeout(function(){banner.classList.add("on");},1400);}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;show();});
+  if(isIOS){hint.textContent="Tap Share, then \u201cAdd to Home Screen\u201d.";btn.textContent="Got it";show();}
+  btn.addEventListener("click",function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;banner.classList.remove("on");});}
+    else{banner.classList.remove("on");}
+  });
+  document.getElementById("installClose").addEventListener("click",function(){
+    banner.classList.remove("on");
+    try{localStorage.setItem("ilm-install-dismissed","1");}catch(e){}
+  });
+  window.addEventListener("appinstalled",function(){banner.classList.remove("on");});
+})();
 </script>
 </body>
 </html>
