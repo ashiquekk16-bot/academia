@@ -801,6 +801,29 @@ img,video,canvas,svg{max-width:100%}
   .peek-muse,.peek-eye,.peek-spark{animation:none}
   .peek-ring,.peek-card{transition:none}
 }
+
+/* ===== Muse Pill (small) — replaces big Muse Peek card ===== */
+.muse-pill{margin:2px 0 16px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+.muse-pill .peek-rings{display:none!important}
+.pill-btn{display:flex!important;align-items:center;gap:12px;width:100%;padding:8px 16px 8px 8px;border:0;cursor:pointer;
+  border-radius:99px;background:linear-gradient(120deg,#07332a,#0e7c66 65%,#14919b);color:#fff;text-align:left;
+  box-shadow:0 12px 26px -12px rgba(14,124,102,.65);touch-action:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .18s cubic-bezier(.32,.72,.24,1)}
+.pill-btn:active{transform:scale(.98)}
+.pill-face{position:relative;flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fff;display:block;
+  animation:peek-bob 2.6s ease-in-out infinite}
+.pill-face .peek-eye{position:absolute;top:17px;width:5px;height:8px;border-radius:99px;background:#0e7c66;animation:peek-blink 4.2s infinite}
+.pill-face .peek-eye:first-of-type{left:14px}.pill-face .peek-eye:nth-of-type(3){right:14px}
+.pill-face .peek-smile{position:absolute;left:50%;top:25px;transform:translateX(-50%);width:16px;height:9px;
+  border:2.5px solid #0e7c66;border-top:0;border-left-color:transparent;border-right-color:transparent;border-radius:0 0 99px 99px}
+.pill-face .peek-cheek{position:absolute;top:25px;width:8px;height:5px;border-radius:99px;background:rgba(244,114,182,.55)}
+.pill-face .peek-cheek.left{left:7px}.pill-face .peek-cheek.right{right:7px}
+.pill-face .peek-spark{position:absolute;right:-3px;top:-7px;color:#c9a35c;font-size:15px}
+.pill-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.pill-text b{font-size:15.5px;line-height:1.15}
+.pill-text small{font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill-count{flex:0 0 auto;background:#c9a35c;color:#07332a;font-weight:900;font-size:13px;border-radius:99px;padding:4px 11px}
+@media(prefers-reduced-motion:reduce){.pill-face{animation:none}.pill-face .peek-eye{animation:none}}
 </style>
 </head>
 <body>
@@ -835,16 +858,17 @@ img,video,canvas,svg{max-width:100%}
       <section class="view" id="view-home">
         <div class="home-grid">
           <div class="feed-col">
-            <div class="muse-peek" id="musePeek">
-              <div class="peek-rings" id="peekRings" aria-hidden="true"></div>
-              <button class="peek-muse" id="peekMuse" type="button" aria-label="Programmes are hiding inside Muse. Touch and hold Muse, swipe without lifting your finger, then stop to open a programme.">
-                <span class="peek-spark" aria-hidden="true">✦</span>
-                <span class="peek-eye"></span><span class="peek-eye"></span>
-                <span class="peek-cheek left"></span><span class="peek-cheek right"></span>
-                <span class="peek-smile"></span>
+            <div class="muse-peek muse-pill" id="musePeek">
+              <button class="peek-muse pill-btn" id="peekMuse" type="button" aria-label="Programmes are hiding inside Muse. Touch and hold, swipe without lifting your finger, then stop to open a programme.">
+                <span class="pill-face" aria-hidden="true">
+                  <span class="peek-spark">✦</span>
+                  <span class="peek-eye"></span><span class="peek-eye"></span>
+                  <span class="peek-cheek left"></span><span class="peek-cheek right"></span>
+                  <span class="peek-smile"></span>
+                </span>
+                <span class="pill-text"><b>Touch Muse</b><small>hold · swipe · stop to open a programme</small></span>
+                <span class="pill-count" id="pillCount">15</span>
               </button>
-              <p class="peek-title">Programmes are hiding inside Muse</p>
-              <p class="peek-hint">Touch Muse · keep your finger down · swipe · stop to open</p>
             </div>
             <div class="feed-head">
               <p class="live-label"><span></span>Real openings • Checked 27 Dec 2026</p>
@@ -3404,5 +3428,6 @@ loadExternalData(false);
   });
 })();
 </script>
+<script>try{var pc=document.getElementById("pillCount");if(pc&&typeof programmes!=="undefined")pc.textContent=programmes.length;}catch(e){}</script>
 </body>
 </html>
