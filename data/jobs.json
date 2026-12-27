@@ -1,1490 +1,1599 @@
 {
-  "updated_at": "2026-12-21",
-  "source_note": "ilm. jobs checked 21 Dec 2026",
-  "jobs": [
+ "updated_at": "2026-12-27",
+ "source_note": "ilm. jobs checked 27 Dec 2026 — Kerala school Arabic / Islamic Studies / English vacancies and online Qur'an/Arabic teaching, fresher-first with honest B.Ed gaps marked",
+ "jobs": [
+  {
+   "fresher": true,
+   "experience": "Entry level — relevant qualifications and experience for the role",
+   "qualification": "Relevant Islamic/Arabic qualification; good English and Malayalam communication; respect for Islamic ethos. No B.Ed or years of experience specified",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply now — posted 26 Dec 2026, no deadline stated",
+   "warning": "It is a girls' school and the advert states no gender restriction — confirm male applicants are accepted when applying.",
+   "tags": [
+    "Entry level",
+    "2027–28",
+    "English + Malayalam"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "baryons-islamic-2027",
+   "title": "Islamic Studies Teacher / Qur'an Teacher 2027–28",
+   "org": "Baryons International Girls School",
+   "place": "Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": true,
+   "desc": "Teach Islamic Studies / Qur'an to classes 5–9 and Plus One Commerce in the 2027–28 academic year. Full-time, entry level. Apply through LinkedIn mentioning the position.",
+   "links": [
     {
-      "id": "job1",
-      "title": "Teachers 2027–28",
-      "org": "Bharatiya Vidya Bhavan, Kochi Kendra",
-      "place": "CBSE schools, Kochi",
-      "districts": [
-        "Ernakulam"
-      ],
-      "categories": [
-        "Schools",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "Check official notice",
-      "qualification": "Check official notice for subjects and qualification",
-      "quals": [],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-21",
-      "lastDateLabel": "21 Dec 2026",
-      "desc": "Teacher recruitment for Bharatiya Vidya Bhavan CBSE schools in Kochi. All communications will be through email only, per the source.",
-      "warning": "Closing today — check the official careers page immediately.",
-      "tags": [
-        "CBSE schools",
-        "Email communication only"
-      ],
-      "grad": 4,
-      "links": [
-        {
-          "label": "Apply / official careers page",
-          "url": "https://bhavanskochikendra.com/careers",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": [
-        "Teaching"
-      ]
-    },
-    {
-      "id": "job12",
-      "title": "Flutter Trainee",
-      "org": "Softnotions Technologies",
-      "place": "Thiruvananthapuram",
-      "districts": [
-        "Thiruvananthapuram"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Fresher",
-      "qualification": "Any qualification, per listing",
-      "quals": [],
-      "anyQual": true,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-22",
-      "lastDateLabel": "22 Dec 2026",
-      "desc": "Fresher trainee opening at Softnotions Technologies, Thiruvananthapuram.",
-      "warning": "",
-      "tags": [
-        "Trainee",
-        "Fresher"
-      ],
-      "grad": 1,
-      "links": [
-        {
-          "label": "Apply on Softnotions careers",
-          "url": "https://softnotions.com/careers/flutter-developer-trainee/",
-          "primary": true
-        },
-        {
-          "label": "Technopark source listing",
-          "url": "https://technopark.in/job-details/34900"
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job13",
-      "title": "Operations Trainee",
-      "org": "Softnotions Technologies",
-      "place": "Thiruvananthapuram",
-      "districts": [
-        "Thiruvananthapuram"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Fresh graduates",
-      "qualification": "Master's in Business Administration, Engineering, Computer Science or related field",
-      "quals": [
-        "Degree",
-        "PG",
-        "BTech/MBA"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-23",
-      "lastDateLabel": "23 Dec 2026",
-      "desc": "Operations trainee opening for fresh graduates at Softnotions Technologies, Thiruvananthapuram.",
-      "warning": "",
-      "tags": [
-        "Trainee",
-        "Fresh graduates"
-      ],
-      "grad": 0,
-      "links": [
-        {
-          "label": "Apply on Softnotions careers",
-          "url": "https://softnotions.com/careers/operations-trainee/",
-          "primary": true
-        },
-        {
-          "label": "Technopark source listing",
-          "url": "https://technopark.in/job-details/34912?job=Operations%20Trainee"
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job6",
-      "title": "Assistant Professor (Contract), Physical Education",
-      "org": "University of Calicut",
-      "place": "Malappuram / Kozhikode region",
-      "districts": [
-        "Malappuram",
-        "Kozhikode"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "Faculty post",
-      "qualification": "Master's in Physical Education with 55% + NET/PhD",
-      "quals": [
-        "PG",
-        "NET/PhD"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-26",
-      "lastDateLabel": "26 Dec 2026",
-      "desc": "3 posts on a 1-year contract. Age up to 64. Send bio-data online by 26 Dec 2026; university site named in source: www.uoc.ac.in.",
-      "warning": "",
-      "tags": [
-        "3 posts",
-        "1-year contract",
-        "Age up to 64"
-      ],
-      "grad": 5,
-      "links": [
-        {
-          "label": "Apply / source notice",
-          "url": "https://www.freejobalert.com/articles/uoc-assistant-professor-on-contract-recruitment-2026-3090569",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": [
-        "Teaching"
-      ]
-    },
-    {
-      "id": "job14",
-      "title": "Video Editor Intern (Paid)",
-      "org": "Technopark listing",
-      "place": "Thiruvananthapuram",
-      "districts": [
-        "Thiruvananthapuram"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Freshers welcome",
-      "qualification": "Basic video editing",
-      "quals": [],
-      "anyQual": true,
-      "salary": "Paid internship — stipend amount not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-28",
-      "lastDateLabel": "28 Dec 2026",
-      "desc": "Paid video editor internship listed through Technopark, Thiruvananthapuram. Freshers with basic video editing skills are welcome.",
-      "warning": "",
-      "tags": [
-        "Paid internship",
-        "Freshers welcome"
-      ],
-      "grad": 4,
-      "links": [
-        {
-          "label": "Apply / Technopark listing",
-          "url": "https://technopark.in/job-details/34562",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job15",
-      "title": "Business Development Associate – Trainee",
-      "org": "Techversant",
-      "place": "Infopark, Kochi",
-      "districts": [
-        "Ernakulam"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Freshers",
-      "qualification": "BTech or MBA in Marketing / related field",
-      "quals": [
-        "Degree",
-        "BTech/MBA"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-29",
-      "lastDateLabel": "29 Dec 2026",
-      "desc": "Business development trainee opening for freshers at Techversant, Infopark, Kochi.",
-      "warning": "",
-      "tags": [
-        "Trainee",
-        "Freshers"
-      ],
-      "grad": 3,
-      "links": [
-        {
-          "label": "Apply / Technopark listing",
-          "url": "https://technopark.in/job-details/34881",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job4",
-      "title": "Assistant Professor (Contract), Statistics",
-      "org": "CUSAT",
-      "place": "Kochi",
-      "districts": [
-        "Ernakulam"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "Faculty post",
-      "qualification": "Master's in Statistics with 55% + NET/SLET/SET route, per source",
-      "quals": [
-        "PG",
-        "NET/PhD"
-      ],
-      "anyQual": false,
-      "salary": "₹47,000/month for PhD holders; ₹45,000/month for others",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-30",
-      "lastDateLabel": "30 Dec 2026 online",
-      "desc": "1 contract post. Apply online by 30 Dec 2026 and send the hard copy to the Registrar by 6 Jan 2027. Apply portal named in source: recruit.cusat.ac.in.",
-      "warning": "",
-      "tags": [
-        "1 post",
-        "Contract",
-        "Hard copy by 6 Jan 2027"
-      ],
-      "grad": 3,
-      "links": [
-        {
-          "label": "Apply / source notice",
-          "url": "https://www.facultyplus.com/assistant-professor-recruitment-2026-at-cochin-university-of-science-and-technology-cusat-kochi/",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": [
-        "Teaching"
-      ]
-    },
-    {
-      "id": "job5",
-      "title": "Professor / Associate Professor / Assistant Professor, Computer Science & Engineering",
-      "org": "Christ College of Engineering (Autonomous)",
-      "place": "Irinjalakuda, Thrissur",
-      "districts": [
-        "Thrissur"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "Faculty posts",
-      "qualification": "As per AICTE norms — check official notice",
-      "quals": [],
-      "anyQual": false,
-      "salary": "Salary not stated — pay as per AICTE norms",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-30",
-      "lastDateLabel": "30 Dec 2026",
-      "desc": "Faculty recruitment in Computer Science & Engineering at Christ College of Engineering (Autonomous), Irinjalakuda.",
-      "warning": "",
-      "tags": [
-        "CSE faculty",
-        "AICTE norms"
-      ],
-      "grad": 1,
-      "links": [
-        {
-          "label": "Apply — application form",
-          "url": "https://forms.gle/acyGpETnU5rmUBUs6",
-          "primary": true
-        },
-        {
-          "label": "Source notice",
-          "url": "https://www.facultyplus.com/faculty-recruitment-2026-at-christ-college-of-engineering-irinjalakuda/"
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": [
-        "Teaching"
-      ]
-    },
-    {
-      "id": "job10",
-      "arabic": true,
-      "fields": [
-        "Teaching"
-      ],
-      "title": "Assistant Professor in Arabic",
-      "org": "Kerala PSC, Collegiate Education",
-      "place": "Statewide, Kerala",
-      "districts": [
-        "Statewide"
-      ],
-      "categories": [
-        "Government / PSC",
-        "Colleges & Institutions",
-        "Arabic & Islamic Studies",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "Faculty post — community-restricted",
-      "qualification": "Master's with 50% + NET/comprehensive test",
-      "quals": [
-        "PG",
-        "NET/PhD"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated — UGC scale",
-      "fee": "No fee for Jan batch; check official notice for Cat. 202/2026",
-      "lastDate": "2026-12-30",
-      "lastDateLabel": "Cat. 202/2026: 30 Dec 2026",
-      "desc": "Cat. 202/2026: 2 posts, SC community only, last date 30 Dec 2026. Later Arabic NCA posts: Cat. 228/2026 (ST, 1 post) and Cat. 230/2026 (SC, 1 post), last date 20 Jan 2027. Official site: keralapsc.gov.in.",
-      "warning": "Restricted eligibility — these are not open to all. Check your category before applying.",
-      "tags": [
-        "SC / ST NCA posts",
-        "UGC scale",
-        "Restricted eligibility"
-      ],
-      "grad": 2,
-      "links": [
-        {
-          "label": "Cat. 202/2026 source",
-          "url": "https://www.corehrx.com/jobs/sarkari-naukri/kerala-psc/assistant-professor-in-arabic-advt-202-2026/",
-          "primary": true
-        },
-        {
-          "label": "Later Arabic NCA source",
-          "url": "https://www.indiajobnotice.com/state/kerala/jobs/kpsc-assistant-professor-in-arabic-92206"
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false
-    },
-    {
-      "id": "job11",
-      "arabic": true,
-      "title": "Kerala PSC Nov 2026 Batch — Cat. 201–220/2026",
-      "org": "Kerala PSC",
-      "place": "Statewide, Kerala",
-      "districts": [
-        "Statewide"
-      ],
-      "categories": [
-        "Government / PSC",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "Varies by post",
-      "qualification": "Check official notice for each post",
-      "quals": [],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-30",
-      "lastDateLabel": "30 Dec 2026",
-      "desc": "29 vacancies including Electrician Gr II, Veterinary Surgeon Gr II, Caretaker, Peon/Watchman (KSFE), Pharmacist Gr II, Beat Forest Officer and Assistant Professor in Arabic. Apply online. Official site: keralapsc.gov.in.",
-      "warning": "Several restricted categories — check eligibility for your category before applying.",
-      "tags": [
-        "29 vacancies",
-        "Apply online",
-        "Restricted categories included"
-      ],
-      "grad": 6,
-      "links": [
-        {
-          "label": "Apply / source notice",
-          "url": "https://kaamkikhoj.com/job/kerala-psc-recruitment-2026-cat-no-2012026-to-2202026-beat-forest-officer-peonwatchman-electrician-other-community-reserved-posts-29-vacancies-g11314",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job2",
-      "title": "BUDS Teacher",
-      "org": "Kudumbashree",
-      "place": "BUDS Schools / Rehabilitation Centres, 12 districts",
-      "districts": [
-        "Statewide"
-      ],
-      "categories": [
-        "Schools",
-        "Colleges & Institutions",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "RCI-registered teachers",
-      "qualification": "Rehabilitation Council of India (RCI) registration mandatory",
-      "quals": [
-        "RCI"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-31",
-      "lastDateLabel": "31 Dec 2026",
-      "desc": "44 posts on a 3-year contract in BUDS Schools and BUDS Rehabilitation Centres across 12 districts. Age not above 45 on 1 Jan 2026. Submit the offline application at the respective Kudumbashree District Mission office.",
-      "warning": "Offline application only, at your Kudumbashree District Mission office.",
-      "tags": [
-        "44 posts",
-        "3-year contract",
-        "RCI mandatory",
-        "Offline application"
-      ],
-      "grad": 0,
-      "links": [
-        {
-          "label": "Source notice",
-          "url": "https://uniqueqtutor.com/blog/kudumbashree-buds-teacher-recruitment-2026-44-contract-posts-in-kerala-apply-by-31-december",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": [
-        "Teaching"
-      ]
-    },
-    {
-      "id": "job3",
-      "title": "Master Trainer",
-      "org": "KITE Kerala, General Education Department",
-      "place": "Kerala",
-      "districts": [
-        "Statewide"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Schools",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "Existing school teachers only — not for freshers",
-      "qualification": "Serving school teachers, per source — check official notice",
-      "quals": [],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-31",
-      "lastDateLabel": "31 Dec 2026, 5 PM",
-      "desc": "KITE is selecting serving school teachers as Master Trainers. Apply online by 31 Dec 2026, 5 PM. Official site named in source: www.kite.kerala.gov.in.",
-      "warning": "For existing teachers only — not a fresher opening.",
-      "tags": [
-        "Existing teachers",
-        "Online application"
-      ],
-      "grad": 0,
-      "links": [
-        {
-          "label": "Apply / source notice",
-          "url": "https://govjobdekho.com/job/kite-master-trainer-recruitment-2026",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": [
-        "Teaching"
-      ]
-    },
-    {
-      "id": "job7",
-      "title": "Assistant Professor + Tradesman / Fitter / Foundry / Turner / Smithy / Electronics Posts",
-      "org": "TKM College of Engineering",
-      "place": "Kollam",
-      "districts": [
-        "Kollam"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Teaching"
-      ],
-      "fresher": false,
-      "experience": "Faculty and trades posts",
-      "qualification": "Check official notice for each post",
-      "quals": [],
-      "anyQual": false,
-      "salary": "Assistant Professor ₹57,700–1,82,400; Tradesman ₹26,500–60,700, per source",
-      "fee": "Assistant Professor: DD ₹2,000 in favour of President, TKM College Trust, Kollam, per source",
-      "lastDate": "2026-12-31",
-      "lastDateLabel": "31 Dec 2026",
-      "desc": "Assistant Professor and Tradesman/Fitter/Foundry/Turner/Smithy/Electronics posts at TKM College of Engineering, Kollam.",
-      "warning": "Verify on the official notice before paying any fee.",
-      "tags": [
-        "Faculty + trades",
-        "Verify fee on official notice"
-      ],
-      "grad": 6,
-      "links": [
-        {
-          "label": "Apply / source notice",
-          "url": "https://acadexmatch.com/jobs/ft-104305",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": [
-        "Teaching"
-      ]
-    },
-    {
-      "id": "job16",
-      "title": "Sales and Marketing Executive Intern",
-      "org": "Klystron Global",
-      "place": "Technopark, Thiruvananthapuram",
-      "districts": [
-        "Thiruvananthapuram"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Final-year MBA and fresh graduates encouraged",
-      "qualification": "MBA in Sales/Marketing mandatory",
-      "quals": [
-        "PG",
-        "BTech/MBA"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2026-12-31",
-      "lastDateLabel": "31 Dec 2026",
-      "desc": "Sales and marketing internship at Klystron Global, Technopark. Apply by email to jobs.in@klystronglobal.com.",
-      "warning": "",
-      "tags": [
-        "Internship",
-        "MBA mandatory",
-        "Apply by email"
-      ],
-      "grad": 4,
-      "links": [
-        {
-          "label": "Apply by email",
-          "url": "mailto:jobs.in@klystronglobal.com",
-          "primary": true
-        },
-        {
-          "label": "Technopark source listing",
-          "url": "https://technopark.in/job-details/34835"
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job17",
-      "title": "Process Associate Trainee",
-      "org": "Technopark listing",
-      "place": "Thiruvananthapuram",
-      "districts": [
-        "Thiruvananthapuram"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Graduates/postgraduates; immediate joiners preferred",
-      "qualification": "Any discipline; BBA/MBA encouraged",
-      "quals": [
-        "Degree",
-        "PG",
-        "BTech/MBA"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2027-01-12",
-      "lastDateLabel": "12 Jan 2027",
-      "desc": "Process Associate Trainee opening listed through Technopark, Thiruvananthapuram, for graduates and postgraduates of any discipline.",
-      "warning": "",
-      "tags": [
-        "Trainee",
-        "Immediate joiners preferred"
-      ],
-      "grad": 3,
-      "links": [
-        {
-          "label": "Apply / Technopark listing",
-          "url": "https://technopark.in/job-details/34817",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job8",
-      "title": "Police Constable (Trainee), Armed Police Battalion",
-      "org": "Kerala PSC Cat. 227/2026",
-      "place": "Statewide, Kerala",
-      "districts": [
-        "Statewide"
-      ],
-      "categories": [
-        "Government / PSC"
-      ],
-      "fresher": true,
-      "experience": "Fresher-friendly",
-      "qualification": "Check official notice; age 18–30",
-      "quals": [],
-      "anyQual": false,
-      "salary": "₹31,100–66,800",
-      "fee": "No application fee",
-      "lastDate": "2027-01-20",
-      "lastDateLabel": "20 Jan 2027, midnight",
-      "desc": "Anticipated vacancies across 7 Armed Police Battalions. Apply online through Kerala PSC One Time Registration. Official site: keralapsc.gov.in.",
-      "warning": "",
-      "tags": [
-        "Fresher-friendly",
-        "Age 18–30",
-        "No fee",
-        "One Time Registration"
-      ],
-      "grad": 6,
-      "links": [
-        {
-          "label": "Apply / source notice",
-          "url": "https://vishvo.com/kerala-psc-police-constable-recruitment-2026/",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job9",
-      "title": "Kerala PSC Dec 2026 Batch — Cat. 221–253/2026",
-      "org": "Kerala PSC",
-      "place": "Statewide, Kerala",
-      "districts": [
-        "Statewide"
-      ],
-      "categories": [
-        "Government / PSC"
-      ],
-      "fresher": false,
-      "experience": "Varies by post",
-      "qualification": "SSLC to PG, depending on post",
-      "quals": [
-        "SSLC",
-        "Degree",
-        "PG"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "No application fee",
-      "lastDate": "2027-01-20",
-      "lastDateLabel": "20 Jan 2027",
-      "desc": "36 posts including Junior Overseer, Junior Chemist, Assistant Professor and Clerk. Apply online through One Time Registration. Official site: keralapsc.gov.in.",
-      "warning": "Many NCA/society-category restricted posts — check your category before applying.",
-      "tags": [
-        "36 posts",
-        "No fee",
-        "Restricted categories included"
-      ],
-      "grad": 6,
-      "links": [
-        {
-          "label": "Apply / source notice",
-          "url": "https://beinsarkari.com/latest-jobs/kerala-psc-notification-2026-cat-221-253-junior-overseer-chemist-assistant-professor",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job18",
-      "title": "Customer Relationship Executive",
-      "org": "Vodafone Idea",
-      "place": "Thiruvananthapuram, Pathanamthitta, Kollam, Malappuram, Kozhikode",
-      "districts": [
-        "Thiruvananthapuram",
-        "Pathanamthitta",
-        "Kollam",
-        "Malappuram",
-        "Kozhikode"
-      ],
-      "categories": [
-        "Companies"
-      ],
-      "fresher": true,
-      "experience": "Freshers and experienced candidates can apply",
-      "qualification": "Any degree",
-      "quals": [
-        "Degree"
-      ],
-      "anyQual": false,
-      "salary": "₹17,000–20,000/month in hand",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "19 openings across five Kerala districts. Posted 9 Dec 2026.",
-      "warning": "No last date stated — apply early and verify the employer before sharing documents.",
-      "tags": [
-        "19 openings",
-        "Freshers welcome",
-        "No last date stated"
-      ],
-      "grad": 4,
-      "links": [
-        {
-          "label": "Apply / source post",
-          "url": "https://www.linkedin.com/posts/skillvend-solutions-private-limited_hiring-vodafoneidea-customerservice-activity-7536427990298243072-sfoo",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job19",
-      "title": "Logistics Coordinator Trainee",
-      "org": "Client employer via OneFresher",
-      "place": "Fort Kochi",
-      "districts": [
-        "Ernakulam"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Fresher, under 2 years",
-      "qualification": "Check listing",
-      "quals": [],
-      "anyQual": true,
-      "salary": "₹25,000–40,000/month, per listing",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Logistics Coordinator Trainee role in Fort Kochi, listed by OneFresher for a client employer. Listing updated 11 Dec 2026.",
-      "warning": "Aggregator listing; employer not named — verify before sharing documents.",
-      "tags": [
-        "Trainee",
-        "Aggregator listing",
-        "No last date stated"
-      ],
-      "grad": 5,
-      "links": [
-        {
-          "label": "Apply / OneFresher listing",
-          "url": "https://onefresher.com/jobs/logistics-coordinator-trainee-kochi",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "job20",
-      "title": "Trainee Network Engineer",
-      "org": "Client employer via OneFresher",
-      "place": "Kozhikode",
-      "districts": [
-        "Kozhikode"
-      ],
-      "categories": [
-        "Companies",
-        "Internship / Trainee"
-      ],
-      "fresher": true,
-      "experience": "Fresh graduates / entry level",
-      "qualification": "Bachelor's in IT or related field",
-      "quals": [
-        "Degree"
-      ],
-      "anyQual": false,
-      "salary": "₹25,000–35,000/month, per listing",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Trainee Network Engineer role in Kozhikode, listed by OneFresher for a client employer. Listing updated 7 Dec 2026.",
-      "warning": "Aggregator listing; employer not named — verify before sharing documents.",
-      "tags": [
-        "Trainee",
-        "Entry level",
-        "Aggregator listing",
-        "No last date stated"
-      ],
-      "grad": 1,
-      "links": [
-        {
-          "label": "Apply / OneFresher listing",
-          "url": "https://onefresher.com/jobs/trainee-network-engineer-kozhikode",
-          "primary": true
-        }
-      ],
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "remote": false,
-      "fields": []
-    },
-    {
-      "id": "arabic1",
-      "arabic": true,
-      "remote": true,
-      "regions": [
-        "Kerala",
-        "India",
-        "Remote / Online"
-      ],
-      "fields": [
-        "Teaching"
-      ],
-      "title": "Online Islamic Teacher (Arabic, Qur'an & Tajweed, Islamic Studies)",
-      "org": "Zawiyah Online Islamic School",
-      "place": "Remote / Kerala",
-      "districts": [
-        "Remote / Online",
-        "Statewide"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Teaching",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": true,
-      "experience": "Qualification or relevant teaching experience",
-      "qualification": "Arabic / Islamic Studies qualification or relevant teaching experience; explain in Malayalam, English or both",
-      "quals": [
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Salary not disclosed",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2027-02-10",
-      "lastDateLabel": "Listing valid until 10 Feb 2027",
-      "desc": "Teach live online classes with children in Arabic, Qur'an & Tajweed and Islamic Studies. To apply, give a 10–15 minute Google Meet teaching demo.",
-      "warning": "",
-      "tags": [
-        "Remote / Online",
-        "Malayalam / English",
-        "Teaching demo"
-      ],
-      "grad": 0,
-      "links": [
-        {
-          "label": "Apply / source listing",
-          "url": "https://www.bestkaam.com/job/online-islamic-teacher-zawiyah-online-islamic-school-kerala-1-any-year-1034414",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic2",
-      "arabic": true,
-      "remote": false,
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "fields": [
-        "Translation"
-      ],
-      "title": "Arabic Translator",
-      "org": "Wordcraft Group (UAE)",
-      "place": "Ramanattukara, Kozhikode",
-      "districts": [
-        "Kozhikode"
-      ],
-      "categories": [
-        "Companies",
-        "Translation",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": true,
-      "experience": "Fresh graduates welcome",
-      "qualification": "Bachelor's degree; excellent Arabic & English",
-      "quals": [
-        "Degree",
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "₹18,000–25,000/month",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Full-time on-site backend operations role in Ramanattukara, Kozhikode. Fresh graduates with excellent Arabic and English are welcome.",
-      "warning": "No last date stated — apply early and verify the employer.",
-      "tags": [
-        "Fresher-friendly",
-        "Full-time on-site",
-        "Translation"
-      ],
-      "grad": 3,
-      "links": [
-        {
-          "label": "Apply / source listing",
-          "url": "https://in.indeed.com/q-translation-l-kerala-jobs.html",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic3",
-      "arabic": true,
-      "remote": false,
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "fields": [
-        "Translation"
-      ],
-      "title": "Arabic Translator",
-      "org": "Welcare Hospital",
-      "place": "Vyttila, Kochi",
-      "districts": [
-        "Ernakulam"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Translation",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "Minimum 6 months hospital experience mandatory",
-      "qualification": "Bachelor's in Arabic/English/Translation preferred; Arabic + English fluency mandatory",
-      "quals": [
-        "Degree",
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Hospital Arabic translator role at Welcare Hospital, Vyttila, Kochi. Walk-in / CV route per source; posted 2 Dec 2026.",
-      "warning": "Hospital experience is mandatory for this role.",
-      "tags": [
-        "Hospital Arabic",
-        "Walk-in / CV",
-        "Posted 2 Dec 2026"
-      ],
-      "grad": 5,
-      "links": [
-        {
-          "label": "Apply / source listing",
-          "url": "https://www.kitjob.in/job/357537573/walk-in-arabic-translator-kochi",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic4",
-      "arabic": true,
-      "remote": false,
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "fields": [
-        "Translation"
-      ],
-      "title": "Arabic Linguist",
-      "org": "Medure International Ayurveda Hospital",
-      "place": "Kottakkal, Malappuram",
-      "districts": [
-        "Malappuram"
-      ],
-      "categories": [
-        "Colleges & Institutions",
-        "Translation",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "Check official notice",
-      "qualification": "Arabic translation and interpreting — check official notice",
-      "quals": [
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Full-time on-site role translating and interpreting for Arabic-speaking patients, including medical and administrative documents. Published 14 Dec 2026.",
-      "warning": "",
-      "tags": [
-        "Hospital Arabic",
-        "Full-time on-site",
-        "Published 14 Dec 2026"
-      ],
-      "grad": 0,
-      "links": [
-        {
-          "label": "Apply / source listing",
-          "url": "https://localizationacademy.com/job/arabic-linguist-bc6783f9/",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic5",
-      "arabic": true,
-      "remote": false,
-      "regions": [
-        "Kerala",
-        "India"
-      ],
-      "fields": [
-        "Translation"
-      ],
-      "title": "Arabic Translator (Freelancer)",
-      "org": "Fajr Technologies",
-      "place": "Guruvayoor / Thrissur area",
-      "districts": [
-        "Thrissur"
-      ],
-      "categories": [
-        "Companies",
-        "Translation",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "2 years experience",
-      "qualification": "BA Arabic / Arabic Translator Certified / any Arabic degree",
-      "quals": [
-        "Degree",
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Freelance Arabic translator opening in the Guruvayoor/Thrissur area. Posted 3 Dec 2026.",
-      "warning": "",
-      "tags": [
-        "Freelancer",
-        "BA Arabic",
-        "Posted 3 Dec 2026"
-      ],
-      "grad": 1,
-      "links": [
-        {
-          "label": "Apply / source post",
-          "url": "https://www.instagram.com/p/Dgejc_WtHSO/",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic6",
-      "arabic": true,
-      "remote": true,
-      "regions": [
-        "India",
-        "Remote / Online"
-      ],
-      "fields": [
-        "Teaching"
-      ],
-      "title": "Online Arabic Teacher: Qur'anic Arabic Level 1",
-      "org": "Ustadhs",
-      "place": "Remote — India eligible",
-      "districts": [
-        "Remote / Online",
-        "India"
-      ],
-      "categories": [
-        "Companies",
-        "Teaching",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": true,
-      "experience": "Self-employed / part-time",
-      "qualification": "Ijazah, Alimiyyah, or degree in Islamic Studies/Arabic; teach confidently in English",
-      "quals": [
-        "Degree",
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Estimate about £330/month for 1 hour/week with a full group — group-dependent",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2027-01-16",
-      "lastDateLabel": "16 Jan 2027 or places taken",
-      "desc": "Teach Qur'anic Arabic Level 1 online. India is among the eligible countries listed. Pay is an estimate and depends on a full group.",
-      "warning": "Pay shown is an estimate, not a guaranteed salary.",
-      "tags": [
-        "Remote / Online",
-        "Part-time",
-        "Estimate pay"
-      ],
-      "grad": 2,
-      "links": [
-        {
-          "label": "Apply on Ustadhs",
-          "url": "https://ustadhs.com/jobs/arabic-quranic-level-1-elders",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic7",
-      "arabic": true,
-      "remote": true,
-      "regions": [
-        "India",
-        "Remote / Online"
-      ],
-      "fields": [
-        "Teaching"
-      ],
-      "title": "Online Quran Teacher (Self-Employed)",
-      "org": "Ustadhs",
-      "place": "Remote — India eligible",
-      "districts": [
-        "Remote / Online",
-        "India"
-      ],
-      "categories": [
-        "Companies",
-        "Teaching",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": true,
-      "experience": "Self-employed; adults' classes",
-      "qualification": "Ijazah/Alimiyyah/hifz/tajweed certificate or Islamic Studies/Arabic degree; teach confidently in English",
-      "quals": [
-        "Degree",
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Estimated £14–42/hour",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": "2027-01-18",
-      "lastDateLabel": "18 Jan 2027",
-      "desc": "Online Quran teaching for adults, open to teachers in India who teach confidently in English. Pay is an estimate per source.",
-      "warning": "Pay shown is an estimate, not a guaranteed salary.",
-      "tags": [
-        "Remote / Online",
-        "Self-employed",
-        "Estimate pay"
-      ],
-      "grad": 2,
-      "links": [
-        {
-          "label": "Apply on Ustadhs",
-          "url": "https://ustadhs.com/online-quran-teaching-jobs",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic8",
-      "arabic": true,
-      "remote": true,
-      "regions": [
-        "Remote / Online"
-      ],
-      "fields": [
-        "Teaching"
-      ],
-      "title": "Quran Teacher",
-      "org": "Al-Quran Academy",
-      "place": "Remote",
-      "districts": [
-        "Remote / Online"
-      ],
-      "categories": [
-        "Companies",
-        "Teaching",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "Minimum 2 years teaching",
-      "qualification": "Islamic education degree/equivalent; fluent English & Arabic; Ijazah preferred/required for several subjects",
-      "quals": [
-        "Degree",
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Typically $5–15/hour, per source",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Remote Quran teaching, part-time or full-time with flexible hours, per source.",
-      "warning": "",
-      "tags": [
-        "Remote / Online",
-        "Flexible hours",
-        "Ijazah"
-      ],
-      "grad": 4,
-      "links": [
-        {
-          "label": "Apply / register as teacher",
-          "url": "https://al-quranacademy.com/teacher/register",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic9",
-      "arabic": true,
-      "remote": true,
-      "regions": [
-        "Remote / Online"
-      ],
-      "fields": [
-        "Teaching"
-      ],
-      "title": "Online Quran Tutors + Quran Class Supervisors",
-      "org": "Live Quran Lessons Academy",
-      "place": "Remote",
-      "districts": [
-        "Remote / Online"
-      ],
-      "categories": [
-        "Companies",
-        "Teaching",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "Tutors: teaching experience; supervisors coordinate classes",
-      "qualification": "Tutors fluent in Arabic/Tajweed with teaching experience",
-      "quals": [
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Online Quran tutors and class supervisors who monitor classes and coordinate schedules. Apply by email to careers@livequranlessons.com. Posted 9 Dec 2026.",
-      "warning": "Verify the employer before sharing documents.",
-      "tags": [
-        "Remote / Online",
-        "Tutors + supervisors",
-        "Apply by email"
-      ],
-      "grad": 4,
-      "links": [
-        {
-          "label": "Apply by email",
-          "url": "mailto:careers@livequranlessons.com",
-          "primary": true
-        },
-        {
-          "label": "Source post",
-          "url": "https://www.facebook.com/groups/1269913423198247/permalink/3223911847798385/"
-        }
-      ]
-    },
-    {
-      "id": "arabic10",
-      "arabic": true,
-      "remote": true,
-      "regions": [
-        "India",
-        "Remote / Online"
-      ],
-      "fields": [
-        "Translation"
-      ],
-      "title": "Arabic Linguistic Expert",
-      "org": "Mercor",
-      "place": "Fully Remote — India listed",
-      "districts": [
-        "Remote / Online",
-        "India"
-      ],
-      "categories": [
-        "Companies",
-        "Translation",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "Experienced — not a fresher role",
-      "qualification": "Near-native Arabic + professional translation/editing/linguistic annotation/NLP experience",
-      "quals": [
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "$50/hour, per listing",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Fully remote contract role for an Arabic linguistic expert, including AI language work. High-bar experienced role.",
-      "warning": "Experienced role — not for freshers.",
-      "tags": [
-        "Remote / Online",
-        "AI Language Expert",
-        "Experienced"
-      ],
-      "grad": 6,
-      "links": [
-        {
-          "label": "Apply / source listing",
-          "url": "https://www.corehrx.com/jobs/arabic-linguistic-expert-fully-remote-up-to-50-hr/ydkydkwxlzlzobp/",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "arabic11",
-      "arabic": true,
-      "remote": true,
-      "regions": [
-        "India",
-        "Remote / Online"
-      ],
-      "fields": [
-        "Translation"
-      ],
-      "title": "English <> Najdi Arabic Professional Translator",
-      "org": "Dubpro.ai",
-      "place": "Remote, India",
-      "districts": [
-        "Remote / Online",
-        "India"
-      ],
-      "categories": [
-        "Companies",
-        "Translation",
-        "Arabic & Islamic Studies"
-      ],
-      "fresher": false,
-      "experience": "Minimum 3+ years professional translation experience",
-      "qualification": "Professional English–Najdi Arabic translation experience",
-      "quals": [
-        "Arabic / Islamic Studies"
-      ],
-      "anyQual": false,
-      "salary": "Salary not stated",
-      "fee": "Application fee not stated — check official notice",
-      "lastDate": null,
-      "lastDateLabel": "No last date stated",
-      "desc": "Full-time/contract remote translation role for an experienced English–Najdi Arabic professional translator.",
-      "warning": "",
-      "tags": [
-        "Remote / Online",
-        "Full-time / contract",
-        "3+ years"
-      ],
-      "grad": 1,
-      "links": [
-        {
-          "label": "Apply / source listing",
-          "url": "https://www.linkedin.com/jobs/view/english-najdi-arabic-professional-translator-remote-at-dubpro-ai-4499131420",
-          "primary": true
-        }
-      ]
+     "label": "Apply on LinkedIn",
+     "url": "https://www.linkedin.com/jobs/view/teachers-and-staff-multiple-positions-2027-28-4505250406",
+     "primary": true
     }
-  ]
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers welcome — experience preferred",
+   "qualification": "Graduate in Arabic / Islamic Studies or Deeniyat or relevant field; good English and Malayalam communication",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "₹15,000–₹18,000/month in listing body (header shows ₹15,000–₹28,000 — confirm)",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-07",
+   "lastDateLabel": "Listing valid until 7 Jan 2027 — apply soon",
+   "warning": "",
+   "tags": [
+    "Freshers welcome",
+    "CBSE school"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "peace-value-ed",
+   "title": "Value Education / Islamic Studies Teacher",
+   "org": "Peace International School",
+   "place": "Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": true,
+   "desc": "Teach Value Education / Islamic Studies as per school curriculum, 7:15 AM–2:30 PM, full-time in Kozhikode. The school post says experienced candidates and freshers are welcome. Send CV to hr.peacecalicut@gmail.com.",
+   "links": [
+    {
+     "label": "Email CV — hr.peacecalicut@gmail.com",
+     "url": "mailto:hr.peacecalicut@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "Source listing (Wimaan)",
+     "url": "https://wimaan.in/jobs/value-education-teacher-islamic-studies-teacher-kozhikode-13986",
+     "primary": false
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DfZPG9GuXsW/",
+     "primary": false
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": true,
+   "experience": "Entry level — CBSE school experience preferred, not mandatory",
+   "qualification": "Graduate/Postgraduate in Islamic Studies or relevant subject with Islamic religious education qualification; B.Ed preferred (not mandatory)",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted 20 Nov 2026, still live 27 Dec, no deadline stated",
+   "warning": "B.Ed and CBSE experience are stated preferences — lead with Hudawi/Kalami and teaching demo strength.",
+   "tags": [
+    "B.Ed preferred",
+    "Entry level"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "emin-kuniya-islamic",
+   "title": "Islamic Studies Teacher",
+   "org": "Emin International Academy (Kuniya Group of Institutions)",
+   "place": "Kuniya, Periya, Kasaragod",
+   "districts": [
+    "Kasaragod"
+   ],
+   "arabic": true,
+   "desc": "Teach Qur'an, Hadith and Islamic values at Kuniya, P.O. Periya, Kasaragod – 671320. Send CV to hr@kiu.org.in or call +91 7736952449.",
+   "links": [
+    {
+     "label": "Email CV — hr@kiu.org.in",
+     "url": "mailto:hr@kiu.org.in",
+     "primary": true
+    },
+    {
+     "label": "Source listing (LinkedIn)",
+     "url": "https://www.linkedin.com/jobs/view/islamic-studies-teacher-at-kuniya-group-of-institutions-4492914664",
+     "primary": false
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": true,
+   "experience": "CBSE experience preferred, not mandatory",
+   "qualification": "Excellent English mandatory; no degree/B.Ed specified for PRT Arabic in the poster",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2026-12-29",
+   "lastDateLabel": "Apply by 29 Dec 2026",
+   "warning": "Confirm B.Ed expectation and relocation to Thiruvananthapuram before accepting.",
+   "tags": [
+    "Urgent",
+    "CBSE school"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "bright-central-prt-arabic",
+   "title": "PRT Arabic Teacher",
+   "org": "Bright Central School Senior Secondary",
+   "place": "Kazhakkoottam, Thiruvananthapuram",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "arabic": true,
+   "desc": "Primary Arabic teacher vacancy posted by the school on 24 Dec 2026. Send CV to brightschool76282@gmail.com before 29 Dec 2026.",
+   "links": [
+    {
+     "label": "Email CV — brightschool76282@gmail.com",
+     "url": "mailto:brightschool76282@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/reel/DhUkhwkpF3U/",
+     "primary": false
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": true,
+   "experience": "Prior experience preferred",
+   "qualification": "Relevant educational qualifications and good communication; matching poster lists TTC/D.El.Ed or Degree/PG with B.Ed",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "₹13,000–₹15,000/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-10",
+   "lastDateLabel": "Closing date 10 Jan 2027",
+   "warning": "Borderline for a fresher without B.Ed — the poster criteria may be enforced at shortlisting. Ask who the employer is before sending certificates.",
+   "tags": [
+    "Islamic Studies"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "blossom-manjeri-islamic",
+   "title": "Teacher — Islamic Studies (all subjects)",
+   "org": "Blossom Public School",
+   "place": "Manjeri, Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "arabic": true,
+   "desc": "Teachers wanted for all subjects including Islamic Studies. Send CV to manjerhr@gmail.com or WhatsApp 8137841254 before 10 Jan 2027.",
+   "links": [
+    {
+     "label": "Email CV — manjerhr@gmail.com",
+     "url": "mailto:manjerhr@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "WhatsApp 8137841254",
+     "url": "https://wa.me/918137841254",
+     "primary": false
+    },
+    {
+     "label": "Source listing",
+     "url": "https://www.simplyhired.co.in/job/4VF0i4qwOn4qn7Wo2qulgO6JrICuZU6DiT7h2HuAEGH-QpxCewOeQA",
+     "primary": false
+    }
+   ],
+   "grad": 4
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated in school poster",
+   "qualification": "Not stated in the school's 23 Nov 2026 poster — confirm requirements with the school",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted 23 Nov 2026, no deadline stated; confirm still open",
+   "warning": "",
+   "tags": [
+    "Confirm still open"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "rims-prt-arabic",
+   "title": "PRT Arabic Teacher",
+   "org": "RIMS International School",
+   "place": "Varamkadavu, Varam P.O., Kannur",
+   "districts": [
+    "Kannur"
+   ],
+   "arabic": true,
+   "desc": "Primary Arabic teacher vacancy. Send CV to hr@rimskannur.ac.in or call 8137869370. Confirm the post is still open first.",
+   "links": [
+    {
+     "label": "Email CV — hr@rimskannur.ac.in",
+     "url": "mailto:hr@rimskannur.ac.in",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DgFV-HdHVlT/",
+     "primary": false
+    }
+   ],
+   "grad": 5
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated in the notice",
+   "qualification": "Not stated in the notice — government LP Arabic posts normally require the prescribed Arabic qualification and KTET",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2026-12-28",
+   "lastDateLabel": "Walk-in interview 28 Dec 2026, 11:00 AM at the school",
+   "warning": "Urgent — eligibility is not stated in the notice. Confirm qualification/documents before travelling; likely a temporary appointment.",
+   "tags": [
+    "Walk-in interview",
+    "Urgent",
+    "Government school"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "melmuri-jlt-arabic",
+   "title": "Junior Language Teacher (Arabic) — walk-in interview",
+   "org": "Melmuri Central GLP School",
+   "place": "Melmuri, Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "arabic": true,
+   "desc": "Interview for the vacant JLT Arabic post on 28 Dec 2026 at 11:00 AM at the school premises, per District Information Office, Malappuram (posted 24 Dec 2026). Attend with certificates.",
+   "links": [
+    {
+     "label": "Official notice (District Information Office)",
+     "url": "https://www.facebook.com/informationofficemalappuram/posts/pfbid02MRBd2SiPT6sEz1uvReUZiwRb3hSbVRwPkhKthbV5tG7LtuycyVgMw8vojNGBvg4Bl",
+     "primary": true
+    }
+   ],
+   "grad": 6
+  },
+  {
+   "fresher": false,
+   "experience": "Experienced, dedicated teachers sought",
+   "qualification": "No B.Ed mentioned on the poster; excellent class management and fluency in English",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted 25 Dec 2026, no deadline stated",
+   "warning": "Poster asks for experienced teachers — a fresher application is speculative; no formal B.Ed bar is stated.",
+   "tags": [
+    "CBSE school",
+    "Recent posting"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "mems-thenhipalam-teachers",
+   "title": "Teachers — all subjects",
+   "org": "MEMS English Medium School",
+   "place": "Thenhipalam P.O., Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "desc": "CBSE school hiring teachers for all subjects. Send resume to mems.school@gmail.com. Pitch teaching strength, demo class and AI classroom skills.",
+   "links": [
+    {
+     "label": "Email resume — mems.school@gmail.com",
+     "url": "mailto:mems.school@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/reel/DhZaTD7T0qR/",
+     "primary": false
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers may apply — prior teaching experience is an advantage",
+   "qualification": "Graduate/Postgraduate in any discipline with positive English proficiency and communication skills; training and materials provided",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "anyQual": false,
+   "salary": "₹15,000–₹20,000/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — published 18 Dec 2026, no deadline stated",
+   "warning": "",
+   "tags": [
+    "Freshers may apply",
+    "English"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "langfort-english-malappuram",
+   "title": "Communicative English Teacher",
+   "org": "LangFort Skill Lab LLP (partner schools)",
+   "place": "Partner schools, Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "desc": "Teach communicative English in partner schools, 5 days a week, in person. BA English graduates are eligible as freshers.",
+   "links": [
+    {
+     "label": "Apply / source listing",
+     "url": "https://www.kitjob.in/job/361921226/communicative-english-teacher-malappuram-india",
+     "primary": true
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers may apply — prior teaching experience is an advantage",
+   "qualification": "Graduate/Postgraduate in any discipline with positive English proficiency and communication skills; training and materials provided",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "anyQual": false,
+   "salary": "₹15,000–₹20,000/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — published 15 Dec 2026, no deadline stated",
+   "warning": "",
+   "tags": [
+    "Freshers may apply",
+    "English"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "langfort-english-kochi",
+   "title": "Communicative English Teacher",
+   "org": "LangFort Skill Lab LLP (partner schools)",
+   "place": "Partner schools, Kochi",
+   "districts": [
+    "Ernakulam"
+   ],
+   "desc": "Teach communicative English in partner schools in Kochi, 5 days a week, in person. BA English graduates are eligible as freshers.",
+   "links": [
+    {
+     "label": "Apply / source listing",
+     "url": "https://www.kitjob.in/job/361217695/communicative-english-teacher-kochi",
+     "primary": true
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": true,
+   "experience": "Training/teaching experience preferred",
+   "qualification": "Strong spoken and written English, communication/presentation skills, basic computer skills",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "₹10,000–₹15,000/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — published 13 Dec 2026, no deadline stated",
+   "warning": "",
+   "tags": [
+    "Hybrid",
+    "English"
+   ],
+   "regions": [
+    "Kerala",
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching"
+   ],
+   "id": "studwise-spoken-english",
+   "title": "Spoken English Trainer",
+   "org": "Studwise",
+   "place": "Malappuram (hybrid remote)",
+   "districts": [
+    "Malappuram",
+    "Remote / Online"
+   ],
+   "desc": "Spoken English training including visa/university interview coaching, hybrid remote from Malappuram.",
+   "links": [
+    {
+     "label": "Apply / source listing",
+     "url": "https://www.kitjob.in/job/360609425/spoken-english-trainer-malappuram",
+     "primary": true
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": false,
+   "experience": "Qualified and experienced candidates sought",
+   "qualification": "No specific degree/B.Ed stated in the post; attractive salary package and accommodation mentioned (amount not stated)",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted 7 Dec 2026, no deadline stated",
+   "warning": "Experience preferred and far from Wayanad/Malappuram — accommodation helps relocation.",
+   "tags": [
+    "Accommodation",
+    "English"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "kmj-english-kollam",
+   "title": "English Teacher",
+   "org": "KMJ English Medium School",
+   "place": "Kulathupuzha, Kollam",
+   "districts": [
+    "Kollam"
+   ],
+   "desc": "CBSE school English teacher vacancy with accommodation. Send bio-data to kmjtrust.school@gmail.com or WhatsApp 8304091763 (WhatsApp only).",
+   "links": [
+    {
+     "label": "Email bio-data — kmjtrust.school@gmail.com",
+     "url": "mailto:kmjtrust.school@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "WhatsApp 8304091763",
+     "url": "https://wa.me/918304091763",
+     "primary": false
+    },
+    {
+     "label": "Source post",
+     "url": "https://www.threads.com/@raneezpkpuram/post/DgrCCyNjOJd",
+     "primary": false
+    }
+   ],
+   "grad": 4
+  },
+  {
+   "fresher": false,
+   "experience": "Not stated",
+   "qualification": "Graduation and TTC as stated on the poster (Computer and Pre-primary posts also listed)",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Call first — posted 30 Nov 2026, no deadline stated",
+   "warning": "TTC is listed and the poster is about 4 weeks old — call before applying.",
+   "tags": [
+    "Confirm still open",
+    "English"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "darulhuda-english-pariyaram",
+   "title": "English Teacher",
+   "org": "Darul Huda English Medium School",
+   "place": "Pariyaram, Koranpeedika",
+   "districts": [
+    "Statewide"
+   ],
+   "desc": "English teacher vacancy. Call 9947464634, 9656371079 or 9497606372 to confirm the post is still open.",
+   "links": [
+    {
+     "label": "Call 9947464634",
+     "url": "tel:+919947464634",
+     "primary": true
+    },
+    {
+     "label": "Source post",
+     "url": "https://www.facebook.com/ebrahim.ma.984/posts/pfbid023vVuTw176qZo3rvzsKxbcuiqH28zPwwDjyDd4AE3hna5Ptk32RxrndyMW4cwiLiDl",
+     "primary": false
+    }
+   ],
+   "grad": 5
+  },
+  {
+   "fresher": false,
+   "experience": "Teaching experience, English fluency and SET/CTET/KTET desirable",
+   "qualification": "PGT: PG + B.Ed; TGT: Graduate/PG + B.Ed; PRT: Graduate + B.Ed/TTC/D.El.Ed",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-10",
+   "lastDateLabel": "Send CV by 10 Jan 2027",
+   "warning": "B.Ed/TTC/D.El.Ed is stated for TGT/PRT tiers — a fresher without B.Ed does not meet stated criteria. Apply for Arabic & Moral Science leading with Arabic PG/Kalami and ask if the Islamic qualification is accepted; never claim B.Ed.",
+   "tags": [
+    "2027–28",
+    "B.Ed stated — honest gap"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "ansar-arabic-moral-2027",
+   "title": "Arabic & Moral Science Teacher 2027–28 (English also listed)",
+   "org": "Ansar English School",
+   "place": "Perumpilavu, Karikkad P.O., Thrissur",
+   "districts": [
+    "Thrissur"
+   ],
+   "arabic": true,
+   "desc": "CBSE teacher recruitment for 2027–28 including Arabic & Moral Science and English. Send CV to hr@ansar.in by 10 Jan 2027. Mobile 9188909893.",
+   "links": [
+    {
+     "label": "Email CV — hr@ansar.in",
+     "url": "mailto:hr@ansar.in",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DgwSuKJiVyg/",
+     "primary": false
+    }
+   ],
+   "grad": 6
+  },
+  {
+   "fresher": false,
+   "experience": "Teaching experience, English fluency and SET/CTET/KTET desirable",
+   "qualification": "PGT: PG + B.Ed; TGT: Graduate/PG + B.Ed; PRT: Graduate + B.Ed/TTC/D.El.Ed",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-10",
+   "lastDateLabel": "Send CV by 10 Jan 2027",
+   "warning": "B.Ed/TTC/D.El.Ed is stated — a fresher without B.Ed does not meet stated criteria. Speculative application only, leading with Arabic PG/Kalami.",
+   "tags": [
+    "2027–28",
+    "B.Ed stated — honest gap"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "nationalhuda-arabic-moral-2027",
+   "title": "Arabic & Moral Science Teacher 2027–28 (English also listed)",
+   "org": "National Huda Central School",
+   "place": "Chavakkad, Orumanayoor, Thrissur",
+   "districts": [
+    "Thrissur"
+   ],
+   "arabic": true,
+   "desc": "Teacher recruitment for 2027–28 including Arabic & Moral Science and English. Send CV to hr@nationalhuda.com by 10 Jan 2027, or use the school careers form. Phone +91 8281553972.",
+   "links": [
+    {
+     "label": "Email CV — hr@nationalhuda.com",
+     "url": "mailto:hr@nationalhuda.com",
+     "primary": true
+    },
+    {
+     "label": "School careers page",
+     "url": "https://nationalhuda.com/submenudisplay/Careers",
+     "primary": false
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DhE1DrFhhn9/",
+     "primary": false
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": false,
+   "experience": "Not stated",
+   "qualification": "Relevant degree and B.Ed; excellent English proficiency. Posts from KG to Higher Secondary",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-10",
+   "lastDateLabel": "Apply by 10 Jan 2027",
+   "warning": "B.Ed is explicitly required — BA English alone does not meet stated criteria; speculative application only.",
+   "tags": [
+    "B.Ed required — honest gap",
+    "English"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "islahiya-english-malappuram",
+   "title": "English Teacher / Primary Teacher",
+   "org": "Islahiya English Medium HSS",
+   "place": "Varangode, Down Hill P.O., Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "desc": "English and Primary teacher vacancies (also Maths, Science, Social Studies, IT, PET). Send CV to careers.islahiya@gmail.com by 10 Jan 2027.",
+   "links": [
+    {
+     "label": "Email CV — careers.islahiya@gmail.com",
+     "url": "mailto:careers.islahiya@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DhLDjDjR6lx/",
+     "primary": false
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": false,
+   "experience": "Not stated",
+   "qualification": "MA English + B.Ed as stated on the school poster dated 26 Dec 2026",
+   "quals": [
+    "PG"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2026-12-29",
+   "lastDateLabel": "Send CV within 3 days of 26 Dec 2026 (by about 29 Dec)",
+   "warning": "MA English + B.Ed required as stated — BA English without B.Ed does not meet criteria; future-goal/speculative only.",
+   "tags": [
+    "MA + B.Ed — honest gap",
+    "Urgent"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "alirshad-english-omassery",
+   "title": "English Teacher",
+   "org": "Al Irshad Central School",
+   "place": "Thechiyad, Neeleswaram P.O., Omassery, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "desc": "CBSE school English teacher vacancy. Send CV to hr.alirshad@gmail.com or WhatsApp 9645434552 within 3 days.",
+   "links": [
+    {
+     "label": "Email CV — hr.alirshad@gmail.com",
+     "url": "mailto:hr.alirshad@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DhaPPObimjq/",
+     "primary": false
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": false,
+   "experience": "Minimum 2 years CBSE experience (per listing summary)",
+   "qualification": "Subject teachers for English, Malayalam, Science, Hindi, Social Science and Mathematics; B.Ed required per listing summary",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted early Dec 2026, no deadline stated",
+   "warning": "B.Ed plus 2 years CBSE experience stated — not fresher-eligible on stated criteria; future-goal only.",
+   "tags": [
+    "2027–28",
+    "B.Ed + experience — honest gap"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "majlis-english-kasaragod",
+   "title": "Subject Teachers 2027–28 (English, Malayalam, Hindi and others)",
+   "org": "Majlis English Medium School",
+   "place": "Manhampara, Kasaragod",
+   "districts": [
+    "Kasaragod"
+   ],
+   "desc": "CBSE school hiring teaching and student support staff for 2027–28. Send CV with qualification and experience certificates to hr@majlisschool.in. Contact +91 8606826947.",
+   "links": [
+    {
+     "label": "Email CV — hr@majlisschool.in",
+     "url": "mailto:hr@majlisschool.in",
+     "primary": true
+    },
+    {
+     "label": "Source post",
+     "url": "https://www.linkedin.com/posts/sayyed-ahammed-misbah_we-are-hiring-activity-7535716987931488256-4Oq1",
+     "primary": false
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": false,
+   "experience": "Qualified candidates to contact directly",
+   "qualification": "Specifics not stated — aided UP Arabic appointments normally require prescribed Arabic qualification and KTET",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Retirement vacancy from 1 June 2027 (2027–28) — call now",
+   "warning": "Not an immediate job, and KTET/prescribed qualification is likely — confirm by phone before relying on it.",
+   "tags": [
+    "2027–28",
+    "Aided school"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "trk-up-arabic-valanchery",
+   "title": "Upper Primary Arabic Teacher (aided, from 1 June 2027)",
+   "org": "T.R.K. U.P. School (Aided)",
+   "place": "Valanchery, Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "arabic": true,
+   "desc": "Upper Primary Arabic retirement vacancy arising 1 June 2027 for the 2027–28 academic year. Contact 9447042754 directly to learn exact qualifications.",
+   "links": [
+    {
+     "label": "Call 9447042754",
+     "url": "tel:+919447042754",
+     "primary": true
+    },
+    {
+     "label": "Source post",
+     "url": "https://www.instagram.com/reel/DgaQt6Khd5N/",
+     "primary": false
+    }
+   ],
+   "grad": 4
+  },
+  {
+   "fresher": false,
+   "experience": "Candidates with required qualifications",
+   "qualification": "Standard HSST (Junior) qualification is Master's with B.Ed and SET — notice says bring original certificates",
+   "quals": [
+    "PG"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2026-12-28",
+   "lastDateLabel": "Walk-in interview 28 Dec 2026, 10:30 AM",
+   "warning": "B.Ed + SET normally required — a PG fresher without B.Ed/SET is not eligible on standard criteria; future-goal only.",
+   "tags": [
+    "Walk-in interview",
+    "B.Ed + SET — honest gap"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "ghss-thodiyoor-arabic",
+   "title": "HSST (Junior) Arabic — walk-in interview",
+   "org": "GHSS Thodiyoor",
+   "place": "Karunagappally, Kollam",
+   "districts": [
+    "Kollam"
+   ],
+   "arabic": true,
+   "desc": "Walk-in interview for the temporary HSST (Junior) Arabic post on 28 Dec 2026 at 10:30 AM with original certificates. Earlier round listed phone 0476 2865828.",
+   "links": [
+    {
+     "label": "Source post",
+     "url": "https://www.instagram.com/reel/DhS8yKnMIRg/",
+     "primary": true
+    }
+   ],
+   "grad": 5
+  },
+  {
+   "fresher": true,
+   "experience": "Qualification or relevant teaching experience; teaching children preferred",
+   "qualification": "Arabic / Islamic Studies qualification or relevant teaching experience; explain in Malayalam, English or both; accurate Tajweed and Makharij for Qur'an",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not disclosed",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": "2027-02-10",
+   "lastDateLabel": "Listing valid until 10 Feb 2027",
+   "warning": "",
+   "tags": [
+    "Remote / Online",
+    "Malayalam / English",
+    "Teaching demo",
+    "Entry level"
+   ],
+   "regions": [
+    "Kerala",
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Colleges & Institutions",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "zawiyah-online-islamic",
+   "title": "Online Islamic Teacher (Arabic, Qur'an & Tajweed, Islamic Studies)",
+   "org": "Zawiyah Online Islamic School",
+   "place": "Remote / Kerala",
+   "districts": [
+    "Remote / Online",
+    "Statewide"
+   ],
+   "arabic": true,
+   "desc": "Teach live online classes with children in Arabic, Qur'an & Tajweed and Islamic Studies. Entry level, full-time. To apply, give a 10–15 minute Google Meet teaching demo; the academic team confirms via WhatsApp.",
+   "links": [
+    {
+     "label": "Apply / source listing",
+     "url": "https://www.bestkaam.com/job/online-islamic-teacher-zawiyah-online-islamic-school-kerala-1-any-year-1034414",
+     "primary": true
+    },
+    {
+     "label": "LinkedIn listing",
+     "url": "https://www.linkedin.com/jobs/view/online-islamic-teacher-at-zawiyah-online-islamic-school-4496859536",
+     "primary": false
+    }
+   ],
+   "grad": 6
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers and experienced candidates can apply",
+   "qualification": "Male tutors; Hafiz & Qaari preferred; knowledge of Al-Qaida Noorania; Furqan Certification an added advantage",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not disclosed",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted 20 Dec 2026, no deadline stated",
+   "warning": "",
+   "tags": [
+    "Freshers welcome",
+    "Remote / Online"
+   ],
+   "regions": [
+    "Kerala",
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "alwise-quran-tutor",
+   "title": "Male Quran Tutor — Tajweed / Hifz / Arabic Grammar / Spoken Arabic",
+   "org": "Alwise Quran Academy",
+   "place": "Online (Kerala, evening hours)",
+   "districts": [
+    "Remote / Online",
+    "Statewide"
+   ],
+   "arabic": true,
+   "desc": "Online Qur'an tutoring in Tajweed, Hifz, Arabic Grammar and Spoken Arabic, evening hours. Freshers explicitly welcome. Apply on WhatsApp +91 6383174216.",
+   "links": [
+    {
+     "label": "WhatsApp +91 6383174216",
+     "url": "https://wa.me/916383174216",
+     "primary": true
+    },
+    {
+     "label": "Source listing",
+     "url": "http://jobs.teachup.in/jobs/22473-male-quran-tutor",
+     "primary": false
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated",
+   "qualification": "Fluency in Malayalam; good Tajweed and clear pronunciation; Hafiz/Hafidhah preferred",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted 16 Dec 2026, no deadline stated",
+   "warning": "Hafiz is preferred — if not a Hafiz, say so honestly and lead with a Tajweed/recitation demo.",
+   "tags": [
+    "Malayalam",
+    "Remote / Online"
+   ],
+   "regions": [
+    "Kerala",
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "athahseen-online-quran",
+   "title": "Online Quran Teacher (Male & Female)",
+   "org": "Athahseen Qur'an Academy",
+   "place": "Online",
+   "districts": [
+    "Remote / Online",
+    "Statewide"
+   ],
+   "arabic": true,
+   "desc": "Online Qur'an teaching for Malayalam-speaking students. Send CV on WhatsApp +91 9061909580.",
+   "links": [
+    {
+     "label": "WhatsApp CV +91 9061909580",
+     "url": "https://wa.me/919061909580",
+     "primary": true
+    },
+    {
+     "label": "Academy post",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0KsdNothFPBZWdV9hEfospbrDEygiJJh55M8tdf3qG6GTgC5B5ZZULM5Coowyq4gVl&id=100064201686160",
+     "primary": false
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": true,
+   "experience": "Teaching experience preferred, not required in listing",
+   "qualification": "Conversational Arabic C1 or above; CEFR familiarity a plus",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Hiring now — checked 27 Dec 2026, no deadline stated",
+   "warning": "Apply only if conversational Arabic is genuinely C1 level.",
+   "tags": [
+    "Remote / Online",
+    "Hiring now"
+   ],
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "alkhair-arabic-teacher",
+   "title": "Arabic Language Teacher (Online)",
+   "org": "Al Khair Educational Foundation",
+   "place": "Online — teach from anywhere",
+   "districts": [
+    "Remote / Online"
+   ],
+   "arabic": true,
+   "desc": "Teach Arabic online to students across India and beyond. Employer careers page says hiring now and replies within 3 working days.",
+   "links": [
+    {
+     "label": "Apply — employer careers page",
+     "url": "https://alkhairedu.com/careers",
+     "primary": true
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated as mandatory",
+   "qualification": "Hifz or Alimiyyah preferred; strong Tajweed; able to teach mixed levels",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Hiring now — checked 27 Dec 2026, no deadline stated",
+   "warning": "",
+   "tags": [
+    "Remote / Online",
+    "Hiring now"
+   ],
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "alkhair-quran-islamic",
+   "title": "Qur'an & Islamic Studies Teacher (Online)",
+   "org": "Al Khair Educational Foundation",
+   "place": "Online — teach from anywhere",
+   "districts": [
+    "Remote / Online"
+   ],
+   "arabic": true,
+   "desc": "Teach Qur'an and Islamic Studies online to mixed levels. Employer careers page says hiring now; selection includes a sample lesson.",
+   "links": [
+    {
+     "label": "Apply — employer careers page",
+     "url": "https://alkhairedu.com/careers",
+     "primary": true
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": true,
+   "experience": "No years-of-experience requirement stated; demo class and credential check",
+   "qualification": "Hafiz, Qari, Alim or Alimah reading with Tajweed; sanad/Ijazah a plus; Hifz role requires Hafiz",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Paid monthly — amount agreed after demo (no figure stated)",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — application page live 27 Dec 2026, no closing date stated",
+   "warning": "",
+   "tags": [
+    "Remote / Online",
+    "Evening hours"
+   ],
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "iqraexpert-quran-teacher",
+   "title": "Online Quran Teacher — Noorani Qaida/Nazra, Tajweed, Hifz",
+   "org": "IqraExpert",
+   "place": "Work from home, India (evenings/nights IST)",
+   "districts": [
+    "Remote / Online"
+   ],
+   "arabic": true,
+   "desc": "Live 1-to-1 online Qur'an classes on Google Meet, mostly 5 PM–midnight IST, for teachers living in India.",
+   "links": [
+    {
+     "label": "Apply — teach with us",
+     "url": "https://iqraexpert.com/teach-with-us",
+     "primary": true
+    }
+   ],
+   "grad": 4
+  },
+  {
+   "fresher": false,
+   "experience": "Qualified in Tajweed and Hifz; 5-minute demo for shortlisted candidates",
+   "qualification": "Tajweed and Hifz qualification; patient with children aged 5–13; fluent English; comfortable teaching by video call",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Competitive pay per session — no amount stated",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — hiring posts 11 and 20 Dec 2026, no deadline stated",
+   "warning": "Tajweed + Hifz qualification expected — apply only if genuinely qualified.",
+   "tags": [
+    "Remote / Online",
+    "Children 5–13"
+   ],
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "mykidsdeen-quran-teacher",
+   "title": "Indian Quran Teacher (Male & Female)",
+   "org": "MyKidsDeen Academy",
+   "place": "Work from home, India (flexible hours)",
+   "districts": [
+    "Remote / Online"
+   ],
+   "arabic": true,
+   "desc": "Teach Qur'an online to children aged 5–13 from home in India, flexible hours. Contact +91 8882921131.",
+   "links": [
+    {
+     "label": "WhatsApp +91 8882921131",
+     "url": "https://wa.me/918882921131",
+     "primary": true
+    },
+    {
+     "label": "Academy post",
+     "url": "https://www.instagram.com/p/DgzC4uKxFyG/",
+     "primary": false
+    }
+   ],
+   "grad": 5
+  },
+  {
+   "fresher": true,
+   "experience": "Teaching experience preferred, not mandatory",
+   "qualification": "Strong command of Arabic; good communication; passion for teaching and child development",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not disclosed",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — posted 5 Dec 2026, no deadline stated; confirm still open",
+   "warning": "",
+   "tags": [
+    "Remote / Online",
+    "Confirm still open"
+   ],
+   "regions": [
+    "Kerala",
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "acumen-online-arabic",
+   "title": "Online Arabic Teacher",
+   "org": "Acumen Edu",
+   "place": "Online from home, Kerala",
+   "districts": [
+    "Remote / Online",
+    "Statewide"
+   ],
+   "arabic": true,
+   "desc": "Teach Arabic online from home. Apply on WhatsApp +91 9846123798 and confirm the post is still unfilled.",
+   "links": [
+    {
+     "label": "WhatsApp +91 9846123798",
+     "url": "https://wa.me/919846123798",
+     "primary": true
+    },
+    {
+     "label": "Source listing",
+     "url": "http://jobs.teachup.in/jobs/5319-online-arabic-teacher",
+     "primary": false
+    }
+   ],
+   "grad": 6
+  },
+  {
+   "fresher": false,
+   "experience": "Qualification certificate required before starting",
+   "qualification": "Ijazah, Alimiyyah, hifz/tajweed certificate, or degree in Islamic Studies/Arabic; teach confidently in English",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Estimate only: about £330/month for 1 hour/week with a full group — not a guaranteed wage",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": "2027-01-16",
+   "lastDateLabel": "Open until 16 Jan 2027",
+   "warning": "Earnings depend on bookings and class size; income is not guaranteed.",
+   "tags": [
+    "Remote / Online",
+    "Adults only from India",
+    "Self-employed"
+   ],
+   "regions": [
+    "India",
+    "Remote / Online",
+    "Gulf / Abroad"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "ustadhs-quranic-arabic-l1",
+   "title": "Online Arabic Teacher: Qur'anic Arabic Level 1 (Adults)",
+   "org": "Ustadhs",
+   "place": "Remote, self-employed — adults' classes from India",
+   "districts": [
+    "Remote / Online"
+   ],
+   "arabic": true,
+   "desc": "Teach Qur'anic Arabic Level 1 to adult learners online, self-employed. From India, choose an adults'/sisters'/over-60s variant — children's classes need a UK enhanced DBS or accepted equivalent.",
+   "links": [
+    {
+     "label": "Apply / course page",
+     "url": "https://ustadhs.com/courses-to-teach/arabic-quranic-level-1-elders",
+     "primary": true
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": false,
+   "experience": "Qualification certificate required before starting",
+   "qualification": "Ijazah, Alimiyyah, hifz completion or tajweed certificate, or degree in Islamic Studies/Arabic; confident English; mainstream Sunni teaching",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Estimate only: about £14–£42/hour depending on class size/attendance — not guaranteed",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": "2027-01-18",
+   "lastDateLabel": "Apply by 18 Jan 2027",
+   "warning": "Income depends on bookings; payment is via UK bank details/Wise/Payoneer where available.",
+   "tags": [
+    "Remote / Online",
+    "Adults only from India",
+    "Self-employed"
+   ],
+   "regions": [
+    "India",
+    "Remote / Online",
+    "Gulf / Abroad"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "ustadhs-online-quran",
+   "title": "Online Quran Teacher (Self-Employed, Adults from India)",
+   "org": "Ustadhs",
+   "place": "Remote, self-employed — adults' classes from India",
+   "districts": [
+    "Remote / Online"
+   ],
+   "arabic": true,
+   "desc": "Teach Qur'an online to adult learners, self-employed, part-time. From India you may teach adults only; children's classes require UK enhanced DBS or accepted equivalent.",
+   "links": [
+    {
+     "label": "Apply / teaching jobs page",
+     "url": "https://ustadhs.com/online-quran-teaching-jobs",
+     "primary": true
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": true,
+   "experience": "No minimum years stated in listing",
+   "qualification": "Fluent spoken/written Arabic and English; Arabic–English translation with medical terminology; interpreting for Arabic-speaking patients; sales/lead-conversion skills also listed",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated in listing; food and accommodation mentioned",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Apply soon — published 14 Dec 2026, no deadline stated",
+   "warning": "",
+   "tags": [
+    "Arabic + English",
+    "Food & accommodation mentioned"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Translation"
+   ],
+   "categories": [
+    "Translation",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "medure-arabic-linguist",
+   "title": "Arabic Linguist (Translator / Interpreter)",
+   "org": "Medure International Ayurveda Hospital",
+   "place": "Kottakkal, Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "arabic": true,
+   "desc": "Full-time on-site Arabic linguist role at Kottakkal: translation, transcription and patient interpreting. A non-teaching Arabic option while applying for teaching posts.",
+   "links": [
+    {
+     "label": "Apply / source listing",
+     "url": "https://localizationacademy.com/job/arabic-linguist-bc6783f9/",
+     "primary": true
+    }
+   ],
+   "grad": 2
+  }
+ ]
 }
