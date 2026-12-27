@@ -1389,7 +1389,10 @@ function renderNav(){
   $$("[data-icon]").forEach(function(el){ el.innerHTML = icon(el.getAttribute("data-icon"), el.getAttribute("data-icon")==="verified" ? "verified" : ""); });
   $("#drawerClose").innerHTML = icon("x");
 }
-function go(view){
+function go(view, fromBack){
+  if(!fromBack && view !== state.view){
+    try{ history.pushState({ilmView:view}, ""); }catch(e){}
+  }
   state.view = view;
   $$(".view").forEach(function(v){ v.classList.toggle("on", v.id === "view-"+view); });
   renderNav();
@@ -1397,6 +1400,15 @@ function go(view){
   if(view === "profile") renderProfile();
   if(view === "jobs") renderJobs();
 }
+
+/* Back button: Jobs/any section -> Home first; Back again on Home exits.
+   Open modal/drawer closes first. */
+window.addEventListener("popstate", function(){
+  var modal = $("#modalWrap"), drawer = $("#drawer");
+  if(modal && modal.classList.contains("on")){ closeModal(); try{ history.pushState({ilmView:state.view}, ""); }catch(e){} return; }
+  if(drawer && drawer.classList.contains("on")){ closeDrawer(); try{ history.pushState({ilmView:state.view}, ""); }catch(e){} return; }
+  if(state.view !== "home"){ go("home", true); }
+});
 
 /* ================= date helpers ================= */
 function daysLeft(iso){
@@ -1849,6 +1861,7 @@ function closeDrawer(){ $("#drawer").classList.remove("on"); $("#scrim").classLi
 
 /* ================= modal ================= */
 function openModal(html, wide){
+  try{ history.pushState({ilmModal:true}, ""); }catch(e){}
   var box = $("#modalBox");
   box.className = "modal" + (wide ? " wide" : "");
   box.innerHTML = html;
