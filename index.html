@@ -824,6 +824,11 @@ img,video,canvas,svg{max-width:100%}
 .pill-text small{font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill-count{flex:0 0 auto;background:#c9a35c;color:#07332a;font-weight:900;font-size:13px;border-radius:99px;padding:4px 11px}
 @media(prefers-reduced-motion:reduce){.pill-face{animation:none}.pill-face .peek-eye{animation:none}}
+
+/* No text selection/copy on touch (inputs stay selectable) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
 </style>
 </head>
 <body>
