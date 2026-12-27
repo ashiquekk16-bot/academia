@@ -1571,6 +1571,45 @@ var state = {
   notified:{}, savedJobs:{}, applied:{}, registered:{}, savedFeed:{}, profileTab:"posts", cvProfile:null, cvDraft:null
 };
 
+/* ===== Permanent phone storage (localStorage) =====
+   Saved/applied/notified jobs, registered programmes, own posts and CV
+   profile stay on the student's phone after closing the app. Nothing is
+   sent to any server. */
+var ILM_STORE_KEY = "ilm-student-data-v1";
+function ilmSave(){
+  try{
+    localStorage.setItem(ILM_STORE_KEY, JSON.stringify({
+      savedJobs:state.savedJobs, applied:state.applied, notified:state.notified,
+      registered:state.registered, savedFeed:state.savedFeed,
+      userPosts:userPosts, cvProfile:state.cvProfile
+    }));
+  }catch(e){}
+}
+(function ilmLoad(){
+  try{
+    var raw = localStorage.getItem(ILM_STORE_KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(d.savedJobs) state.savedJobs = d.savedJobs;
+    if(d.applied) state.applied = d.applied;
+    if(d.notified) state.notified = d.notified;
+    if(d.registered) state.registered = d.registered;
+    if(d.savedFeed) state.savedFeed = d.savedFeed;
+    if(Array.isArray(d.userPosts)) userPosts = d.userPosts;
+    if(d.cvProfile) state.cvProfile = d.cvProfile;
+  }catch(e){}
+})();
+var ilmLastSnapshot = "";
+setInterval(function(){
+  try{
+    var snap = JSON.stringify([state.savedJobs,state.applied,state.notified,state.registered,state.savedFeed,userPosts,state.cvProfile]);
+    if(snap !== ilmLastSnapshot){ ilmLastSnapshot = snap; ilmSave(); }
+  }catch(e){}
+}, 800);
+document.addEventListener("visibilitychange", function(){ if(document.hidden) ilmSave(); });
+window.addEventListener("pagehide", ilmSave);
+window.addEventListener("beforeunload", ilmSave);
+
 /* ================= toast ================= */
 var toastTimer;
 function toast(msg){
