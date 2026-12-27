@@ -618,6 +618,32 @@ img,video,canvas,svg{max-width:100%}
 .view,.content,.feed-col,main,section,article{max-width:100%;min-width:0}
 .stories,.chip-row,.quick-chip-row{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .bottomnav{touch-action:none}
+
+/* ===== CV Creator ===== */
+.cv-options{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+.mc-sec{margin:0 0 20px}
+.mc-sec>h3{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.mc-sec>h3 .mc-step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
+.mc-sec>p{margin:0 0 12px;color:var(--ink2);font-size:13px}
+.mc-chip{min-height:44px}
+.mc-lang-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.mc-lang-row .edit-chip{flex:1;text-align:left;min-height:44px}
+.mc-lang-row select{width:148px;max-width:46%;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:11px 12px;min-height:46px;font-size:16px;color:inherit}
+.mc-lang-row select:disabled{opacity:.45}
+.mc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mc-actions .btn{width:100%}
+.mc-actions .mc-wide{grid-column:1/-1}
+.mc-preview-wrap{border:1px solid var(--line);border-radius:20px;padding:12px;background:var(--surface2);overflow:hidden}
+.mc-preview{max-width:100%;overflow-wrap:break-word}
+.mc-danger{color:#c81e3a!important}
+@media(max-width:480px){.mc-actions{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
+#mcPrintArea{display:none}
+@media print{
+  body *{visibility:hidden!important}
+  #mcPrintArea{display:block!important;visibility:visible!important;position:absolute;top:0;left:0;width:100%}
+  #mcPrintArea *{visibility:visible!important}
+  @page{margin:12mm}
+}
 </style>
 </head>
 <body>
@@ -669,7 +695,7 @@ img,video,canvas,svg{max-width:100%}
               <div class="cv-copy"><h2>Upload CV • Find My Best Job</h2>
               <p>Smart CV Match reads your CV and ranks suitable real jobs for your qualification, languages and skills.</p>
               <p class="cv-privacy">Your CV is read on your device only. It is not sent or stored.</p></div>
-              <button class="btn primary" data-cv-open>Upload CV</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" data-cv-open>Upload CV</button><button class="btn ghost" data-cv-create>Create My CV</button></div>
             </div>
             <div class="stories" id="stories"></div>
             <div class="chip-row" id="feedChips"></div>
@@ -731,7 +757,7 @@ img,video,canvas,svg{max-width:100%}
           <div class="cv-copy"><h2>Upload CV • Find My Best Job</h2>
           <p>Smart CV Match: upload, paste or build your profile, correct what we find, then see your Top 5 suitable jobs.</p>
           <p class="cv-privacy">Your CV is read on your device only. It is not sent or stored.</p></div>
-          <button class="btn primary" data-cv-open>Upload CV</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" data-cv-open>Upload CV</button><button class="btn ghost" data-cv-create>Create My CV</button></div>
         </div>
         <section class="cv-results" id="cvResults" aria-live="polite"></section>
         <div class="pathway-card">
@@ -804,7 +830,7 @@ img,video,canvas,svg{max-width:100%}
             <div class="profile-actions">
               <button class="btn primary" data-create>New post</button>
               <button class="btn ghost" data-nav="programmes">My programmes</button>
-              <button class="btn ghost" data-nav="jobs">Find a job</button><button class="btn ghost" data-cv-open>Upload CV • Smart Match</button>
+              <button class="btn ghost" data-nav="jobs">Find a job</button><button class="btn ghost" data-cv-open>Upload CV • Smart Match</button><button class="btn primary" data-cv-create>Create My CV</button>
             </div>
           </div>
         </div>
@@ -1303,7 +1329,7 @@ var state = {
   view:"home", feedFilter:"All", exploreFilter:"All", progFilter:"All", districtFilter:"All districts",
   jobQuery:"", jobCategory:"All categories", jobDistrict:"All districts", jobQualification:"All qualifications",
   jobFresher:false, jobSort:"date-asc", jobQuick:"All jobs", jobLocation:"All",
-  notified:{}, savedJobs:{}, applied:{}, registered:{}, savedFeed:{}, profileTab:"posts", cvProfile:null, cvDraft:null
+  notified:{}, savedJobs:{}, applied:{}, registered:{}, savedFeed:{}, profileTab:"posts", cvProfile:null, cvDraft:null, myCV:null
 };
 
 /* ===== Permanent phone storage (localStorage) =====
@@ -1316,7 +1342,7 @@ function ilmSave(){
     localStorage.setItem(ILM_STORE_KEY, JSON.stringify({
       savedJobs:state.savedJobs, applied:state.applied, notified:state.notified,
       registered:state.registered, savedFeed:state.savedFeed,
-      userPosts:userPosts, cvProfile:state.cvProfile
+      userPosts:userPosts, cvProfile:state.cvProfile, myCV:state.myCV
     }));
   }catch(e){}
 }
@@ -1332,12 +1358,13 @@ function ilmSave(){
     if(d.savedFeed) state.savedFeed = d.savedFeed;
     if(Array.isArray(d.userPosts)) userPosts = d.userPosts;
     if(d.cvProfile) state.cvProfile = d.cvProfile;
+    if(d.myCV) state.myCV = d.myCV;
   }catch(e){}
 })();
 var ilmLastSnapshot = "";
 setInterval(function(){
   try{
-    var snap = JSON.stringify([state.savedJobs,state.applied,state.notified,state.registered,state.savedFeed,userPosts,state.cvProfile]);
+    var snap = JSON.stringify([state.savedJobs,state.applied,state.notified,state.registered,state.savedFeed,userPosts,state.cvProfile,state.myCV]);
     if(snap !== ilmLastSnapshot){ ilmLastSnapshot = snap; ilmSave(); }
   }catch(e){}
 }, 800);
@@ -2063,6 +2090,7 @@ function openCV(){
       '<button class="cv-option" data-cv-mode="upload"><b>Upload CV</b><span>PDF, DOCX or TXT from your phone or computer.</span></button>'+
       '<button class="cv-option" data-cv-mode="paste"><b>Paste CV text</b><span>Copy your CV text and paste it here.</span></button>'+
       '<button class="cv-option" data-cv-mode="build"><b>No CV? Build profile</b><span>Answer with chips in about 1 minute.</span></button>'+
+      '<button class="cv-option" data-cv-create><b>Create My CV</b><span>Make a beautiful CV in the app, download PDF, then match jobs.</span></button>'+
     "</div>"+
     '<div id="cvStep"></div>'+
     (state.cvProfile ? '<button class="btn ghost" data-cv-clear>Clear CV / Profile</button>' : "")+
@@ -2268,18 +2296,293 @@ function renderCVResults(){
 }
 function renderProfileCV(){
   var box = $("#profileCV"); if(!box) return;
-  if(!state.cvProfile){ box.innerHTML = ""; return; }
-  var p = state.cvProfile;
-  box.innerHTML = '<div class="profile-cv-summary"><b>Smart CV Match profile</b><p>'+
-    esc([].concat(p.qualifications, p.languages, p.skills).slice(0,10).join(" • ") || "Profile saved for this session")+
-    '</p><p class="cv-privacy">Your CV is read on your device only. It is not sent or stored.</p>'+
-    '<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary small" data-cv-results>See my Top 5 jobs</button>'+
-    '<button class="btn ghost small" data-cv-open>Edit profile</button><button class="btn ghost small" data-cv-clear>Clear CV / Profile</button></div></div>';
+  var html = "";
+  if(state.myCV){
+    var cv = state.myCV;
+    html += '<div class="profile-cv-summary"><b>My CV — '+esc(cv.name || "Created in ilm.")+'</b><p>'+
+      esc([cv.goal, cv.qualification, cv.district].filter(Boolean).join(" • ") || "Saved on this phone")+
+      '</p><p class="cv-privacy">Saved only on this phone. Nothing is sent to any server.</p>'+
+      '<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary small" data-cv-create>View / Edit CV</button>'+
+      '<button class="btn ghost small" data-mc-jobs>Find my best jobs</button>'+
+      '<button class="btn ghost small mc-danger" data-mc-delete>Delete CV</button></div></div>';
+  }
+  if(state.cvProfile){
+    var p = state.cvProfile;
+    html += '<div class="profile-cv-summary"><b>Smart CV Match profile</b><p>'+
+      esc([].concat(p.qualifications, p.languages, p.skills).slice(0,10).join(" • ") || "Profile saved on this phone")+
+      '</p><p class="cv-privacy">Your CV is read on your device only. It is not sent or stored.</p>'+
+      '<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary small" data-cv-results>See my Top 5 jobs</button>'+
+      '<button class="btn ghost small" data-cv-open>Edit profile</button><button class="btn ghost small" data-cv-clear>Clear CV / Profile</button></div></div>';
+  }
+  box.innerHTML = html;
 }
 function clearCV(){
   state.cvProfile = null; state.cvDraft = null;
   renderCVResults(); closeModal(); toast("CV / profile cleared from this session");
 }
+
+
+/* ================= CV Creator =================
+   Guided form -> live preview (3 templates) -> print/PDF, copy,
+   WhatsApp share and Smart CV Match. Saved only on this phone. */
+var MC_SKILLS = ["Qur'an teaching","Tajweed","Arabic grammar","Islamic Studies","English teaching","Malayalam teaching","Computer","Design","Public speaking","Programme organising","Translation","Research","Hifz","Content writing"];
+var MC_LEVELS = ["Basic","Intermediate","Advanced","Native"];
+var MC_TEMPLATES = [["classic","Classic"],["emerald","Emerald"],["simple","Simple B&W"]];
+var myCVDraft = null;
+function blankMyCV(){
+  return {name:"", place:"", district:"", phone:"", email:"", goal:"", qualification:"",
+    institution:"", year:"", languages:{}, skills:[], extraSkills:"", experience:"",
+    years:"", fresher:true, about:"", template:"emerald"};
+}
+function mcField(label, id, value, attrs){
+  return '<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+
+    '<input id="'+id+'" value="'+esc(value || "")+'" '+(attrs || "")+'></div>';
+}
+function openCVCreate(){
+  myCVDraft = state.myCV ? JSON.parse(JSON.stringify(state.myCV)) : blankMyCV();
+  var cv = myCVDraft;
+  var langRows = CV_LANGS.map(function(lang){
+    var on = !!cv.languages[lang];
+    return '<div class="mc-lang-row"><button type="button" class="edit-chip mc-chip'+(on?" active":"")+'" data-mc-lang="'+esc(lang)+'" aria-pressed="'+on+'">'+esc(lang)+'</button>'+
+      '<select data-mc-level="'+esc(lang)+'" aria-label="'+esc(lang)+' level"'+(on?"":" disabled")+'>'+
+      MC_LEVELS.map(function(l){ return '<option'+(cv.languages[lang]===l?" selected":"")+">"+l+"</option>"; }).join("")+
+      "</select></div>";
+  }).join("");
+  var skillChips = MC_SKILLS.map(function(sk){
+    var on = cv.skills.indexOf(sk) > -1;
+    return '<button type="button" class="edit-chip mc-chip'+(on?" active":"")+'" data-mc-skill="'+esc(sk)+'" aria-pressed="'+on+'">'+esc(sk)+"</button>";
+  }).join("");
+  openModal(modalHead(state.myCV ? "My CV" : "Create My CV",
+    "Fill step by step — preview updates live. Saved only on this phone, nothing is sent anywhere.") +
+  '<div class="modal-body" id="mcForm">'+
+    '<div class="mc-sec"><h3><span class="mc-step">1</span>About you</h3><p>Your name and how a school can reach you.</p>'+
+      mcField("Full name *","mc-name",cv.name,'type="text" autocomplete="name" placeholder="e.g. Muhammed Sinan"')+
+      '<div class="field-row">'+
+        mcField("Place","mc-place",cv.place,'type="text" placeholder="e.g. Sulthan Bathery"')+
+        '<div class="field"><label for="mc-district">District</label><select id="mc-district"><option value="">Select district</option>'+
+          CV_DISTRICTS.map(function(d){ return '<option'+(cv.district===d?" selected":"")+">"+d+"</option>"; }).join("")+'</select></div>'+
+      '</div><div class="field-row">'+
+        mcField("Phone / WhatsApp","mc-phone",cv.phone,'type="tel" autocomplete="tel" placeholder="+91 …"')+
+        mcField("Email","mc-email",cv.email,'type="email" autocomplete="email" placeholder="you@example.com"')+
+      '</div>'+
+      mcField("Goal / job title","mc-goal",cv.goal,'type="text" list="mcGoalList" placeholder="e.g. Arabic Teacher"')+
+      '<datalist id="mcGoalList"><option>Arabic Teacher</option><option>Islamic Studies Teacher</option><option>Online Qur\'an Tutor</option><option>English Teacher</option><option>Value Education Teacher</option><option>Arabic Translator</option></datalist>'+
+    '</div>'+
+    '<div class="mc-sec"><h3><span class="mc-step">2</span>Education</h3><p>Your highest or most relevant qualification.</p>'+
+      mcField("Qualification","mc-qualification",cv.qualification,'type="text" list="mcQualList" placeholder="e.g. Hudawi, BA Arabic, Afzal-ul-Ulama"')+
+      '<datalist id="mcQualList">'+CV_QUALS.map(function(q){ return "<option>"+esc(q)+"</option>"; }).join("")+'</datalist>'+
+      '<div class="field-row">'+
+        mcField("Institution","mc-institution",cv.institution,'type="text" placeholder="e.g. Darul Huda Islamic University"')+
+        mcField("Year","mc-year",cv.year,'type="text" inputmode="numeric" placeholder="e.g. 2027"')+
+      '</div></div>'+
+    '<div class="mc-sec"><h3><span class="mc-step">3</span>Languages</h3><p>Tap a language, then choose your level.</p>'+langRows+'</div>'+
+    '<div class="mc-sec"><h3><span class="mc-step">4</span>Skills</h3><p>Tap everything you can do well.</p>'+
+      '<div class="edit-chips">'+skillChips+'</div>'+
+      '<div style="height:12px"></div>'+
+      mcField("Other skills (comma separated)","mc-extraSkills",cv.extraSkills,'type="text" placeholder="e.g. MS Office, video editing"')+
+    '</div>'+
+    '<div class="mc-sec"><h3><span class="mc-step">5</span>Experience</h3><p>Teaching, madrasa, tuition, programmes, leadership — anything real.</p>'+
+      '<div class="edit-chips" style="margin-bottom:12px">'+
+        '<button type="button" class="edit-chip mc-chip'+(cv.fresher?" active":"")+'" data-mc-fresher="yes" aria-pressed="'+cv.fresher+'">I am a fresher</button>'+
+        '<button type="button" class="edit-chip mc-chip'+(!cv.fresher?" active":"")+'" data-mc-fresher="no" aria-pressed="'+(!cv.fresher)+'">I have experience</button>'+
+      '</div>'+
+      '<div class="field"><label for="mc-experience">Experience details</label>'+
+      '<textarea id="mc-experience" placeholder="e.g. 45 days teaching in Assam; weekend madrasa classes; organised Arabic programmes…">'+esc(cv.experience)+'</textarea></div>'+
+      mcField("Years of experience","mc-years",cv.years,'type="number" min="0" max="45" step="0.5" placeholder="0"')+
+    '</div>'+
+    '<div class="mc-sec"><h3><span class="mc-step">6</span>About / objective <span style="color:var(--ink3);font-weight:600">(optional)</span></h3>'+
+      '<p>Leave empty and ilm. writes a simple objective from your details.</p>'+
+      '<div class="field"><textarea id="mc-about" placeholder="A short line about you and the work you want…">'+esc(cv.about)+'</textarea></div></div>'+
+    '<div class="mc-sec"><h3><span class="mc-step">7</span>Preview &amp; template</h3><p>Choose a look. This is exactly what prints as PDF.</p>'+
+      '<div class="edit-chips" style="margin-bottom:12px">'+MC_TEMPLATES.map(function(t){
+        return '<button type="button" class="edit-chip mc-chip'+(cv.template===t[0]?" active":"")+'" data-mc-template="'+t[0]+'" aria-pressed="'+(cv.template===t[0])+'">'+t[1]+"</button>";
+      }).join("")+'</div>'+
+      '<div class="mc-preview-wrap"><div class="mc-preview" id="mcPreview"></div></div></div>'+
+    '<div class="mc-actions">'+
+      '<button class="btn primary mc-wide" data-mc-jobs>Save &amp; find my best jobs</button>'+
+      '<button class="btn primary" data-mc-download>Download / Print PDF</button>'+
+      '<button class="btn ghost" data-mc-save>Save CV</button>'+
+      '<button class="btn ghost" data-mc-share>Share on WhatsApp</button>'+
+      '<button class="btn ghost" data-mc-copy>Copy CV text</button>'+
+      (state.myCV ? '<button class="btn ghost mc-wide mc-danger" data-mc-delete>Delete my CV</button>' : "")+
+    '</div>'+
+    '<p style="color:var(--ink2);font-size:13px;margin:14px 0 0">For PDF, choose <b>Save as PDF</b> in the print screen. Your CV stays on this phone — edit it anytime from Profile.</p>'+
+  "</div>", true);
+  updateCVPreview();
+}
+function collectMyCV(){
+  var cv = myCVDraft || blankMyCV();
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : (cv[id.replace("mc-","")] || ""); }
+  if(document.getElementById("mcForm")){
+    cv.name = val("mc-name"); cv.place = val("mc-place"); cv.phone = val("mc-phone");
+    cv.email = val("mc-email"); cv.goal = val("mc-goal"); cv.qualification = val("mc-qualification");
+    cv.institution = val("mc-institution"); cv.year = val("mc-year");
+    cv.extraSkills = val("mc-extraSkills"); cv.experience = val("mc-experience");
+    cv.years = val("mc-years"); cv.about = val("mc-about");
+    var d = document.getElementById("mc-district"); if(d) cv.district = d.value;
+    $$("[data-mc-level]").forEach(function(sel){
+      var lang = sel.getAttribute("data-mc-level");
+      if(cv.languages[lang]) cv.languages[lang] = sel.value;
+    });
+  }
+  myCVDraft = cv;
+  return cv;
+}
+function cvSkillsList(cv){
+  var extra = String(cv.extraSkills || "").split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+  return cv.skills.concat(extra.filter(function(x){ return cv.skills.indexOf(x) === -1; }));
+}
+function cvObjective(cv){
+  if(cv.about) return cv.about;
+  var langs = Object.keys(cv.languages);
+  var bits = [];
+  if(cv.qualification) bits.push(cv.qualification + (cv.institution ? " from " + cv.institution : ""));
+  if(langs.length) bits.push("speaks " + langs.join(", "));
+  var skills = cvSkillsList(cv);
+  if(skills.length) bits.push("skilled in " + skills.slice(0,4).join(", ").toLowerCase());
+  var goal = cv.goal || "teaching";
+  var obj = (bits.length ? bits.join(", ") + ". " : "") +
+    "Seeking " + (/^[aeiou]/i.test(goal) ? "an " : "a ") + goal + " opportunity" + (cv.district ? " in " + cv.district + ", Kerala" : " in Kerala") +
+    (cv.fresher ? " as a committed fresher ready to learn and serve students well." : " and ready to contribute from day one.");
+  return obj.charAt(0).toUpperCase() + obj.slice(1);
+}
+function cvDocHTML(cv){
+  var t = cv.template || "emerald";
+  var name = cv.name || "Your Name";
+  var goal = cv.goal || "Arabic / Islamic Studies Teacher";
+  var contact = [cv.place, cv.district ? cv.district + ", Kerala" : "Kerala", cv.phone, cv.email].filter(Boolean).join("  •  ");
+  var langs = Object.keys(cv.languages).map(function(l){ return l + " (" + cv.languages[l] + ")"; });
+  var skills = cvSkillsList(cv);
+  var pal = t === "simple"
+    ? {head:"background:#fff;color:#111;border-bottom:3px solid #111", accent:"#111", soft:"#f2f2f2", font:"Arial,Helvetica,sans-serif"}
+    : t === "classic"
+    ? {head:"background:#fff;color:#12211b;border-bottom:3px solid #0e7c66", accent:"#0e7c66", soft:"#e9f3ed", font:"Georgia,'Times New Roman',serif"}
+    : {head:"background:linear-gradient(120deg,#07332a,#0e7c66);color:#fff", accent:"#0e7c66", soft:"#e9f3ed", font:"'Plus Jakarta Sans',Arial,sans-serif"};
+  function section(title, body){
+    if(!body) return "";
+    return '<div style="margin-top:18px"><h3 style="margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:'+pal.accent+'">'+esc(title)+'</h3>'+body+"</div>";
+  }
+  function para(text){ return '<p style="margin:0;font-size:14.5px;line-height:1.65;color:#26332c;white-space:pre-line">'+esc(text)+"</p>"; }
+  function chips(list){
+    if(!list.length) return "";
+    return '<div style="display:flex;flex-wrap:wrap;gap:7px">'+list.map(function(x){
+      return '<span style="background:'+pal.soft+';border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:#12211b">'+esc(x)+"</span>";
+    }).join("")+"</div>";
+  }
+  var edu = [cv.qualification, cv.institution, cv.year].filter(Boolean).join(" — ");
+  var exp = cv.experience || (cv.fresher ? "Fresher — ready to begin, with strong subject knowledge and commitment to students." : "");
+  if(cv.years && parseFloat(cv.years) > 0) exp = cv.years + " year(s) experience. " + exp;
+  return '<div style="font-family:'+pal.font+';background:#fff;color:#12211b;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px -14px rgba(7,51,42,.35)">'+
+    '<div style="padding:26px 28px 20px;'+pal.head+'">'+
+      '<h2 style="margin:0;font-size:30px;line-height:1.15">'+esc(name)+'</h2>'+
+      '<p style="margin:6px 0 0;font-size:16px;font-weight:700;opacity:.92">'+esc(goal)+'</p>'+
+      (contact ? '<p style="margin:10px 0 0;font-size:13.5px;opacity:.85">'+esc(contact)+"</p>" : "")+
+    "</div>"+
+    '<div style="padding:6px 28px 28px">'+
+      section("About", para(cvObjective(cv)))+
+      section("Education", edu ? para(edu) : "")+
+      section("Languages", chips(langs))+
+      section("Skills", chips(skills))+
+      section("Experience", exp ? para(exp) : "")+
+    "</div></div>";
+}
+function cvPlainText(cv){
+  var lines = [cv.name || "Your Name", cv.goal || "", [cv.place, cv.district, cv.phone, cv.email].filter(Boolean).join(" • "), "",
+    "ABOUT", cvObjective(cv), ""];
+  var edu = [cv.qualification, cv.institution, cv.year].filter(Boolean).join(" — ");
+  if(edu) lines.push("EDUCATION", edu, "");
+  var langs = Object.keys(cv.languages).map(function(l){ return l + " (" + cv.languages[l] + ")"; });
+  if(langs.length) lines.push("LANGUAGES", langs.join(", "), "");
+  var skills = cvSkillsList(cv);
+  if(skills.length) lines.push("SKILLS", skills.join(", "), "");
+  if(cv.experience || cv.fresher) lines.push("EXPERIENCE", cv.experience || "Fresher", "");
+  lines.push("Created with ilm. app");
+  return lines.join("\n").trim();
+}
+function updateCVPreview(){
+  var box = document.getElementById("mcPreview");
+  if(box) box.innerHTML = cvDocHTML(collectMyCV());
+}
+function saveMyCV(showToast){
+  var cv = collectMyCV();
+  if(!cv.name){ toast("Please add your full name first"); var n = document.getElementById("mc-name"); if(n) n.focus(); return null; }
+  state.myCV = JSON.parse(JSON.stringify(cv));
+  ilmSave(); renderProfileCV();
+  if(showToast !== false) toast("CV saved on this phone");
+  return state.myCV;
+}
+function downloadCVPDF(){
+  var cv = saveMyCV(false); if(!cv) return;
+  var old = document.getElementById("mcPrintArea"); if(old) old.remove();
+  var area = document.createElement("div");
+  area.id = "mcPrintArea";
+  area.innerHTML = cvDocHTML(cv);
+  document.body.appendChild(area);
+  var oldTitle = document.title;
+  document.title = cv.name + " — CV";
+  function cleanup(){ document.title = oldTitle; if(area.parentNode) area.remove(); window.removeEventListener("afterprint", cleanup); }
+  window.addEventListener("afterprint", cleanup);
+  setTimeout(cleanup, 60000);
+  toast("Choose Save as PDF in the print screen");
+  setTimeout(function(){ window.print(); }, 80);
+}
+function copyCVText(){
+  var cv = saveMyCV(false); if(!cv) return;
+  var text = cvPlainText(cv);
+  function done(){ toast("CV text copied — paste anywhere"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+function shareMyCV(){
+  var cv = saveMyCV(false); if(!cv) return;
+  shareText("My CV — " + cv.name, cvPlainText(cv), "");
+}
+function findJobsFromMyCV(){
+  var cv = state.myCV && !document.getElementById("mcForm") ? state.myCV : saveMyCV(false);
+  if(!cv) return;
+  var text = cvPlainText(cv) + "\n" + cv.qualification + " " + cv.institution + " " +
+    Object.keys(cv.languages).join(" ") + " " + cvSkillsList(cv).join(" ") + " " +
+    cv.experience + " " + cv.district + (cv.fresher ? " fresher" : "");
+  var profile = detectCVProfile(text, "My CV created in ilm.");
+  Object.keys(cv.languages).forEach(function(l){ if(profile.languages.indexOf(l) === -1) profile.languages.push(l); });
+  var skillMap = {"Qur'an teaching":["Teaching","Qur'an"],"English teaching":["Teaching"],"Malayalam teaching":["Teaching"],
+    "Tajweed":["Tajweed"],"Islamic Studies":[],"Public speaking":["Public Speaking"],"Computer":["Computer"],
+    "Design":["Design"],"Translation":["Translation"],"Research":["Research"],"Hifz":["Hifz"],"Content writing":["Content Writing"]};
+  cv.skills.forEach(function(sk){
+    (skillMap[sk] || []).forEach(function(m){ if(profile.skills.indexOf(m) === -1) profile.skills.push(m); });
+  });
+  if(cv.district) profile.district = cv.district;
+  profile.fresher = !!cv.fresher;
+  var yrs = parseFloat(cv.years);
+  if(!isNaN(yrs) && yrs > 0){ profile.years = yrs; if(yrs >= 1) profile.fresher = false; }
+  deriveCVFields(profile);
+  state.cvProfile = profile;
+  ilmSave();
+  closeModal(); go("jobs"); renderCVResults();
+  setTimeout(function(){ var b = $("#cvResults"); if(b) b.scrollIntoView({behavior:"smooth"}); }, 80);
+  toast("Your Top 5 suitable jobs are ready");
+}
+function deleteMyCV(){
+  if(!state.myCV && !document.getElementById("mcForm")) return;
+  if(!window.confirm("Delete your CV from this phone?")) return;
+  state.myCV = null; myCVDraft = null;
+  ilmSave(); renderProfileCV(); closeModal();
+  toast("CV deleted from this phone");
+}
+document.addEventListener("input", function(e){
+  if(e.target && e.target.closest && e.target.closest("#mcForm")) updateCVPreview();
+});
+document.addEventListener("change", function(e){
+  if(e.target && e.target.closest && e.target.closest("#mcForm")) updateCVPreview();
+});
 
 /* ================= events ================= */
 document.addEventListener("click", function(e){
@@ -2330,6 +2633,47 @@ document.addEventListener("click", function(e){
   if(hit("[data-clear-job-filters]")){ clearJobFilters(); return; }
   if(hit("[data-job-fresher-quick]")){ openJobsWith({jobFresher:true}); return; }
   if(hit("[data-arabic-jobs]")){ openJobsWith({jobQuick:"Arabic & Islamic Studies"}); return; }
+  if(hit("[data-cv-create]")){ closeDrawer(); openCVCreate(); return; }
+  if(hit("[data-mc-lang]")){
+    var lang = el.getAttribute("data-mc-lang");
+    if(!myCVDraft) myCVDraft = blankMyCV();
+    var sel = document.querySelector('[data-mc-level="'+lang+'"]');
+    if(myCVDraft.languages[lang]){ delete myCVDraft.languages[lang]; el.classList.remove("active"); el.setAttribute("aria-pressed","false"); if(sel) sel.disabled = true; }
+    else { myCVDraft.languages[lang] = sel ? sel.value : "Intermediate"; el.classList.add("active"); el.setAttribute("aria-pressed","true"); if(sel) sel.disabled = false; }
+    updateCVPreview(); return;
+  }
+  if(hit("[data-mc-skill]")){
+    var sk = el.getAttribute("data-mc-skill");
+    if(!myCVDraft) myCVDraft = blankMyCV();
+    var si = myCVDraft.skills.indexOf(sk);
+    if(si > -1){ myCVDraft.skills.splice(si,1); el.classList.remove("active"); el.setAttribute("aria-pressed","false"); }
+    else { myCVDraft.skills.push(sk); el.classList.add("active"); el.setAttribute("aria-pressed","true"); }
+    updateCVPreview(); return;
+  }
+  if(hit("[data-mc-fresher]")){
+    if(!myCVDraft) myCVDraft = blankMyCV();
+    myCVDraft.fresher = el.getAttribute("data-mc-fresher") === "yes";
+    $$("[data-mc-fresher]").forEach(function(b){
+      var on = (b.getAttribute("data-mc-fresher") === "yes") === myCVDraft.fresher;
+      b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    updateCVPreview(); return;
+  }
+  if(hit("[data-mc-template]")){
+    if(!myCVDraft) myCVDraft = blankMyCV();
+    myCVDraft.template = el.getAttribute("data-mc-template");
+    $$("[data-mc-template]").forEach(function(b){
+      var on = b.getAttribute("data-mc-template") === myCVDraft.template;
+      b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    updateCVPreview(); return;
+  }
+  if(hit("[data-mc-save]")){ saveMyCV(true); return; }
+  if(hit("[data-mc-download]")){ downloadCVPDF(); return; }
+  if(hit("[data-mc-copy]")){ copyCVText(); return; }
+  if(hit("[data-mc-share]")){ shareMyCV(); return; }
+  if(hit("[data-mc-jobs]")){ findJobsFromMyCV(); return; }
+  if(hit("[data-mc-delete]")){ deleteMyCV(); return; }
   if(hit("[data-cv-open]")){ closeDrawer(); openCV(); return; }
   if(hit("[data-cv-mode]")){ showCVMode(el.getAttribute("data-cv-mode")); return; }
   if(hit("[data-cv-clear]")){ clearCV(); return; }
