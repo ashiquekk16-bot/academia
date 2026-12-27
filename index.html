@@ -610,6 +610,14 @@ button:active{transform:scale(.97)}
   .bottomnav.dragging .nav-tip{opacity:1;transform:translateX(-50%)}
   .wrap{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
 }
+
+/* ===== App-feel fix: no sideways swipe / black side ===== */
+html,body{overflow-x:clip!important;max-width:100%;overscroll-behavior-x:none}
+body{position:relative;width:100%;touch-action:pan-y pinch-zoom}
+img,video,canvas,svg{max-width:100%}
+.view,.content,.feed-col,main,section,article{max-width:100%;min-width:0}
+.stories,.chip-row,.quick-chip-row{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.bottomnav{touch-action:none}
 </style>
 </head>
 <body>
