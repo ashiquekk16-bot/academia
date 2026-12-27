@@ -1,5 +1,5 @@
 /* ilm. service worker — offline app shell, always-fresh data */
-const CACHE = "ilm-v5";
+const CACHE = "ilm-v6";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

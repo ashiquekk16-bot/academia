@@ -2136,16 +2136,41 @@ function successModal(title, text, btnLabel, goView){
     "<h3>"+esc(title)+"</h3><p>"+esc(text)+"</p>"+
     '<button class="btn primary" data-success-go="'+(goView||"")+'">'+esc(btnLabel)+"</button></div></div>");
 }
+var pendingShare = null;
 function shareText(title, text, url){
-  var payload = {title:title, text:text, url:url || undefined};
-  if(navigator.share){
-    navigator.share(payload).catch(function(){});
-  } else if(navigator.clipboard && url){
-    navigator.clipboard.writeText(url).then(function(){ toast("Official link copied — share it anywhere"); }, function(){ toast(url); });
-  } else {
-    toast(url || "Link ready to share");
-  }
+  var appUrl = "https://ashiquekk16-bot.github.io/ilm/";
+  var official = (url && /^https?:\/\//i.test(url)) ? url : "";
+  var fullText = text + (official ? "\nApply / official: " + official : "") + "\n\nVia ilm. app: " + appUrl;
+  pendingShare = {title:title, text:fullText, url:appUrl};
+  openModal('<div class="modal-body"><h3 style="margin:4px 0 6px">Share</h3>'+
+    '<p style="color:var(--ink2);margin:0 0 16px">'+esc(title)+'</p>'+
+    '<div style="display:grid;gap:10px">'+
+    '<button class="btn primary" data-share-via="whatsapp" style="width:100%">Share on WhatsApp</button>'+
+    '<button class="btn ghost" data-share-via="telegram" style="width:100%">Share on Telegram</button>'+
+    '<button class="btn ghost" data-share-via="copy" style="width:100%">Copy message + link</button>'+
+    '<button class="btn ghost" data-share-via="native" style="width:100%">More apps…</button>'+
+    '</div></div>');
 }
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-share-via]");
+  if(!b || !pendingShare) return;
+  var via = b.getAttribute("data-share-via");
+  var msg = pendingShare.text;
+  if(via === "whatsapp"){ window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank"); }
+  else if(via === "telegram"){ window.open("https://t.me/share/url?url=" + encodeURIComponent(pendingShare.url) + "&text=" + encodeURIComponent(msg), "_blank"); }
+  else if(via === "copy"){
+    if(navigator.clipboard){ navigator.clipboard.writeText(msg).then(function(){ toast("Copied — paste anywhere to share"); }, function(){ toast("Copy failed — long-press to copy"); }); }
+    else toast("Copy not supported on this browser");
+  }
+  else if(via === "native"){
+    if(navigator.share){
+      navigator.share({title:pendingShare.title, text:msg, url:pendingShare.url}).catch(function(){});
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(msg).then(function(){ toast("Copied — paste anywhere to share"); });
+    }
+  }
+  closeModal();
+});
 function openCreate(type){
   type = type || "post";
   var form = "";
