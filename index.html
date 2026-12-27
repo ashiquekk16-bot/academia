@@ -1545,24 +1545,36 @@ function clearImportedPreview(){
 
 var userPosts = [];
 
-var storyAlerts = [
-  {label:"Today", sub:"Bhavan teachers", mark:"21", action:"job-search", value:"Bharatiya Vidya Bhavan", live:true},
-  {label:"Tomorrow", sub:"Flutter Trainee", mark:"22", action:"job-search", value:"Flutter Trainee"},
-  {label:"This week", sub:"Closing soon", mark:"31", action:"jobs-soon", value:""},
-  {label:"PSC", sub:"20 Jan deadline", mark:"PSC", action:"job-category", value:"Government / PSC"},
-  {label:"Fresher", sub:"Trainee roles", mark:"GO", action:"jobs-fresher", value:""},
-  {label:"Arabic", sub:"Islamic Studies", mark:"ع", action:"jobs-arabic", value:""},
-  {label:"Events", sub:"12 live programmes", mark:"12", action:"programmes", value:""}
-];
-
-var notifications = [
-  {icon:"book", cls:"green", html:"<b>Arabic pathway:</b> PSC Assistant Professor in Arabic Cat. 202/2026 closes <b>30 Dec 2026</b> (SC only).", time:"Checked 21 Dec 2026", unread:true, go:"jobs"},
-  {icon:"briefcase", cls:"gold", html:"<b>Wordcraft Group, Kozhikode</b> is hiring a fresher Arabic Translator — ₹18,000–25,000/month.", time:"Arabic & Islamic Studies", unread:true, go:"jobs"},
-  {icon:"briefcase", cls:"rose", html:"<b>Closing today:</b> Teachers 2027–28 at Bharatiya Vidya Bhavan, Kochi.", time:"21 Dec 2026", unread:true, go:"jobs"},
-  {icon:"clock", cls:"gold", html:"<b>Flutter Trainee</b> at Softnotions, Thiruvananthapuram closes <b>22 Dec 2026</b>.", time:"Checked 21 Dec 2026", unread:true, go:"jobs"},
-  {icon:"calendar", cls:"green", html:"<b>FS-PHY 2027</b> at IISER Thiruvananthapuram: register and submit abstract by <b>25 Dec 2026</b>.", time:"Live programme", unread:true, go:"programmes"},
-  {icon:"briefcase", cls:"blue", html:"<b>Kerala PSC</b> Police Constable and Cat. 221–253 batch close <b>20 Jan 2027</b>.", time:"Checked 21 Dec 2026", unread:false, go:"jobs"}
-];
+var storyAlerts = [];
+var notifications = [];
+function refreshAlerts(){
+  var open = (typeof openJobs === "function") ? openJobs() : [];
+  var soon = open.filter(function(j){ var d = daysLeft(j.lastDate); return d !== null && d <= 7; })
+                 .sort(function(a,b){ return daysLeft(a.lastDate)-daysLeft(b.lastDate); });
+  var arabicJobs = open.filter(function(j){ return j.arabic; });
+  var fresherJobs = open.filter(function(j){ return j.fresher; });
+  storyAlerts = [
+    {label:"Closing soon", sub:soon.length+" this week", mark:String(soon.length), action:"jobs-soon", value:"", live:soon.length>0},
+    {label:"Arabic", sub:arabicJobs.length+" openings", mark:"\u0639", action:"jobs-arabic", value:""},
+    {label:"Fresher", sub:fresherJobs.length+" friendly", mark:"GO", action:"jobs-fresher", value:""},
+    {label:"Jobs", sub:open.length+" real openings", mark:String(open.length), action:"jobs", value:""},
+    {label:"Events", sub:programmes.length+" live programmes", mark:String(programmes.length), action:"programmes", value:""}
+  ];
+  var fresh = notifications.filter(function(n){ return n.time === "Just now"; });
+  var auto = [];
+  soon.slice(0,4).forEach(function(j){
+    auto.push({icon:"clock", cls:"rose", html:"<b>"+esc(j.title)+"</b> at "+esc(j.org)+" \u2014 "+esc(deadlineText(j))+".", time:"Last date: "+j.lastDateLabel, unread:true, go:"jobs"});
+  });
+  arabicJobs.slice(0,2).forEach(function(j){
+    if(auto.length >= 6) return;
+    auto.push({icon:"book", cls:"green", html:"<b>Arabic pathway:</b> "+esc(j.title)+" \u2014 "+esc(j.org)+", "+esc(j.place)+".", time:"Checked "+dataDateLabel(), unread:true, go:"jobs"});
+  });
+  programmes.slice(0,2).forEach(function(pr){
+    if(auto.length >= 7) return;
+    auto.push({icon:"calendar", cls:"gold", html:"<b>"+esc(pr.title)+"</b> \u2014 "+esc(pr.when)+".", time:"Live programme", unread:false, go:"programmes"});
+  });
+  notifications = fresh.concat(auto);
+}
 
 var state = {
   view:"home", feedFilter:"All", exploreFilter:"All", progFilter:"All", districtFilter:"All districts",
@@ -1699,6 +1711,7 @@ function avatar(name, grad, cls){
 
 /* ================= home feed: real alerts only ================= */
 function renderStories(){
+  refreshAlerts();
   $("#stories").innerHTML = storyAlerts.map(function(s, i){
     return '<button class="story'+(s.live?" live":"")+'" data-story-alert="'+i+'" aria-label="'+esc(s.label+": "+s.sub)+'">'+
       '<span class="ring"><span class="avatar" style="background:'+GRADS[i % GRADS.length]+'">'+esc(s.mark)+"</span></span>"+
@@ -1722,23 +1735,16 @@ function feedItems(){
       img:p.img, alt:p.alt, cta:"Register", url:p.url, fresher:false, arabic:!!p.arabic,
       closingSoon:["live2","live4","live7"].indexOf(p.id) > -1});
   }
-  addJob("job10", "Assistant Professor in Arabic: Cat. 202/2026 is SC-only and closes 30 Dec 2026; later ST/SC NCA posts close 20 Jan 2027.");
-  addJob("arabic1", "Zawiyah Online Islamic School is hiring an online Islamic teacher for Arabic, Qur'an & Tajweed and Islamic Studies — explain in Malayalam, English or both. Listing valid until 10 Feb 2027.");
-  addJob("arabic2", "Fresh graduates with excellent Arabic and English can apply for this Arabic Translator role in Ramanattukara, Kozhikode — ₹18,000–25,000/month.");
-  addProg("arabicprog1"); addProg("arabicprog2"); addProg("arabicprog3");
-  addJob("arabic6", "Ustadhs Qur'anic Arabic Level 1 teaching is open until 16 Jan 2027 or places are taken. Pay is an estimate for a full group.");
-  addJob("arabic7", "Ustadhs online Quran teaching for adults closes 18 Jan 2027. Estimated £14–42/hour.");
-  addJob("job1", "Teacher recruitment for CBSE schools in Kochi closes today. Communications are by email only — check the official careers page now.");
-  addJob("job12", "A fresher Flutter trainee opening in Thiruvananthapuram closes tomorrow, 22 Dec 2026.");
-  addProg("live4");
-  addJob("job6", "Three contract Assistant Professor posts in Physical Education at the University of Calicut. Bio-data online by 26 Dec 2026.");
-  addJob("job11", "Kerala PSC Cat. 201–220/2026: 29 vacancies across departments. Several categories are restricted — check eligibility.");
-  addProg("live2");
-  addJob("job2", "44 BUDS Teacher contract posts across 12 districts. RCI registration is mandatory; apply offline at your District Mission office by 31 Dec 2026.");
-  addJob("job3", "KITE is selecting serving school teachers as Master Trainers. Online applications close 31 Dec 2026 at 5 PM.");
-  addProg("live7"); addProg("live5"); addProg("live1"); addProg("live6"); addProg("live8");
-  addJob("job8", "Police Constable (Trainee), Armed Police Battalion: anticipated vacancies, age 18–30, no fee, apply by 20 Jan 2027.");
-  addProg("live3");
+  var feedJobs = openJobs().slice().sort(function(a,b){
+    var score = function(j){ return (j.arabic?2:0) + (j.fresher?1:0); };
+    return score(b)-score(a) || byLastDate(a,b);
+  });
+  var fi = 0, pi = 0;
+  while(items.length < 14 && (fi < feedJobs.length || pi < programmes.length)){
+    if(fi < feedJobs.length){ addJob(feedJobs[fi].id); fi++; }
+    if(fi < feedJobs.length && items.length < 14){ addJob(feedJobs[fi].id); fi++; }
+    if(pi < programmes.length && items.length < 14){ addProg(programmes[pi].id); pi++; }
+  }
   if(items.length < 8){
     var seen = {};
     items.forEach(function(it){ seen[it.refId] = true; });
@@ -2107,6 +2113,7 @@ function renderProfile(){
 
 /* ================= notifications ================= */
 function renderNotifs(){
+  refreshAlerts();
   $("#notifList").innerHTML = notifications.map(function(n, i){
     var colors = {green:"background:var(--accent-soft);color:var(--accent)", rose:"background:var(--rose-soft);color:var(--rose)", blue:"background:var(--blue-soft);color:var(--blue)", gold:"background:var(--gold-soft);color:var(--gold)"};
     return '<button class="notif" data-notif="'+i+'"><span class="n-ic" style="'+colors[n.cls]+'">'+icon(n.icon)+'</span>'+
