@@ -162,7 +162,11 @@
       savedJobs: trueKeys(d.savedJobs), applied: trueKeys(d.applied),
       registered: trueKeys(d.registered), notified: trueKeys(d.notified),
       savedCount: trueKeys(d.savedJobs).length + trueKeys(d.registered).length,
-      appliedCount: trueKeys(d.applied).length
+      appliedCount: trueKeys(d.applied).length,
+      myPosts: (Array.isArray(d.userPosts) ? d.userPosts : []).map(function (p) {
+        return { id: p.id || "", subject: p.subject || "", caption: p.caption || "", at: p.at || 0 };
+      }),
+      myPostsCount: Array.isArray(d.userPosts) ? d.userPosts.length : 0
     };
     var snap = JSON.stringify(payload);
     var ref = db.collection("students").doc(user.uid);
