@@ -673,6 +673,31 @@ a.cv-option{display:block;text-decoration:none;color:inherit}
 .ats-cta{display:flex;align-items:center;justify-content:center;gap:8px;margin:15px 0 0;min-height:50px;border-radius:15px;
  background:#9CC63B;color:#162A43;font-weight:800;font-size:15px;text-decoration:none;position:relative;transition:transform .15s}
 .ats-cta:active{transform:scale(.98)}
+button.ats-cta{width:100%;border:0;cursor:pointer;font-family:inherit}
+.acad-offer{width:100%;text-align:left;border:0;cursor:pointer;font-family:inherit}
+.acad-cta-row{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.acad-cta-row .acad-cta{flex:1 1 150px}
+button.acad-cta{border:0;cursor:pointer;font-family:inherit}
+.req-form .field{margin:0 0 14px}
+.req-form label{display:block;font-weight:800;font-size:13px;margin:0 0 7px;color:#162A43}
+.req-form input[type=text],.req-form input[type=date],.req-form textarea{width:100%;box-sizing:border-box;min-height:48px;border:1.5px solid #d7e3e8;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;background:#F4F7F9;color:#162A43}
+.req-form textarea{min-height:64px;resize:vertical}
+.req-chips{display:flex;flex-wrap:wrap;gap:8px}
+.req-chip{min-height:44px;padding:10px 15px;border-radius:99px;border:1.5px solid #cfe0e6;background:#fff;color:#162A43;font-weight:750;font-size:14px;cursor:pointer;font-family:inherit}
+.req-chip.active{background:#14607A;border-color:#14607A;color:#fff}
+.req-send{width:100%;min-height:54px;border:0;border-radius:16px;background:#9CC63B;color:#162A43;font-weight:850;font-size:16px;cursor:pointer;font-family:inherit}
+.req-note{font-size:12.5px;color:#5b7183;margin:10px 0 0;text-align:center}
+.ats-check{margin:0 0 16px;border-radius:24px;padding:18px;background:#fff;border:1px solid #e2ecef;box-shadow:0 14px 30px -22px rgba(22,42,67,.45)}
+.ats-check h2{font-size:19px;margin:0;color:#162A43}
+.ats-check .sub{font-size:13px;color:#5b7183;margin:5px 0 12px}
+.ats-item{display:flex;gap:11px;align-items:center;min-height:48px;padding:7px 10px;border-radius:14px;background:#F4F7F9;margin:0 0 8px;font-weight:700;font-size:14px;color:#162A43;cursor:pointer}
+.ats-item input{width:22px;height:22px;accent-color:#2FAE8F;flex:0 0 auto}
+.ats-score{display:flex;align-items:center;gap:12px;margin:14px 0}
+.ats-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:850;color:#162A43;background:conic-gradient(#2FAE8F calc(var(--p,0)*1%),#e2ecef 0);position:relative;flex:0 0 auto}
+.ats-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.ats-ring span{position:relative}
+.ats-verdict{font-weight:800;color:#162A43;font-size:14.5px}
+.ats-fix{width:100%;min-height:50px;border:0;border-radius:15px;background:#162A43;color:#fff;font-weight:850;font-size:15px;cursor:pointer;font-family:inherit}
 
 /* ===== Muse Arch stories + alignment fix (27 Dec 2026) ===== */
 .story-arch{position:relative;margin:2px 0 20px;padding:54px 10px 14px;border-radius:30px;
@@ -1264,12 +1289,12 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
               <h2>Stuck on your topic? <em>Let&rsquo;s work it out together.</em></h2>
               <p class="acad-sub">Research made clear — personal guidance for students & graduates.</p>
               <div class="acad-offers">
-                <div class="acad-offer"><span class="ic" aria-hidden="true">📚</span><div><b>Dissertation &amp; Research</b><span>Topic to finished work, step by step.</span></div></div>
-                <div class="acad-offer"><span class="ic" aria-hidden="true">🎤</span><div><b>Present Your Research</b><span>Slides, viva preparation, posters and handouts that speak clearly.</span></div></div>
-                <div class="acad-offer"><span class="ic" aria-hidden="true">💼</span><div><b>Career Documents</b><span>CV, cover letter and LinkedIn profile that open doors.</span></div></div>
+                <button type="button" class="acad-offer" data-diss-open><span class="ic" aria-hidden="true">📚</span><div><b>Dissertation &amp; Research</b><span>Topic to finished work, step by step.</span></div></button>
+                <button type="button" class="acad-offer" data-diss-open data-diss-stage="Slides / poster"><span class="ic" aria-hidden="true">🎤</span><div><b>Present Your Research</b><span>Slides, viva preparation, posters and handouts that speak clearly.</span></div></button>
+                <button type="button" class="acad-offer" data-cv-req><span class="ic" aria-hidden="true">💼</span><div><b>Career Documents</b><span>CV, cover letter and LinkedIn profile that open doors.</span></div></button>
               </div>
-              <a class="acad-cta" href="https://wa.me/918590409367?text=Assalamu%20alaikum%2C%20I%20want%20to%20know%20more%20about%20Academia%20research%20support." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
-              <p class="acad-trust">Honest guidance. We guide your work — never write it for you.<b>your</b> work, never write it for you. No guaranteed marks, just clear support.</p>
+              <div class="acad-cta-row"><button type="button" class="acad-cta" data-diss-open>📚 Dissertation help</button><button type="button" class="acad-cta" data-cv-req>💼 ATS CV</button></div>
+              <p class="acad-trust">Honest guidance. We guide <b>your</b> work — never write it for you. No guaranteed marks, just clear support.</p>
             </section>
 
             <div id="todayHome"></div>
@@ -1349,7 +1374,14 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           <p class="ats-eyebrow">Academia · Career Documents</p>
           <h2>Want an <em>ATS-friendly CV?</em></h2>
           <p>Made manually for you. Ready to apply.</p>
-          <a class="ats-cta" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+          <button type="button" class="ats-cta" data-cv-req>💼 Request my ATS CV</button>
+        </section>
+        <section class="ats-check" aria-label="Quick ATS self-check">
+          <h2>✓ Quick ATS Self-Check</h2>
+          <p class="sub">Tick what your CV already has.</p>
+          <div id="atsCheckList"></div>
+          <div class="ats-score"><div class="ats-ring" id="atsRing" style="--p:0"><span id="atsPct">0%</span></div><div class="ats-verdict" id="atsVerdict">Tick items to see your score.</div></div>
+          <button type="button" class="ats-fix" data-ats-fix>Get it fixed on WhatsApp</button>
         </section>
         <section class="cv-results" id="cvResults" aria-live="polite"></section>
         <div class="pathway-card">
@@ -1421,7 +1453,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
             <div class="profile-actions">
               <button class="btn primary" data-create>New post</button>
               <button class="btn ghost" data-nav="programmes">My programmes</button>
-              <button class="btn ghost" data-nav="jobs">Find a job</button><button class="btn ghost" data-cv-open>Upload CV • Smart Match</button><a class="btn primary" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener" style="text-decoration:none">ATS-friendly CV</a>
+              <button class="btn ghost" data-nav="jobs">Find a job</button><button class="btn ghost" data-cv-open>Upload CV • Smart Match</button><button class="btn primary" data-cv-req>ATS-friendly CV</button>
             </div>
           </div>
         </div>
@@ -2409,7 +2441,7 @@ function forYouHTML(){
     '<div class="cv-prompt"><h3>Jobs matched to your CV</h3>'+
     '<p>Add your CV once — read on your phone only — and see your best matches with a real match score.</p>'+
     '<button class="btn" data-cv-open>Upload CV</button> '+
-    '<a class="btn" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener" style="text-decoration:none">Want an ATS-friendly CV?</a></div>' +
+    '<button class="btn" data-cv-req>Want an ATS-friendly CV?</button></div>' +
     (fresh.length ? '<div class="today-sec-head" style="margin-top:18px"><h2 style="font-size:17px">Fresher-friendly picks</h2></div>' +
       fresh.map(function(j){
         return '<button class="foryou-card" data-open-job="'+j.id+'">'+
@@ -3115,10 +3147,93 @@ function openJobDetail(j){
       '<button class="btn ghost" data-save-job="'+j.id+'">'+icon("bookmark")+(saved?"Saved":"Save")+"</button>"+
       '<button class="btn ghost" data-notify-job="'+j.id+'">'+icon("bell")+(notified?"Notifying":"Notify me")+"</button>"+
       '<button class="btn ghost" data-share-job="'+j.id+'">'+icon("share")+"Share</button>"+
-      '<a class="btn primary" href="https://wa.me/918590409367?text='+encodeURIComponent("Hi Academia, I want an ATS-friendly CV for this job: "+j.title+" at "+j.org+". Please create it for me.")+'" target="_blank" rel="noopener" style="text-decoration:none">ATS CV for this job</a>'+
+      '<button class="btn primary" data-cv-req-job="'+j.id+'">ATS CV for this job</button>'+
     "</div></div>", true);
 }
 
+
+
+/* ===== Academia request builders (CV / dissertation) + ATS self-check ===== */
+var ACAD_WA = "918590409367";
+function waSend(lines){
+  window.open("https://wa.me/" + ACAD_WA + "?text=" + encodeURIComponent(lines.filter(Boolean).join("\n")), "_blank");
+}
+function reqChips(group, options, single, preselect){
+  return '<div class="req-chips" data-req-group="'+group+'" data-req-single="'+(single?1:0)+'">' +
+    options.map(function(o){
+      var on = preselect && preselect.indexOf(o) > -1;
+      return '<button type="button" class="req-chip'+(on?" active":"")+'" data-req-chip aria-pressed="'+!!on+'">'+esc(o)+'</button>';
+    }).join("") + '</div>';
+}
+function reqPicked(group){
+  var box = document.querySelector('[data-req-group="'+group+'"]'); if(!box) return [];
+  return Array.prototype.map.call(box.querySelectorAll(".req-chip.active"), function(b){ return b.textContent.trim(); });
+}
+var cvReqExtra = "";
+function openCVReq(prefill){
+  prefill = prefill || {};
+  cvReqExtra = prefill.extra || "";
+  openModal(modalHead("Request your ATS CV", "Made manually for you. 30 seconds.") +
+  '<div class="modal-body"><form class="req-form" data-form="cv-req">' +
+    '<div class="field"><label>Your name *</label><input type="text" name="name" autocomplete="name" placeholder="e.g. Muhammed Sinan"></div>' +
+    '<div class="field"><label>Target job / role</label><input type="text" name="target" placeholder="e.g. Arabic Teacher" value="'+esc(prefill.target||"")+'"></div>' +
+    '<div class="field"><label>I need *</label>' + reqChips("needs", ["ATS CV","Cover letter","LinkedIn profile"], false, ["ATS CV"]) + '</div>' +
+    '<div class="field"><label>Experience</label>' + reqChips("exp", ["Fresher","Experienced"], true, ["Fresher"]) + '</div>' +
+    '<div class="field"><label>Needed by (optional)</label><input type="date" name="deadline"></div>' +
+    '<div class="field"><label>Anything else? (optional)</label><textarea name="note" placeholder="Qualification, place, job link…"></textarea></div>' +
+    (cvReqExtra ? '<p class="req-note">✓ Your ATS check result will be included.</p>' : '') +
+    '<button class="req-send" type="submit">💬 Send on WhatsApp</button>' +
+    '<p class="req-note">Opens WhatsApp with your details ready. Just press send.</p>' +
+  '</form></div>', true);
+}
+function openDissReq(stage){
+  openModal(modalHead("Dissertation help", "Personal guidance, step by step.") +
+  '<div class="modal-body"><form class="req-form" data-form="diss-req">' +
+    '<div class="field"><label>Your name *</label><input type="text" name="name" autocomplete="name" placeholder="e.g. Muhammed Sinan"></div>' +
+    '<div class="field"><label>Subject / course</label><input type="text" name="subject" placeholder="e.g. MA Arabic, Darul Huda"></div>' +
+    '<div class="field"><label>I need help with *</label>' + reqChips("stage", ["Topic selection","Proposal","Chapters","Viva preparation","Slides / poster"], true, stage ? [stage] : []) + '</div>' +
+    '<div class="field"><label>Deadline (optional)</label><input type="date" name="deadline"></div>' +
+    '<div class="field"><label>Your topic / question (optional)</label><textarea name="note" placeholder="Tell us where you are stuck…"></textarea></div>' +
+    '<button class="req-send" type="submit">💬 Send on WhatsApp</button>' +
+    '<p class="req-note">Honest guidance for your own work — we never write it for you. No guaranteed marks.</p>' +
+  '</form></div>', true);
+}
+var ATS_ITEMS = [
+  "Standard headings (Education, Experience, Skills)",
+  "Keywords from the job advertisement",
+  "Selectable text PDF (not a photo/scan)",
+  "One column — no tables or text boxes",
+  "Achievements with numbers/results",
+  "Phone + email at the top",
+  "Professional file name (YourName-CV.pdf)",
+  "No spelling mistakes"
+];
+function atsState(){
+  var boxes = document.querySelectorAll("[data-ats-check]");
+  var done = [], gaps = [];
+  boxes.forEach(function(b, i){ (b.checked ? done : gaps).push(ATS_ITEMS[i]); });
+  return {done:done, gaps:gaps, pct: boxes.length ? Math.round(done.length/boxes.length*100) : 0, touched: done.length>0};
+}
+function renderATSCheck(){
+  var list = document.getElementById("atsCheckList"); if(!list) return;
+  if(!list.children.length){
+    list.innerHTML = ATS_ITEMS.map(function(t,i){
+      return '<label class="ats-item"><input type="checkbox" data-ats-check="'+i+'"><span>'+esc(t)+'</span></label>';
+    }).join("");
+  }
+  var st = atsState();
+  var ring = document.getElementById("atsRing"), pct = document.getElementById("atsPct"), v = document.getElementById("atsVerdict");
+  if(ring) ring.style.setProperty("--p", st.pct);
+  if(pct) pct.textContent = st.pct + "%";
+  if(v) v.textContent = !st.touched ? "Tick items to see your score."
+    : st.pct >= 88 ? "Strong CV. A final polish can make it perfect."
+    : st.pct >= 63 ? "Good base — a few gaps may cost you interviews."
+    : st.pct >= 38 ? "Needs work — ATS may reject it before a human sees it."
+    : "High risk — let us rebuild it properly for you.";
+}
+document.addEventListener("change", function(e){
+  if(e.target && e.target.hasAttribute && e.target.hasAttribute("data-ats-check")) renderATSCheck();
+});
 
 /* ================= Smart CV Match (on-device only) ================= */
 var CV_QUALS = ["SSLC","Plus Two","BA Arabic","MA Arabic","Afzal-ul-Ulama","Hudawi","Islamic Studies","BA English","MA English","BEd","MEd","PhD","NET","SET","RCI","BTech","MBA","Degree","PG"];
@@ -3202,7 +3317,7 @@ function openCV(){
       '<button class="cv-option" data-cv-mode="upload"><b>Upload CV</b><span>PDF, DOCX or TXT from your phone or computer.</span></button>'+
       '<button class="cv-option" data-cv-mode="paste"><b>Paste CV text</b><span>Copy your CV text and paste it here.</span></button>'+
       '<button class="cv-option" data-cv-mode="build"><b>No CV? Build profile</b><span>Answer with chips in about 1 minute.</span></button>'+
-      '<a class="cv-option" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener"><b>Want an ATS-friendly CV?</b><span>Made manually for you. Chat on WhatsApp.</span></a>'+
+      '<button class="cv-option" data-cv-req><b>Want an ATS-friendly CV?</b><span>Made manually for you. Request in 30 seconds.</span></button>'+
     "</div>"+
     '<div id="cvStep"></div>'+
     (state.cvProfile ? '<button class="btn ghost" data-cv-clear>Clear CV / Profile</button>' : "")+
@@ -3500,6 +3615,30 @@ document.addEventListener("click", function(e){
   if(hit("[data-clear-job-filters]")){ clearJobFilters(); return; }
   if(hit("[data-job-fresher-quick]")){ openJobsWith({jobFresher:true}); return; }
   if(hit("[data-arabic-jobs]")){ openJobsWith({jobQuick:"Arabic & Islamic Studies"}); return; }
+  if(hit("[data-req-chip]")){
+    var grp = el.closest("[data-req-group]");
+    if(grp && grp.getAttribute("data-req-single") === "1"){
+      grp.querySelectorAll(".req-chip").forEach(function(b){ b.classList.remove("active"); b.setAttribute("aria-pressed","false"); });
+      el.classList.add("active"); el.setAttribute("aria-pressed","true");
+    } else {
+      el.classList.toggle("active");
+      el.setAttribute("aria-pressed", el.classList.contains("active") ? "true" : "false");
+    }
+    return;
+  }
+  if(hit("[data-cv-req]")){ closeDrawer(); openCVReq({}); return; }
+  if(hit("[data-cv-req-job]")){
+    var rj = jobById(el.getAttribute("data-cv-req-job"));
+    openCVReq({target: rj ? (rj.title + " — " + rj.org) : ""});
+    return;
+  }
+  if(hit("[data-ats-fix]")){
+    var st = atsState();
+    var extra = st.touched ? ("My ATS self-check: " + st.pct + "%" + (st.gaps.length ? "\nMissing: " + st.gaps.join("; ") : "\nAll basics ticked — need final polish.")) : "";
+    openCVReq({extra: extra});
+    return;
+  }
+  if(hit("[data-diss-open]")){ closeDrawer(); openDissReq(el.getAttribute("data-diss-stage") || ""); return; }
   if(hit("[data-cv-open]")){ closeDrawer(); openCV(); return; }
   if(hit("[data-cv-mode]")){ showCVMode(el.getAttribute("data-cv-mode")); return; }
   if(hit("[data-cv-clear]")){ clearCV(); return; }
@@ -3630,6 +3769,32 @@ document.addEventListener("submit", function(e){
   e.preventDefault();
   var fd = new FormData(form);
   var type = form.getAttribute("data-form");
+  if(type === "cv-req"){
+    var cname = String(fd.get("name")||"").trim(), needs = reqPicked("needs");
+    if(!cname){ toast("Please add your name"); form.querySelector("[name=name]").focus(); return; }
+    if(!needs.length){ toast("Please choose what you need"); return; }
+    waSend(["Assalamu alaikum Academia, I want career documents made for me.",
+      "Name: " + cname,
+      fd.get("target") ? "Target job: " + String(fd.get("target")).trim() : "",
+      "I need: " + needs.join(", "),
+      "Experience: " + (reqPicked("exp")[0] || "Fresher"),
+      fd.get("deadline") ? "Needed by: " + fd.get("deadline") : "",
+      fd.get("note") ? "Note: " + String(fd.get("note")).trim() : "",
+      cvReqExtra]);
+    return;
+  }
+  if(type === "diss-req"){
+    var dname = String(fd.get("name")||"").trim(), stage = reqPicked("stage");
+    if(!dname){ toast("Please add your name"); form.querySelector("[name=name]").focus(); return; }
+    if(!stage.length){ toast("Please choose where you need help"); return; }
+    waSend(["Assalamu alaikum Academia, I need dissertation / research guidance.",
+      "Name: " + dname,
+      fd.get("subject") ? "Subject / course: " + String(fd.get("subject")).trim() : "",
+      "Help with: " + stage[0],
+      fd.get("deadline") ? "Deadline: " + fd.get("deadline") : "",
+      fd.get("note") ? "My topic / question: " + String(fd.get("note")).trim() : ""]);
+    return;
+  }
   if(type === "cv-paste"){
     var cvText = String(fd.get("cvtext") || "");
     state.cvDraft = detectCVProfile(cvText, "Pasted CV");
@@ -3687,6 +3852,7 @@ renderRail();
 renderSearch();
 renderProgrammes();
 renderJobs();
+renderATSCheck();
 renderCVResults();
 renderProfile();
 renderDataBar();
