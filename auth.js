@@ -92,6 +92,22 @@
   function renderStrip() {
     var strip = document.getElementById("academiaSignInStrip");
     var top = document.getElementById("academiaTopSignIn");
+    var adm = document.getElementById("academiaTopAdmin");
+    if (!adm && top && top.parentNode) {
+      adm = document.createElement("button");
+      adm.id = "academiaTopAdmin"; adm.type = "button"; adm.textContent = "📊 Admin";
+      adm.style.cssText = "margin-left:auto;min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:#162A43;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer";
+      adm.addEventListener("click", function () {
+        if (typeof window.go === "function") window.go("profile");
+        setTimeout(function () {
+          var d = document.getElementById("academiaDashboard");
+          if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 350);
+        loadDashboard();
+      });
+      top.parentNode.insertBefore(adm, top);
+    }
+    if (adm) adm.style.display = isAdmin() ? "" : "none";
     if (user) {
       if (strip) strip.style.display = "none";
       if (top) top.style.display = "none";
@@ -137,7 +153,7 @@
       (syncError ? esc(syncError) : "✓ Signed in — saved items sync to your account.") + "</p>" +
       '<button id="academiaSignOut" style="min-height:44px;padding:10px 18px;border:1px solid #d7e2e8;border-radius:999px;background:#F4F7F9;color:#162A43;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer">Sign out</button>' +
       '<div id="academiaMySubs" style="margin-top:18px"></div>' +
-      (isAdmin() ? '<div id="academiaPending" style="margin-top:18px"></div><div id="academiaAdmin" style="margin-top:18px"></div>' : "");
+      (isAdmin() ? '<div id="academiaDashboard" style="margin-top:18px"></div>' : "");
     var so = document.getElementById("academiaSignOut");
     if (so) so.addEventListener("click", function () { auth.signOut(); });
     updateIdentity();
@@ -223,28 +239,150 @@
           "). Admin may need to republish Firestore rules.</p>";
       });
   }
-  function renderPending() {
-    var host = document.getElementById("academiaPending");
-    if (!host || !db || !isAdmin()) return;
-    host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Pending approvals</h3><p style="color:#5b6b7a;font-size:13px">Loading…</p>';
-    db.collection("pendingPosts").where("status", "==", "pending").limit(100).get()
-      .then(function (snap) {
-        var docs = [];
-        snap.forEach(function (doc) { docs.push(doc); });
-        docs.sort(function (a, b) {
-          var ta = a.data().createdAt, tb = b.data().createdAt;
-          return ((ta && ta.toMillis ? ta.toMillis() : 0) - (tb && tb.toMillis ? tb.toMillis() : 0));
-        });
-        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">⏳ Pending approvals (' + docs.length + ")</h3>" +
-          (docs.length ? docs.map(function (doc) { return postRow(doc, true); }).join("")
-                       : '<p style="color:#5b6b7a;font-size:13px">Nothing waiting. New job/event submissions appear here.</p>');
-      })
-      .catch(function (err) {
-        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Pending approvals</h3>' +
-          '<p style="color:#b3261e;font-size:13px">Could not load (' + esc(err && err.code ? err.code : "error") +
-          "). Republish the updated Firestore rules in Firebase console.</p>";
-      });
+  function fmtDate(ts) {
+    try {
+      var d = ts && ts.toDate ? ts.toDate() : null;
+      return d ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) +
+        " " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) : "—";
+    } catch (e) { return "—"; }
   }
+  /* ---------- Admin dashboard (Sinan only: ashiquekk16@gmail.com) ----------
+     All process in one place: how many students entered, post requests
+     waiting for approval + history, CV/dissertation enquiries.
+     Enforced by Firestore rules; students/signed-out never see this. */
+  var dash = { students: null, posts: null, enquiries: null, errors: {}, query: "", sort: "joined", loading: false };
+  function tsMs(ts) { return ts && ts.toMillis ? ts.toMillis() : 0; }
+  function startOfDay(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function rulesError(err) {
+    var code = err && err.code ? err.code : "error";
+    return '<p style="color:#b3261e;font-size:13px;font-weight:600">⚠ Could not load (' + esc(code) + ")." +
+      (code.indexOf("permission") > -1
+        ? " Firestore rules are not republished yet — Firebase console → Firestore → Rules → paste updated rules → Publish, then tap Refresh."
+        : " Check internet, then tap Refresh.") + "</p>";
+  }
+  function statCard(label, value, sub) {
+    return '<div style="flex:1 1 30%;min-width:96px;background:#F4F7F9;border:1px solid #e3ebef;border-radius:16px;padding:12px">' +
+      '<div style="font-size:26px;font-weight:800;color:#162A43;line-height:1">' + value + "</div>" +
+      '<div style="font-size:12px;font-weight:700;color:#14607A;margin-top:5px">' + label + "</div>" +
+      (sub ? '<div style="font-size:11px;color:#8496a5">' + sub + "</div>" : "") + "</div>";
+  }
+  function studentRow(s) {
+    return '<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef3f6">' +
+      (s.photo ? '<img src="' + esc(s.photo) + '" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none">'
+               : '<span style="width:40px;height:40px;border-radius:50%;background:#14607A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">' + esc(initials(s.name, s.email)) + "</span>") +
+      '<div style="min-width:0;flex:1"><b style="color:#162A43;font-size:14px">' + esc(s.name || "Student") + "</b>" +
+      '<div style="color:#5b6b7a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(s.email || "") + "</div>" +
+      '<div style="color:#8496a5;font-size:12px">Joined ' + fmtDate(s.joinedAt) + " · Active " + fmtDate(s.lastActive) +
+      " · Saved " + (s.savedCount || 0) + " · Applied " + (s.appliedCount || 0) + " · Posts " + (s.myPostsCount || 0) + "</div></div></div>";
+  }
+  function renderStudentList() {
+    var host = document.getElementById("academiaDashStudents");
+    if (!host || !dash.students) return;
+    var q = dash.query.toLowerCase();
+    var list = dash.students.filter(function (s) {
+      return !q || String(s.name || "").toLowerCase().indexOf(q) > -1 ||
+             String(s.email || "").toLowerCase().indexOf(q) > -1;
+    });
+    list.sort(function (a, b) {
+      if (dash.sort === "active") return tsMs(b.lastActive) - tsMs(a.lastActive);
+      if (dash.sort === "name") return String(a.name || "").localeCompare(String(b.name || ""));
+      return tsMs(b.joinedAt) - tsMs(a.joinedAt);
+    });
+    host.innerHTML = list.length ? list.map(studentRow).join("")
+      : '<p style="color:#5b6b7a;font-size:13px">' + (dash.students.length ? "No student matches your search." : "No students yet. They appear here as soon as they sign in.") + "</p>";
+  }
+  function enquiryRow(d) {
+    var kind = String(d.kind || "whatsapp").toLowerCase();
+    var label = kind.indexOf("cv") > -1 ? "💼 ATS CV" :
+      (kind.indexOf("diss") > -1 || kind.indexOf("research") > -1 ? "📚 Dissertation" : "💬 WhatsApp");
+    return '<div style="padding:12px 0;border-top:1px solid #eef3f6">' +
+      '<span style="background:#F4F7F9;border:1px solid #e3ebef;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;color:#14607A">' + label + "</span>" +
+      '<b style="display:block;color:#162A43;font-size:14px;margin:6px 0 2px">' + esc(d.name || "Student") + "</b>" +
+      '<div style="color:#5b6b7a;font-size:12px">' + esc(d.email || "") + " · " + fmtDate(d.at) + "</div>" +
+      (d.detail ? '<p style="color:#5b6b7a;font-size:13px;margin:6px 0 0;white-space:pre-wrap">' + esc(String(d.detail).slice(0, 500)) + "</p>" : "") +
+      "</div>";
+  }
+  function renderDashboard() {
+    var host = document.getElementById("academiaDashboard");
+    if (!host || !isAdmin()) return;
+    var now = Date.now(), today = startOfDay(now), week = today - 6 * 86400000;
+    var st = dash.students || [], posts = dash.posts || [], enq = dash.enquiries || [];
+    var joinedToday = st.filter(function (s) { return tsMs(s.joinedAt) >= today; }).length;
+    var joinedWeek = st.filter(function (s) { return tsMs(s.joinedAt) >= week; }).length;
+    var activeToday = st.filter(function (s) { return tsMs(s.lastActive) >= today; }).length;
+    var pending = posts.filter(function (d) { return (d.data().status || "pending") === "pending"; });
+    var approved = posts.filter(function (d) { return d.data().status === "approved"; });
+    var rejected = posts.filter(function (d) { return d.data().status === "rejected"; });
+    var history = approved.concat(rejected).sort(function (a, b) {
+      return Math.max(tsMs(b.data().reviewedAt), tsMs(b.data().createdAt)) -
+             Math.max(tsMs(a.data().reviewedAt), tsMs(a.data().createdAt));
+    }).slice(0, 30);
+    pending.sort(function (a, b) { return tsMs(a.data().createdAt) - tsMs(b.data().createdAt); });
+    var enqSorted = enq.slice().sort(function (a, b) { return tsMs(b.at) - tsMs(a.at); }).slice(0, 50);
+    var anyError = dash.errors.students || dash.errors.posts || dash.errors.enquiries;
+    host.innerHTML =
+      '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<h3 style="margin:0;color:#162A43;font-size:19px;flex:1">📊 Admin Dashboard</h3>' +
+      '<button data-dash-refresh style="min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:#9CC63B;color:#162A43;font:700 13px Montserrat,system-ui,sans-serif;cursor:pointer">↻ Refresh</button></div>' +
+      '<p style="color:#8496a5;font-size:12px;margin:4px 0 14px">Only you (' + esc(user.email || "") + ') can see this.</p>' +
+      (anyError ? '<div style="background:#fdf0ef;border:1px solid #f0c9c5;border-radius:14px;padding:12px;margin-bottom:14px">' +
+        '<b style="color:#b3261e;font-size:13px">Some data could not load.</b>' +
+        '<p style="color:#b3261e;font-size:13px;margin:4px 0 0">If it says permission-denied, republish the updated Firestore rules: Firebase console → Firestore → Rules → paste → Publish. Then tap Refresh.</p></div>' : "") +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      statCard("Students entered", dash.students ? st.length : "—", joinedToday + " joined today") +
+      statCard("Joined this week", dash.students ? joinedWeek : "—", "last 7 days") +
+      statCard("Active today", dash.students ? activeToday : "—", "opened Academia") +
+      statCard("⏳ Post requests", dash.posts ? pending.length : "—", "waiting approval") +
+      statCard("Approved / Rejected", dash.posts ? approved.length + " / " + rejected.length : "—", "post history") +
+      statCard("Enquiries", dash.enquiries ? enq.length : "—", "CV · dissertation · WhatsApp") +
+      "</div>" +
+      '<h3 style="margin:22px 0 4px;color:#162A43">⏳ Post requests waiting (' + pending.length + ")</h3>" +
+      (dash.errors.posts ? rulesError(dash.errors.posts)
+        : pending.length ? pending.map(function (doc) { return postRow(doc, true); }).join("")
+        : '<p style="color:#5b6b7a;font-size:13px">Nothing waiting. New job/event submissions come here for your approval.</p>') +
+      '<h3 style="margin:22px 0 8px;color:#162A43">🎓 Students (' + (dash.students ? st.length : "—") + ")</h3>" +
+      (dash.errors.students ? rulesError(dash.errors.students)
+        : '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">' +
+          '<input id="academiaDashSearch" type="search" placeholder="Search name or email" value="' + esc(dash.query) + '" ' +
+          'style="flex:1;min-width:160px;min-height:44px;padding:10px 14px;border:1px solid #d7e2e8;border-radius:999px;font:400 14px Montserrat,system-ui,sans-serif;color:#162A43">' +
+          '<select id="academiaDashSort" style="min-height:44px;padding:10px;border:1px solid #d7e2e8;border-radius:999px;font:600 13px Montserrat,system-ui,sans-serif;color:#162A43;background:#fff">' +
+          '<option value="joined"' + (dash.sort === "joined" ? " selected" : "") + '>Newest joined</option>' +
+          '<option value="active"' + (dash.sort === "active" ? " selected" : "") + '>Recently active</option>' +
+          '<option value="name"' + (dash.sort === "name" ? " selected" : "") + '>Name A–Z</option></select></div>' +
+          '<div id="academiaDashStudents"></div>') +
+      '<h3 style="margin:22px 0 4px;color:#162A43">💬 Enquiries (' + (dash.enquiries ? enq.length : "—") + ")</h3>" +
+      (dash.errors.enquiries ? rulesError(dash.errors.enquiries)
+        : enqSorted.length ? enqSorted.map(enquiryRow).join("")
+        : '<p style="color:#5b6b7a;font-size:13px">No enquiries logged yet. CV/dissertation WhatsApp taps appear here.</p>') +
+      '<h3 style="margin:22px 0 4px;color:#162A43">🗂 Post history (' + history.length + ")</h3>" +
+      (dash.errors.posts ? rulesError(dash.errors.posts)
+        : history.length ? history.map(function (doc) { return postRow(doc, true); }).join("")
+        : '<p style="color:#5b6b7a;font-size:13px">No approved/rejected posts yet.</p>');
+    renderStudentList();
+    var search = document.getElementById("academiaDashSearch");
+    if (search) search.addEventListener("input", function () { dash.query = search.value; renderStudentList(); });
+    var sort = document.getElementById("academiaDashSort");
+    if (sort) sort.addEventListener("change", function () { dash.sort = sort.value; renderStudentList(); });
+  }
+  function loadDashboard() {
+    var host = document.getElementById("academiaDashboard");
+    if (!host || !db || !isAdmin() || dash.loading) return Promise.resolve();
+    dash.loading = true;
+    if (!dash.students && !dash.posts && !dash.enquiries)
+      host.innerHTML = '<h3 style="margin:0;color:#162A43">📊 Admin Dashboard</h3><p style="color:#5b6b7a;font-size:13px">Loading students, post requests &amp; enquiries…</p>';
+    function grab(name, query, map) {
+      return query.get().then(function (snap) {
+        var list = []; snap.forEach(function (doc) { list.push(map(doc)); });
+        dash[name] = list; delete dash.errors[name];
+      }).catch(function (err) { dash[name] = null; dash.errors[name] = err; });
+    }
+    return Promise.all([
+      grab("students", db.collection("students").limit(500), function (doc) { return doc.data() || {}; }),
+      grab("posts", db.collection("pendingPosts").limit(200), function (doc) { return doc; }),
+      grab("enquiries", db.collection("enquiries").limit(200), function (doc) { return doc.data() || {}; })
+    ]).then(function () { dash.loading = false; renderDashboard(); });
+  }
+  function renderPending() { loadDashboard(); }
   function reviewPost(id, status) {
     if (!db || !isAdmin()) return;
     db.collection("pendingPosts").doc(id).update({
@@ -252,7 +390,7 @@
       reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
       reviewedBy: user.email || ""
     }).then(function () {
-      renderPending(); renderMySubs(); loadApproved();
+      loadDashboard(); renderMySubs(); loadApproved();
       if (typeof window.toast === "function") window.toast(status === "approved" ? "Approved — now live in Feed ✓" : "Rejected");
     }).catch(function (err) {
       alert("Could not " + status + " (" + (err && err.code ? err.code : "error") + "). Republish updated Firestore rules.");
@@ -269,39 +407,7 @@
     }
   };
 
-  /* ---------- Admin tracking (Sinan only, enforced by Firestore rules) ---------- */
-  function fmtDate(ts) {
-    try {
-      var d = ts && ts.toDate ? ts.toDate() : null;
-      return d ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) +
-        " " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) : "—";
-    } catch (e) { return "—"; }
-  }
-  function renderAdmin() {
-    var host = document.getElementById("academiaAdmin");
-    if (!host || !db) return;
-    host.innerHTML = '<h3 style="margin:0 0 8px;color:#162A43">Students</h3><p style="color:#5b6b7a;font-size:13px">Loading…</p>';
-    db.collection("students").limit(200).get()
-      .then(function (snap) {
-        var rows = "";
-        snap.forEach(function (doc) {
-          var s = doc.data() || {};
-          rows += '<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef3f6">' +
-            (s.photo ? '<img src="' + esc(s.photo) + '" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover">'
-                     : '<span style="width:38px;height:38px;border-radius:50%;background:#14607A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">' + esc(initials(s.name, s.email)) + "</span>") +
-            '<div style="min-width:0;flex:1"><b style="color:#162A43;font-size:14px">' + esc(s.name || "Student") + "</b>" +
-            '<div style="color:#5b6b7a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(s.email || "") + "</div>" +
-            '<div style="color:#8496a5;font-size:12px">Joined ' + fmtDate(s.joinedAt) + " · Active " + fmtDate(s.lastActive) +
-            " · Saved " + (s.savedCount || 0) + " · Applied " + (s.appliedCount || 0) + "</div></div></div>";
-        });
-        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Students (' + snap.size + ")</h3>" +
-          (rows || '<p style="color:#5b6b7a;font-size:13px">No students yet.</p>');
-      })
-      .catch(function () {
-        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Students</h3>' +
-          '<p style="color:#b3261e;font-size:13px">Could not load. Check Firestore rules admin email.</p>';
-      });
-  }
+  function renderAdmin() { loadDashboard(); }
 
   /* ---------- Sync saved items from phone storage ---------- */
   function localData() {
@@ -347,11 +453,12 @@
       return false;
     });
   }
-  function logEnquiry(kind) {
+  function logEnquiry(kind, detail) {
     if (!user || !db) return;
     db.collection("enquiries").add({
       uid: user.uid, name: user.displayName || "", email: user.email || "",
-      kind: kind, at: firebase.firestore.FieldValue.serverTimestamp()
+      kind: kind, detail: String(detail || "").slice(0, 500),
+      at: firebase.firestore.FieldValue.serverTimestamp()
     }).catch(function () {});
   }
 
@@ -388,6 +495,8 @@
     document.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-academia-signin]") : null;
       if (b) { e.preventDefault(); signIn(); return; }
+      var rf = e.target.closest ? e.target.closest("[data-dash-refresh]") : null;
+      if (rf) { loadDashboard(); return; }
       var ap = e.target.closest ? e.target.closest("[data-approve-post]") : null;
       if (ap) { reviewPost(ap.getAttribute("data-approve-post"), "approved"); return; }
       var rj = e.target.closest ? e.target.closest("[data-reject-post]") : null;
@@ -433,8 +542,7 @@
           if (u) {
             loadApproved();
             renderMySubs();
-            if (isAdmin()) renderPending();
-            sync().then(function () { if (isAdmin()) renderAdmin(); });
+            sync().then(function () { if (isAdmin()) loadDashboard(); });
             clearInterval(syncTimer);
             syncTimer = setInterval(sync, 30000);
           } else {
@@ -446,7 +554,15 @@
         });
         document.addEventListener("click", function (e) {
           var a = e.target.closest ? e.target.closest('a[href*="wa.me/918590409367"]') : null;
-          if (a) logEnquiry("whatsapp");
+          if (a) {
+            var txt = "";
+            try { txt = decodeURIComponent((a.href.split("text=")[1] || "").split("&")[0].replace(/\+/g, " ")); } catch (e2) {}
+            var low = txt.toLowerCase();
+            var kind = (low.indexOf("cv") > -1 || low.indexOf("cover letter") > -1 || low.indexOf("linkedin") > -1) ? "ats-cv"
+              : (low.indexOf("dissertation") > -1 || low.indexOf("research") > -1 || low.indexOf("viva") > -1 || low.indexOf("topic") > -1) ? "dissertation"
+              : "whatsapp";
+            logEnquiry(kind, txt);
+          }
           setTimeout(sync, 800);
         }, true);
       })
