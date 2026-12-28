@@ -1261,6 +1261,18 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 .live-feed-head p{margin:0;color:#7a8b9c;font-size:13px;flex:1}
 .live-feed-head button{border:0;background:#9CC63B;color:#162A43;font:inherit;font-weight:800;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:42px}
 @media (prefers-reduced-motion:reduce){.feed-switch button{transition:none}}
+
+/* Feed listings first (2026-12-28) */
+#view-jobs .feed-switch,#view-programmes .feed-switch{margin-bottom:10px}
+.feed-action-row{align-items:center;margin:0 0 8px}
+.feed-count{font-size:13px;font-weight:800;color:#14607A;margin-right:2px;white-space:nowrap}
+#view-jobs .quick-chip-row,#view-jobs .location-row,#view-programmes .chip-row{margin-bottom:8px}
+#view-jobs .search,#view-programmes .search{margin:0 0 10px}
+#view-jobs .job-summary{margin:2px 0 10px}
+.feed-below-title{font-size:19px;color:#162A43;margin:26px 0 12px}
+.job-filters-wrap{background:#fff;border:1px solid #e2ecef;border-radius:18px;padding:14px 16px;margin:0 0 16px}
+.job-filters-wrap summary{font-weight:800;color:#162A43;cursor:pointer;min-height:32px}
+.job-filters-wrap .job-filters{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1387,30 +1399,26 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
       <!-- ===== PROGRAMMES ===== -->
       <section class="view" id="view-programmes">
         <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="false" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="programmes">📅 Events</button></div>
-        <div class="head-row compact-head">
-          <div class="page-head loop-head">
-            <h1>Events <span class="count-chip" id="progCountChip"></span></h1>
-          </div>
-          <button class="btn primary post-pill" data-post-programme></button>
-        </div>
 
-        <div class="search"><span data-icon="search"></span><input id="progSearch" type="search" placeholder="Search programmes, institutions, districts…" aria-label="Search programmes"></div>
+        <div class="chip-row feed-action-row"><span class="feed-count" id="progCountChip"></span><button class="chip" data-post-programme></button></div>
         <div class="chip-row" id="progChips"></div>
         <div class="chip-row" id="districtChips"></div>
+        <div class="search"><span data-icon="search"></span><input id="progSearch" type="search" placeholder="Search programmes, institutions, districts…" aria-label="Search programmes"></div>
         <div id="progList"></div>
       </section>
 
       <!-- ===== JOBS ===== -->
       <section class="view" id="view-jobs">
         <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="false" data-feed-stream="programmes">📅 Events</button></div>
-        <div class="head-row">
-          <div class="page-head loop-head">
-            <h1>Jobs</h1>
-            <p id="jobsCountLine">Teaching · Administration · Online Arabic</p>
-          </div>
-          <button class="btn primary" data-job-fresher-quick>Fresher jobs</button>
-          <button class="btn ghost" data-post-job></button>
-        </div>
+        
+        <div class="quick-chip-row feed-action-row"><span class="feed-count" id="jobsCountLine"></span><button class="chip" data-job-fresher-quick>🌱 Fresher jobs</button><button class="chip" data-post-job></button></div>
+        <div class="quick-chip-row" id="jobQuickChips" aria-label="Quick job filters"></div>
+        <div class="location-row" id="jobLocationChips" aria-label="Location filter"></div>
+        <div class="search job-search"><span data-icon="search"></span><input id="jobSearch" type="search" placeholder="Search title, company, place or qualification…" aria-label="Search jobs by title, company, place or qualification"></div>
+        <p class="job-summary" id="jobSummary" role="status"></p>
+        <div class="job-list" id="jobList"></div>
+
+        <h2 class="feed-below-title">More for your job search</h2>
         <div class="cv-card">
           <span class="cv-icon" data-icon="book"></span>
           <div class="cv-copy"><h2>Find your best job</h2>
@@ -1418,6 +1426,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           <p class="cv-privacy">Read on your phone only.</p></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" data-cv-open>Upload CV</button></div>
         </div>
+        <section class="cv-results" id="cvResults" aria-live="polite"></section>
         <section class="ats-card" aria-label="ATS-friendly CV service">
           <p class="ats-eyebrow">Academia · Career Documents</p>
           <h2>Want an <em>ATS-friendly CV?</em></h2>
@@ -1431,7 +1440,6 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           <div class="ats-score"><div class="ats-ring" id="atsRing" style="--p:0"><span id="atsPct">0%</span></div><div class="ats-verdict" id="atsVerdict">Tick items to see your score.</div></div>
           <button type="button" class="ats-fix" data-ats-fix>Get it fixed on WhatsApp</button>
         </section>
-        <section class="cv-results" id="cvResults" aria-live="polite"></section>
         <div class="pathway-card">
           <h2>For <em>Arabic &amp; Islamic</em> students</h2>
           <p>Kerala · Online · Gulf</p>
@@ -1439,9 +1447,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           <div class="pathway-actions"><button class="btn primary" data-arabic-jobs>Arabic &amp; Islamic jobs</button><a class="btn ghost" href="#jobHubs">500+ Job Access portals</a></div>
         </div>
         <div class="data-bar" id="dataBar" role="status"></div>
-        <div class="quick-chip-row" id="jobQuickChips" aria-label="Quick job filters"></div>
-        <div class="location-row" id="jobLocationChips" aria-label="Location filter"></div>
-        <div class="search job-search"><span data-icon="search"></span><input id="jobSearch" type="search" placeholder="Search title, company, place or qualification…" aria-label="Search jobs by title, company, place or qualification"></div>
+        <details class="job-filters-wrap"><summary>All filters — category, district, qualification, sort</summary>
         <div class="job-filters" aria-label="Job filters">
           <label>Category
             <select id="jobCategory">
@@ -1476,8 +1482,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
             <button class="btn ghost" data-clear-job-filters>Clear all filters</button>
           </div>
         </div>
-        <p class="job-summary" id="jobSummary" role="status"></p>
-        <div class="job-list" id="jobList"></div>
+        </details>
         <section class="hubs" id="jobHubs" aria-label="500 plus job access portals"></section>
         <div class="safety-note checked-note">Checked 27 Dec 2026 · Never pay for a job</div>
       </section>
@@ -2728,7 +2733,7 @@ function renderProgrammes(){
     var okQ = !q || (p.title+" "+p.org+" "+p.place+" "+p.district).toLowerCase().indexOf(q) > -1;
     return okKind && okDist && okQ;
   });
-  var cc=$("#progCountChip"); if(cc) cc.textContent = programmes.length;
+  var cc=$("#progCountChip"); if(cc) cc.textContent = programmes.length+" events";
   $("#progList").innerHTML =
     '<p class="updated-chip">Updated '+esc(String(dataDateLabel()).replace(/ilm\./gi,"Academia"))+" · "+shown.length+" shown</p>"+
     (shown.length
@@ -2838,7 +2843,7 @@ function renderJobHubs(){
     }).join("")+"</div>";
 }
 function renderJobs(){
-  var jc=$("#jobsCountLine"); if(jc) jc.textContent = openJobs().length+" verified · Kerala + online";
+  var jc=$("#jobsCountLine"); if(jc) jc.textContent = openJobs().length+" jobs";
   syncJobControls();
   renderJobChips();
   renderJobHubs();
