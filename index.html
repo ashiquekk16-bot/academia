@@ -2563,23 +2563,12 @@ function renderDash(){
   }
   var lc = $("#liveCounts");
   if(lc) lc.innerHTML = '<span class="dot"></span>' + programmes.length + ' programmes · ' + openJobs().length + ' jobs · updated ' + esc(dataDateLabel().replace(/ \d{4}$/,""));
-  var urgent = urgentItems().slice(0,3);
   box.innerHTML =
     '<div class="dash-tiles">' +
       '<button class="dash-tile blue" data-nav="jobs"><b>' + openJobs().length + '</b><span>Jobs</span></button>' +
       '<button class="dash-tile gold" data-nav="programmes"><b>' + programmes.length + '</b><span>Programmes</span></button>' +
       '<button class="dash-tile rose" data-dash-closing><b>' + dashClosingCount() + '</b><span>Closing · 7 days</span></button>' +
-    '</div>' +
-    (urgent.length ?
-      '<div class="today-sec"><div class="today-sec-head"><h2>Closing soon</h2><button data-nav="alerts">Alerts</button></div>' +
-      '<div class="dash-rows">' + urgent.map(function(it){
-        var o = it.obj;
-        var openAttr = it.type === "job" ? 'data-open-job="' + it.id + '"' : 'data-open-programme="' + it.id + '"';
-        var meta = it.type === "job" && o.salary && !/not stated/i.test(o.salary) ? o.salary : it.place;
-        return '<button class="dash-row" ' + openAttr + '>' + orgAvatar(o, o.grad || 0, "sm") +
-          '<span class="dash-row-main"><b>' + esc(it.title) + '</b><small>' + esc(meta) + '</small></span>' +
-          '<span class="dash-when">' + esc(it.label) + '</span></button>';
-      }).join("") + '</div></div>' : "");
+    '</div>';
 }
 
 function latestJobsHTML(){
@@ -2633,20 +2622,11 @@ function renderToday(){ renderDash();
 
 function renderFeed(){ renderToday(); }
 function renderRail(){
-  var urgent = openJobs().slice().sort(byLastDate).slice(0,5);
   $("#rail").innerHTML =
-    '<div class="rail-card"><h3>'+icon("clock")+'Closing soon<button data-nav="jobs">All jobs</button></h3>'+
-      urgent.map(function(j){
-        var d = j.lastDate ? j.lastDate.slice(8,10) : "—";
-        var m = j.lastDate ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+j.lastDate.slice(5,7)-1] : "Open";
-        return '<button class="deadline" data-open-job="'+j.id+'"><span class="date-box"><b>'+d+"</b><span>"+m+"</span></span>"+
-          '<span class="d-info"><b>'+esc(j.title)+"</b><span>"+esc(j.org)+" • "+esc(deadlineText(j))+"</span></span></button>";
-      }).join("")+
-    "</div>"+
     '<div class="rail-card"><h3>'+icon("calendar")+'Live programmes<button data-nav="programmes">See all</button></h3>'+
       programmes.slice(0,4).map(function(p){
         return '<button class="deadline" data-open-programme="'+p.id+'"><span class="date-box"><b>'+p.dateD+"</b><span>"+p.dateM+"</span></span>"+
-          '<span class="d-info"><b>'+esc(p.title)+"</b><span>"+esc(p.place)+" • Registration open</span></span></button>";
+          '<span class="d-info"><b>'+esc(p.title)+"</b><span>"+esc(p.place)+" \u2022 Registration open</span></span></button>";
       }).join("")+
     "</div>"+
     '<div class="rail-card safety-card"><h3>'+icon("check")+"Apply safely</h3>"+
@@ -4179,7 +4159,7 @@ document.addEventListener("click", function(e){
   else if(typeof go === "function") go("jobs");
 });
 </script>
-<script src="auth-config.js?v=58"></script>
-<script src="auth.js?v=58"></script>
+<script src="auth-config.js?v=59"></script>
+<script src="auth.js?v=59"></script>
 </body>
 </html>
