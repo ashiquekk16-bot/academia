@@ -1,13 +1,13 @@
 rules_version = '2';
 // Academia Firestore rules.
-// Replace REPLACE_ADMIN_EMAIL with Sinan's exact Google email before publishing.
+// Admin: ashiquekk16@gmail.com (Sinan). Publish in Firebase Console > Firestore > Rules.
 // Students can read/write ONLY their own document. Only the admin can list
 // all students and read enquiries. Everyone else gets nothing.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
-      return signedIn() && request.auth.token.email == 'REPLACE_ADMIN_EMAIL';
+      return signedIn() && request.auth.token.email == 'ashiquekk16@gmail.com';
     }
     match /students/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;

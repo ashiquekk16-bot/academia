@@ -11,7 +11,5 @@ window.ACADEMIA_FIREBASE_CONFIG = {
   appId: "1:705084752675:web:8ff20dd847f530cc920296",
   measurementId: "G-THY5NDJRYL"
 };
-/* Google email(s) allowed to see the student tracking dashboard.
-   Sinan: confirm the exact Gmail you will sign in with, then replace
-   YOUR_ADMIN_GOOGLE_EMAIL below (and REPLACE_ADMIN_EMAIL in firestore.rules). */
-window.ACADEMIA_ADMIN_EMAILS = ["YOUR_ADMIN_GOOGLE_EMAIL"];
+/* Google email(s) allowed to see the student tracking dashboard. */
+window.ACADEMIA_ADMIN_EMAILS = ["ashiquekk16@gmail.com"];
