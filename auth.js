@@ -10,6 +10,7 @@
   });
   var configured = !!(cfg && cfg.apiKey && cfg.projectId && cfg.authDomain);
   var auth = null, db = null, user = null, lastSnap = "", syncTimer = null, authResolved = false, syncError = "";
+  var persistenceReady = null; /* resolves once LOCAL persistence is set */
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -234,7 +235,11 @@
     if (!configured) { alert("Sign-in is loading. Check internet and tap again."); return; }
     if (!auth) { alert("Sign-in is still loading. Wait a few seconds and tap again."); return; }
     var provider = new firebase.auth.GoogleAuthProvider();
-    auth.signInWithPopup(provider).catch(function (err) {
+    /* Stay signed in on this device until manual sign-out: make sure
+       LOCAL persistence is applied before any sign-in attempt. */
+    (persistenceReady || Promise.resolve())
+      .then(function () { return auth.signInWithPopup(provider); })
+      .catch(function (err) {
       var code = err && err.code ? err.code : "";
       if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user" ||
           code === "auth/cancelled-popup-request" ||
@@ -275,7 +280,19 @@
         firebase.initializeApp(cfg);
         auth = firebase.auth();
         db = firebase.firestore();
-        auth.getRedirectResult().catch(function () {});
+        /* Persistent sign-in: once a student signs in on this device,
+           the app opens directly every time — no sign-in again — until
+           they tap Sign out themselves. LOCAL persistence stores the
+           session in IndexedDB/localStorage so it survives closing the
+           app, restarting the phone and PWA relaunches. The gate stays
+           on its Loading state until Firebase restores the session, so
+           signed-in students never see a sign-in flash. */
+        persistenceReady = auth
+          .setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+          .catch(function () { /* default is already LOCAL; never block entry */ });
+        persistenceReady.then(function () {
+          return auth.getRedirectResult().catch(function () {});
+        });
         auth.onAuthStateChanged(function (u) {
           authResolved = true;
           user = u;

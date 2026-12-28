@@ -1061,6 +1061,8 @@ body{background:var(--bg)}
 .bottomnav .nav-badge{position:absolute;top:5px;right:8px;background:#e0245e;color:#fff;
   font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:99px;
   display:grid;place-items:center;padding:0 4px;pointer-events:none}
+/* No tab active (Profile/detail): tabs share full pill width evenly, no empty gap */
+.bottomnav.no-active button[data-nav]{flex:1 1 0}
 .bottomnav.dragging button[data-nav]{transition:none;will-change:flex-grow}
 .bottomnav.dragging button[data-nav] .nav-label{transition:none}
 .bottomnav.dragging button[data-nav] svg{transition:none}
@@ -1272,12 +1274,12 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
     <svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true" style="margin:0 auto 10px;background:#F4F7F9;border-radius:20px;padding:10px"><defs><linearGradient id="agg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2FAE8F"/><stop offset="1" stop-color="#14607A"/></linearGradient></defs><path d="M32 3 L61 61 H47.5 L32 27 L16.5 61 H3 Z" fill="#162A43"/><path d="M9 61 L23 40 Q33 31 52 35 Q45 50 27 50 L19 61 Z" fill="url(#agg)"/></svg>
     <div style="font:800 30px Montserrat,system-ui,sans-serif;letter-spacing:.14em">ACADEMIA</div>
     <div style="font-size:13px;opacity:.85;margin-top:4px">Academic Dissertation &amp; Research Support</div>
-    <div id="academiaGateLoading" style="margin-top:34px;font-size:15px;opacity:.9">Loading…</div>
+    <div id="academiaGateLoading" style="margin-top:34px;font-size:15px;opacity:.9">Opening your Academia…</div>
     <div id="academiaGateContent" style="display:none">
       <h1 style="font:700 24px/1.25 Montserrat,system-ui,sans-serif;margin:28px 0 8px">Stuck on your topic?<br>Let&rsquo;s work it out together.</h1>
       <p style="margin:0 0 22px;font-size:14px;opacity:.92">📚 Dissertation help · 🎤 Viva &amp; slides · 💼 ATS CV<br>Kerala jobs &amp; events for students</p>
       <button type="button" data-academia-signin style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 20px;border:0;border-radius:999px;background:#fff;color:#162A43;font:700 16px Montserrat,system-ui,sans-serif;cursor:pointer"><span style="font-weight:800;color:#14607A">G</span> Continue with Google</button>
-      <p style="margin:14px 0 0;font-size:13px;opacity:.85">Sign in to enter Academia.<br>Your saved jobs &amp; events follow you on any phone.</p>
+      <p style="margin:14px 0 0;font-size:13px;opacity:.85">Sign in once — you stay signed in on this phone.<br>Your saved jobs &amp; events follow you on any phone.</p>
       <p id="academiaGateError" style="display:none;margin:14px 0 0;font-size:13px;color:#ffd7d7"></p>
       <p style="margin:20px 0 0"><a href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20need%20help%20signing%20in." target="_blank" rel="noopener" style="color:#cdeffd;font-weight:600;font-size:14px;text-decoration:none">💬 Need help? Chat on WhatsApp</a></p>
     </div>
@@ -2123,6 +2125,7 @@ function renderNav(){
       return '<button data-nav="'+n.id+'" class="'+(navActive(n.id)?"active":"")+'">'+icon(n.icon)+esc(n.label)+badge+"</button>";
     }).join("");
   var mobile = NAV.slice(0,4); /* Home · Feed · Search · Alerts; Profile/You top-right only, no add button */
+  $("#bottomNav").classList.toggle("no-active", !mobile.some(function(n){return navActive(n.id);}));
   $("#bottomNav").innerHTML = mobile.map(function(n){
     var badge = n.id==="alerts" && unread ? '<span class="nav-badge">'+unread+'</span>' : "";
     return '<button data-nav="'+n.id+'" aria-label="'+esc(n.label)+'" title="'+esc(n.label)+'"'+(navActive(n.id)?' aria-current="page"':"")+' class="'+(navActive(n.id)?"active":"")+'">'+icon(n.icon)+'<span class="nav-label">'+esc(n.label)+"</span>"+badge+"</button>";
@@ -4133,7 +4136,7 @@ document.addEventListener("click", function(e){
   else if(typeof go === "function") go("jobs");
 });
 </script>
-<script src="auth-config.js?v=54"></script>
-<script src="auth.js?v=54"></script>
+<script src="auth-config.js?v=56"></script>
+<script src="auth.js?v=56"></script>
 </body>
 </html>
