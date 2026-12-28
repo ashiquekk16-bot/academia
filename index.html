@@ -1415,6 +1415,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
             <p id="jobsCountLine">Teaching · Administration · Online Arabic</p>
           </div>
           <button class="btn primary" data-job-fresher-quick>Fresher jobs</button>
+          <button class="btn ghost" data-post-job></button>
         </div>
         <div class="cv-card">
           <span class="cv-icon" data-icon="book"></span>
@@ -1516,7 +1517,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           </div>
         </div>
         <div id="profileCV"></div>
-        <section class="admin-panel" id="adminPanel" aria-label="Owner data and GitHub auto-update panel">
+        <section class="admin-panel" id="adminPanel" data-admin-only style="display:none" aria-label="Owner data and GitHub auto-update panel">
           <h2>Owner • Data &amp; GitHub Auto-Update</h2>
           <p>ആപ്പ് മാറ്റാതെ ജോലികൾ മാത്രം അപ്ഡേറ്റ് ചെയ്യാം — update jobs daily by replacing only <b>data/jobs.json</b> on GitHub. The app reads it automatically on open.</p>
           <div class="admin-status" id="adminStatus" role="status">Checking data source…</div>
@@ -1866,6 +1867,19 @@ function applyProgrammesData(payload, source){
   if(source !== "imported") DATA.source = source;
   return true;
 }
+window.__approvedCommunityPosts = window.__approvedCommunityPosts || [];
+function mergeApprovedCommunityPosts(){
+  var list = window.__approvedCommunityPosts || [];
+  jobs = jobs.filter(function(j){ return String(j.id).indexOf("community-") !== 0; });
+  programmes = programmes.filter(function(p){ return String(p.id).indexOf("community-") !== 0; });
+  list.forEach(function(item, i){
+    if(!item || !item.fields) return;
+    var raw = Object.assign({}, item.fields, {id:"community-" + item.id});
+    if(item.type === "job"){ var j = normalizeJob(raw, 1000 + i); if(j) jobs.unshift(j); }
+    else if(item.type === "programme"){ var pr = normalizeProgramme(raw, 1000 + i); if(pr){ pr.live = true; programmes.unshift(pr); } }
+  });
+}
+window.__mergeApprovedCommunityPosts = mergeApprovedCommunityPosts;
 function fetchJson(paths){
   var bust = "?v=" + Date.now();
   function attempt(idx){
@@ -1884,6 +1898,7 @@ function loadExternalData(manual){
   ]).then(function(res){
     var gotJobs = res[0] ? applyJobsData(res[0], "github") : false;
     var gotProgs = res[1] ? applyProgrammesData(res[1], "github") : false;
+    mergeApprovedCommunityPosts();
     if(gotJobs || gotProgs) renderAllData();
     else renderDataBar();
     if(manual){
@@ -1912,7 +1927,7 @@ function renderDataBar(){
     bar.innerHTML = '<span class="live-dot"></span><span><b>Updated ' + esc(dataDateLabel().replace(/ \d{4}$/,"")) + '</b> · ' +
       openJobs().length + ' open jobs</span><span class="spacer"></span>' +
       '<button class="btn ghost small" data-refresh-data>Refresh</button>' +
-      '<button class="btn ghost small" data-owner-panel>Owner</button>';
+      (window.__academiaAdmin ? '<button class="btn ghost small" data-owner-panel>Owner</button>' : '');
   }
   $$(".checked-note").forEach(function(el){
     el.textContent = checkedLabel();
@@ -1922,8 +1937,8 @@ function renderDataBar(){
     st.innerHTML = "<b>Current data:</b> " + esc(dataSourceText()) +
       "<br><b>Jobs:</b> " + openJobs().length + " open of " + jobs.length +
       " • <b>Programmes:</b> " + programmes.length +
-      "<br><b>Data updated:</b> " + esc(dataDateLabel()) +
-      (DATA.note ? "<br>" + esc(DATA.note) : "");
+      "<br><b>Data updated:</b> " + esc(String(dataDateLabel()).replace(/ilm\./gi,"Academia")) +
+      (DATA.note ? "<br>" + esc(String(DATA.note).replace(/ilm\./gi,"Academia")) : "");
   }
 }
 function exportJob(j){
@@ -2133,7 +2148,8 @@ function renderNav(){
   $$("[data-create]").forEach(function(b){
     if(b.classList.contains("create-btn")) b.innerHTML = icon("plus") + "Create";
   });
-  $$("[data-post-programme]").forEach(function(b){ b.innerHTML = icon("plus") + "Post a programme"; });
+  $$("[data-post-programme]").forEach(function(b){ b.innerHTML = icon("plus") + "Submit event"; });
+  $$("[data-post-job]").forEach(function(b){ b.innerHTML = icon("plus") + "Submit job"; });
   $("#composerIcons").innerHTML = icon("image") + icon("book") + icon("spark");
   $$("[data-icon]").forEach(function(el){ el.innerHTML = icon(el.getAttribute("data-icon"), el.getAttribute("data-icon")==="verified" ? "verified" : ""); });
   $("#drawerClose").innerHTML = icon("x");
@@ -2742,7 +2758,7 @@ function renderProgrammes(){
   });
   var cc=$("#progCountChip"); if(cc) cc.textContent = programmes.length;
   $("#progList").innerHTML =
-    '<p class="updated-chip">Updated '+esc(dataDateLabel())+" · "+shown.length+" shown</p>"+
+    '<p class="updated-chip">Updated '+esc(String(dataDateLabel()).replace(/ilm\./gi,"Academia"))+" · "+shown.length+" shown</p>"+
     (shown.length
       ? '<div class="cards-grid">'+shown.map(progCard).join("")+"</div>"
       : '<div class="empty"><b>No programmes match</b>Try another district or category.</div>');
@@ -2972,7 +2988,7 @@ function successModal(title, text, btnLabel, goView){
 }
 var pendingShare = null;
 function shareText(title, text, url){
-  var appUrl = "https://ashiquekk16-bot.github.io/ilm/";
+  var appUrl = "https://academia-kerala.vercel.app/";
   var official = (url && /^https?:\/\//i.test(url)) ? url : "";
   var fullText = text + (official ? "\nApply / official: " + official : "") + "\n\nVia Academia: " + appUrl;
   pendingShare = {title:title, text:fullText, url:appUrl};
@@ -3023,13 +3039,29 @@ function openCreate(type){
       '<div class="field"><label>Who can join?</label><input name="who" required placeholder="e.g. UG & PG students across Kerala"></div>'+
       '<div class="field"><label>About the programme</label><textarea name="desc" required placeholder="What happens, why join, any fee or prize…"></textarea></div>'+
       '<div class="field"><label>Official link (optional)</label><input name="link" placeholder="https://…"></div>'+
-      '<button class="req-send" type="submit">💬 Send to Academia for approval</button>'+
-      '<p class="req-note">Opens WhatsApp. We verify and publish it for students — no fake listings.</p></form>';
+      '<button class="req-send" type="submit">Submit for admin approval</button>'+
+      '<p class="req-note">Not visible to anyone yet. Academia admin verifies and approves before it appears in Feed.</p></form>';
+  } else if(type === "job") {
+    form = '<form data-form="job-post">'+
+      '<div class="field"><label>Job title</label><input name="title" required placeholder="e.g. Arabic Teacher"></div>'+
+      '<div class="field-row"><div class="field"><label>Institution / employer</label><input name="org" required placeholder="School / company name"></div>'+
+      '<div class="field"><label>Place</label><input name="place" required placeholder="e.g. Manjeri, Malappuram"></div></div>'+
+      '<div class="field-row"><div class="field"><label>District</label><select name="district">'+districts.slice(1).map(function(d){return "<option>"+d+"</option>";}).join("")+"</select></div>"+
+      '<div class="field"><label>Category</label><select name="category"><option>Teaching</option><option>Administration</option><option>Schools</option><option>Colleges & Institutions</option><option>Companies</option><option>Translation</option></select></div></div>'+
+      '<div class="field-row"><div class="field"><label>Qualification</label><input name="qual" placeholder="e.g. BA Arabic, B.Ed preferred"></div>'+
+      '<div class="field"><label>Last date</label><input name="lastdate" type="date"></div></div>'+
+      '<div class="field-row"><div class="field"><label>Salary (optional)</label><input name="salary" placeholder="e.g. ₹20,000/month"></div>'+
+      '<div class="field"><label>Official apply link (optional)</label><input name="link" placeholder="https://…"></div></div>'+
+      '<div class="field"><label>How to apply</label><input name="apply" required placeholder="e.g. Email CV to … / Walk-in on …"></div>'+
+      '<div class="field"><label>Job details</label><textarea name="desc" required placeholder="Duties, experience, fresher welcome?…"></textarea></div>'+
+      '<button class="req-send" type="submit">Submit for admin approval</button>'+
+      '<p class="req-note">Not visible to anyone yet. Academia admin verifies and approves before it appears in Feed.</p></form>';
   }
-  openModal(modalHead("Create", "Your post.") +
-    '<div class="modal-body"><div class="type-pick" style="grid-template-columns:1fr 1fr">'+
+  openModal(modalHead("Create", type==="post" ? "Your post." : "Admin approval first — nothing publishes directly.") +
+    '<div class="modal-body"><div class="type-pick" style="grid-template-columns:1fr 1fr 1fr">'+
       '<button data-create-type="post" class="'+(type==="post"?"active":"")+'">'+icon("image")+"Post</button>"+
-      '<button data-create-type="programme" class="'+(type==="programme"?"active":"")+'">'+icon("calendar")+"Programme</button>"+
+      '<button data-create-type="programme" class="'+(type==="programme"?"active":"")+'">'+icon("calendar")+"Event</button>"+
+      '<button data-create-type="job" class="'+(type==="job"?"active":"")+'">'+icon("briefcase")+"Job</button>"+
     "</div>"+form+"</div>");
 }
 function openProgDetail(p){
@@ -3493,6 +3525,7 @@ document.addEventListener("click", function(e){
   if(hit("[data-notify]")){ go("alerts"); return; }
   if(hit("[data-create]")){ closeModal(); openCreate("post"); return; }
   if(hit("[data-post-programme]")){ openCreate("programme"); return; }
+  if(hit("[data-post-job]")){ openCreate("job"); return; }
   if(hit("[data-mark-all-read]")){ notifications.forEach(function(n){ n.unread=false; }); renderNotifs(); renderNav(); toast("All caught up ✓"); return; }
   if(hit("[data-create-type]")){ openCreate(el.getAttribute("data-create-type")); return; }
   if(hit("[data-close]")){ closeModal(); return; }
@@ -3720,26 +3753,36 @@ document.addEventListener("submit", function(e){
     state.feedFilter = "All";
     renderFeed();
     successModal("Posted to Kerala", "Posted.", "View feed", "home");
-  } else if(type === "programme"){
-    waSend(["Assalamu alaikum Academia, please publish this programme after verification.",
-      "Programme: " + String(fd.get("title")||"").trim(),
-      "Institution: " + String(fd.get("org")||"").trim(),
-      "District: " + String(fd.get("district")||""),
-      "Type: " + String(fd.get("kind")||""),
-      "Date: " + String(fd.get("when")||"").trim(),
-      "Who can join: " + String(fd.get("who")||"").trim(),
-      "About: " + String(fd.get("desc")||"").trim(),
-      fd.get("link") ? "Official link: " + String(fd.get("link")).trim() : ""]);
-    return;
-  } else if(type === "job-post"){
-    waSend(["Assalamu alaikum Academia, please publish this job after verification.",
-      "Job: " + String(fd.get("title")||"").trim(),
-      "Institution: " + String(fd.get("org")||"").trim(),
-      "Place: " + String(fd.get("place")||"").trim(),
-      fd.get("qual") ? "Qualification: " + String(fd.get("qual")).trim() : "",
-      fd.get("lastdate") ? "Last date: " + String(fd.get("lastdate")).trim() : "",
-      "How to apply: " + String(fd.get("apply")||"").trim(),
-      fd.get("desc") ? "Details: " + String(fd.get("desc")).trim() : ""]);
+  } else if(type === "programme" || type === "job-post"){
+    var isJob = type === "job-post";
+    var fields = isJob ? {
+      title:String(fd.get("title")||"").trim(), org:String(fd.get("org")||"").trim(),
+      place:String(fd.get("place")||"").trim(), district:String(fd.get("district")||""),
+      districts:[String(fd.get("district")||"")], category:String(fd.get("category")||"Teaching"),
+      qualification:String(fd.get("qual")||"").trim() || "Check official notice",
+      lastDate:String(fd.get("lastdate")||"") || null,
+      salary:String(fd.get("salary")||"").trim() || "Salary not stated",
+      apply_url:String(fd.get("link")||"").trim(),
+      description:(String(fd.get("desc")||"").trim() + "\nHow to apply: " + String(fd.get("apply")||"").trim()).trim(),
+      regions:["Kerala"]
+    } : {
+      title:String(fd.get("title")||"").trim(), org:String(fd.get("org")||"").trim(),
+      place:String(fd.get("district")||""), district:String(fd.get("district")||""),
+      kind:String(fd.get("kind")||"Programme"), when:String(fd.get("when")||"").trim(),
+      who:String(fd.get("who")||"").trim(), desc:String(fd.get("desc")||"").trim(),
+      url:String(fd.get("link")||"").trim() || "#", highlight:"Admin approved", live:true
+    };
+    if(!window.AcademiaPosts || !window.AcademiaPosts.submit){
+      toast("Sign-in is still loading — wait a few seconds and submit again."); return;
+    }
+    var btn = form.querySelector('[type="submit"]');
+    if(btn){ btn.disabled = true; btn.textContent = "Submitting…"; }
+    window.AcademiaPosts.submit(isJob ? "job" : "programme", fields).then(function(){
+      successModal("Sent for approval ✓", "Your " + (isJob ? "job" : "event") + " is pending. It will appear in Feed only after Academia admin approves. Track status in Profile → My submissions.", "View my submissions", "profile");
+    }).catch(function(err){
+      if(btn){ btn.disabled = false; btn.textContent = "Submit for admin approval"; }
+      toast("Could not submit (" + (err && err.code ? err.code : "error") + "). If this keeps happening, admin must republish Firestore rules.");
+    });
     return;
   }
 });
@@ -4136,7 +4179,7 @@ document.addEventListener("click", function(e){
   else if(typeof go === "function") go("jobs");
 });
 </script>
-<script src="auth-config.js?v=56"></script>
-<script src="auth.js?v=56"></script>
+<script src="auth-config.js?v=57"></script>
+<script src="auth.js?v=57"></script>
 </body>
 </html>

@@ -27,8 +27,16 @@
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return String(email || "S").slice(0, 1).toUpperCase();
   }
+  function applyAdminVisibility() {
+    window.__academiaAdmin = isAdmin();
+    document.querySelectorAll("[data-admin-only]").forEach(function (el) {
+      el.style.display = isAdmin() ? "" : "none";
+    });
+    if (typeof window.renderDataBar === "function") { try { window.renderDataBar(); } catch (e) {} }
+  }
   function updateIdentity() {
     window.__academiaUser = user || null;
+    applyAdminVisibility();
     if (!user) return;
     var name = user.displayName || "Student";
     document.querySelectorAll("[data-user-name]").forEach(function (el) { el.textContent = name; });
@@ -93,6 +101,7 @@
     }
   }
   function render() {
+    applyAdminVisibility();
     gate();
     renderStrip();
     var el = card();
@@ -127,7 +136,8 @@
       '<p id="academiaSyncStatus" style="margin:12px 0;color:' + (syncError ? "#b3261e" : "#14607A") + ';font-size:13px;font-weight:600">' +
       (syncError ? esc(syncError) : "✓ Signed in — saved items sync to your account.") + "</p>" +
       '<button id="academiaSignOut" style="min-height:44px;padding:10px 18px;border:1px solid #d7e2e8;border-radius:999px;background:#F4F7F9;color:#162A43;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer">Sign out</button>' +
-      (isAdmin() ? '<div id="academiaAdmin" style="margin-top:18px"></div>' : "");
+      '<div id="academiaMySubs" style="margin-top:18px"></div>' +
+      (isAdmin() ? '<div id="academiaPending" style="margin-top:18px"></div><div id="academiaAdmin" style="margin-top:18px"></div>' : "");
     var so = document.getElementById("academiaSignOut");
     if (so) so.addEventListener("click", function () { auth.signOut(); });
     updateIdentity();
@@ -143,6 +153,121 @@
       }
     });
   }
+
+
+  /* ---------- Job/Event submissions: admin approval first ----------
+     Students submit to pendingPosts (status pending, invisible).
+     Only admin can approve/reject. Approved posts merge into Feed.
+     Personal "My posts" stay personal (own phone/account only, not
+     shown to other students), so they are not gated here. */
+  function postRow(doc, adminMode) {
+    var d = doc.data() || {}, f = d.fields || {};
+    var status = d.status || "pending";
+    var chip = status === "approved" ? "#2FAE8F" : (status === "rejected" ? "#b3261e" : "#b7791f");
+    var when = f.when || (f.lastDate ? "Last date " + f.lastDate : "");
+    return '<div style="padding:12px 0;border-top:1px solid #eef3f6">' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      '<span style="background:' + (d.type === "job" ? "#14607A" : "#162A43") + ';color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700">' +
+      (d.type === "job" ? "💼 JOB" : "📅 EVENT") + '</span>' +
+      '<span style="color:' + chip + ';font-size:12px;font-weight:800;text-transform:uppercase">' + esc(status) + "</span></div>" +
+      '<b style="display:block;color:#162A43;font-size:15px;margin:6px 0 2px">' + esc(f.title || "Untitled") + "</b>" +
+      '<div style="color:#5b6b7a;font-size:13px">' + esc(f.org || "") + (f.place ? " · " + esc(f.place) : "") +
+      (when ? " · " + esc(when) : "") + "</div>" +
+      (f.description || f.desc ? '<p style="color:#5b6b7a;font-size:13px;margin:6px 0">' + esc(String(f.description || f.desc).slice(0, 280)) + "</p>" : "") +
+      '<div style="color:#8496a5;font-size:12px">By ' + esc(d.submitterName || "Student") +
+      (adminMode ? " · " + esc(d.submitterEmail || "") : "") + " · " + fmtDate(d.createdAt) + "</div>" +
+      (adminMode && status === "pending"
+        ? '<div style="display:flex;gap:8px;margin-top:10px">' +
+          '<button data-approve-post="' + doc.id + '" style="flex:1;min-height:44px;border:0;border-radius:999px;background:#2FAE8F;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer">✓ Approve — publish</button>' +
+          '<button data-reject-post="' + doc.id + '" style="flex:1;min-height:44px;border:1px solid #e3b7b3;border-radius:999px;background:#fff;color:#b3261e;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer">Reject</button></div>'
+        : "") +
+      "</div>";
+  }
+  function loadApproved() {
+    if (!db || !user) return Promise.resolve();
+    return db.collection("pendingPosts").where("status", "==", "approved").limit(100).get()
+      .then(function (snap) {
+        var list = [];
+        snap.forEach(function (doc) {
+          var d = doc.data() || {};
+          list.push({ id: doc.id, type: d.type, fields: d.fields || {} });
+        });
+        window.__approvedCommunityPosts = list;
+        if (typeof window.__mergeApprovedCommunityPosts === "function") {
+          window.__mergeApprovedCommunityPosts();
+          ["renderFeed", "renderJobs", "renderProgrammes", "renderSearch", "renderDataBar"].forEach(function (fn) {
+            if (typeof window[fn] === "function") { try { window[fn](); } catch (e) {} }
+          });
+        }
+      }).catch(function () { /* rules not republished yet: approved simply absent */ });
+  }
+  function renderMySubs() {
+    var host = document.getElementById("academiaMySubs");
+    if (!host || !db || !user) return;
+    host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My submissions</h3><p style="color:#5b6b7a;font-size:13px">Loading…</p>';
+    db.collection("pendingPosts").where("uid", "==", user.uid).limit(50).get()
+      .then(function (snap) {
+        var docs = [];
+        snap.forEach(function (doc) { docs.push(doc); });
+        docs.sort(function (a, b) {
+          var ta = a.data().createdAt, tb = b.data().createdAt;
+          return ((tb && tb.toMillis ? tb.toMillis() : 0) - (ta && ta.toMillis ? ta.toMillis() : 0));
+        });
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My submissions (' + docs.length + ")</h3>" +
+          (docs.length ? docs.map(function (doc) { return postRow(doc, false); }).join("")
+                       : '<p style="color:#5b6b7a;font-size:13px">No job/event submitted yet. Submit one from Feed — admin approves before it shows.</p>');
+      })
+      .catch(function (err) {
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My submissions</h3>' +
+          '<p style="color:#b3261e;font-size:13px">Could not load (' + esc(err && err.code ? err.code : "error") +
+          "). Admin may need to republish Firestore rules.</p>";
+      });
+  }
+  function renderPending() {
+    var host = document.getElementById("academiaPending");
+    if (!host || !db || !isAdmin()) return;
+    host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Pending approvals</h3><p style="color:#5b6b7a;font-size:13px">Loading…</p>';
+    db.collection("pendingPosts").where("status", "==", "pending").limit(100).get()
+      .then(function (snap) {
+        var docs = [];
+        snap.forEach(function (doc) { docs.push(doc); });
+        docs.sort(function (a, b) {
+          var ta = a.data().createdAt, tb = b.data().createdAt;
+          return ((ta && ta.toMillis ? ta.toMillis() : 0) - (tb && tb.toMillis ? tb.toMillis() : 0));
+        });
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">⏳ Pending approvals (' + docs.length + ")</h3>" +
+          (docs.length ? docs.map(function (doc) { return postRow(doc, true); }).join("")
+                       : '<p style="color:#5b6b7a;font-size:13px">Nothing waiting. New job/event submissions appear here.</p>');
+      })
+      .catch(function (err) {
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Pending approvals</h3>' +
+          '<p style="color:#b3261e;font-size:13px">Could not load (' + esc(err && err.code ? err.code : "error") +
+          "). Republish the updated Firestore rules in Firebase console.</p>";
+      });
+  }
+  function reviewPost(id, status) {
+    if (!db || !isAdmin()) return;
+    db.collection("pendingPosts").doc(id).update({
+      status: status,
+      reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      reviewedBy: user.email || ""
+    }).then(function () {
+      renderPending(); renderMySubs(); loadApproved();
+      if (typeof window.toast === "function") window.toast(status === "approved" ? "Approved — now live in Feed ✓" : "Rejected");
+    }).catch(function (err) {
+      alert("Could not " + status + " (" + (err && err.code ? err.code : "error") + "). Republish updated Firestore rules.");
+    });
+  }
+  window.AcademiaPosts = {
+    submit: function (type, fields) {
+      if (!db || !user) return Promise.reject({ code: "auth/not-signed-in" });
+      return db.collection("pendingPosts").add({
+        type: type, fields: fields, status: "pending",
+        uid: user.uid, submitterName: user.displayName || "", submitterEmail: user.email || "",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function (ref) { renderMySubs(); return ref; });
+    }
+  };
 
   /* ---------- Admin tracking (Sinan only, enforced by Firestore rules) ---------- */
   function fmtDate(ts) {
@@ -262,7 +387,14 @@
   function init() {
     document.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-academia-signin]") : null;
-      if (b) { e.preventDefault(); signIn(); }
+      if (b) { e.preventDefault(); signIn(); return; }
+      var ap = e.target.closest ? e.target.closest("[data-approve-post]") : null;
+      if (ap) { reviewPost(ap.getAttribute("data-approve-post"), "approved"); return; }
+      var rj = e.target.closest ? e.target.closest("[data-reject-post]") : null;
+      if (rj) {
+        if (window.confirm("Reject this submission? It will not appear in Feed."))
+          reviewPost(rj.getAttribute("data-reject-post"), "rejected");
+      }
     });
     render();
     if (!configured) {
@@ -297,7 +429,11 @@
           authResolved = true;
           user = u;
           render();
+          applyAdminVisibility();
           if (u) {
+            loadApproved();
+            renderMySubs();
+            if (isAdmin()) renderPending();
             sync().then(function () { if (isAdmin()) renderAdmin(); });
             clearInterval(syncTimer);
             syncTimer = setInterval(sync, 30000);

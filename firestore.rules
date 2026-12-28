@@ -1,8 +1,9 @@
 rules_version = '2';
 // Academia Firestore rules.
 // Admin: ashiquekk16@gmail.com (Sinan). Publish in Firebase Console > Firestore > Rules.
-// Students can read/write ONLY their own document. Only the admin can list
-// all students and read enquiries. Everyone else gets nothing.
+// Students read/write ONLY their own student doc. Job/event submissions go to
+// pendingPosts as "pending" (invisible); only admin can approve/reject.
+// Signed-in students can read approved posts + their own submissions.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -18,6 +19,22 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid;
       allow read: if isAdmin();
       allow update, delete: if false;
+    }
+    match /pendingPosts/{id} {
+      // Student submits own job/event, always starting as pending.
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.type in ['job', 'programme'];
+      // Approved posts visible to signed-in students; own submissions
+      // visible to the submitter (any status); admin sees everything.
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.status == 'approved')
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      // Only admin approves/rejects. Students cannot edit after submitting.
+      allow update: if isAdmin()
+        && request.resource.data.status in ['pending', 'approved', 'rejected'];
+      allow delete: if isAdmin();
     }
     match /{document=**} {
       allow read, write: if false;
