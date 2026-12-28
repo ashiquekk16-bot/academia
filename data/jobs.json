@@ -1,7 +1,399 @@
 {
  "updated_at": "2026-12-28",
- "source_note": "ilm. jobs checked 28 Dec 2026 — Kerala school Arabic / Islamic Studies / English vacancies, online Qur'an/Arabic teaching, and Kerala administration jobs across all districts (office, front office and college administration), fresher-first with honest experience and salary gaps marked",
+ "source_note": "Academia jobs checked 28 Dec 2026 night — Kerala Arabic/Islamic/English teaching, online Qur’an/Arabic, education coordination and Kerala administration. Official sites, Kerala PSC, college Instagram and trusted portals checked; expired/unverifiable removed, gaps marked honestly.",
  "jobs": [
+  {
+   "fresher": false,
+   "experience": "Qualification-based",
+   "qualification": "SC only; Master’s Arabic + NET/PhD",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "UGC Scale",
+   "fee": "No application fee",
+   "lastDate": "2026-12-30",
+   "lastDateLabel": "URGENT — apply by 30 Dec 2026 midnight",
+   "warning": "SC-only NCA post. Completed Master’s + NET required — PG students not eligible.",
+   "tags": [
+    "Govt",
+    "PSC",
+    "SC only"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Colleges & Institutions",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "psc-arabic-ap-202-2026",
+   "title": "Assistant Professor in Arabic — Cat. 202/2026 (SC only)",
+   "org": "Kerala PSC — Collegiate Education",
+   "place": "Kerala (statewide)",
+   "districts": [],
+   "arabic": true,
+   "desc": "2 vacancies, SC candidates only. Master’s in Arabic 50%+ and NET (PhD exempt), age 22–50. Apply via Thulasi One Time Registration, Cat. 202/2026.",
+   "links": [
+    {
+     "label": "Apply — Kerala PSC",
+     "url": "https://www.keralapsc.gov.in",
+     "primary": true
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": true,
+   "experience": "CBSE experience preferred, not mandatory",
+   "qualification": "Excellent English mandatory; no degree/B.Ed specified for PRT Arabic in the poster",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2026-12-29",
+   "lastDateLabel": "Apply by 29 Dec 2026",
+   "warning": "Confirm B.Ed expectation and relocation to Thiruvananthapuram before accepting.",
+   "tags": [
+    "Urgent",
+    "CBSE school"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "bright-central-prt-arabic",
+   "title": "PRT Arabic Teacher",
+   "org": "Bright Central School Senior Secondary",
+   "place": "Kazhakkoottam, Thiruvananthapuram",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "arabic": true,
+   "desc": "Primary Arabic teacher vacancy posted by the school on 24 Dec 2026. Send CV to brightschool76282@gmail.com before 29 Dec 2026.",
+   "links": [
+    {
+     "label": "Email CV — brightschool76282@gmail.com",
+     "url": "mailto:brightschool76282@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/reel/DhUkhwkpF3U/",
+     "primary": false
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": false,
+   "experience": "Not stated",
+   "qualification": "MA English + B.Ed as stated on the school poster dated 26 Dec 2026",
+   "quals": [
+    "PG"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2026-12-29",
+   "lastDateLabel": "Send CV within 3 days of 26 Dec 2026 (by about 29 Dec)",
+   "warning": "MA English + B.Ed required as stated — BA English without B.Ed does not meet criteria; future-goal/speculative only.",
+   "tags": [
+    "MA + B.Ed — honest gap",
+    "Urgent"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "alirshad-english-omassery",
+   "title": "English Teacher",
+   "org": "Al Irshad Central School",
+   "place": "Thechiyad, Neeleswaram P.O., Omassery, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "desc": "CBSE school English teacher vacancy. Send CV to hr.alirshad@gmail.com or WhatsApp 9645434552 within 3 days.",
+   "links": [
+    {
+     "label": "Email CV — hr.alirshad@gmail.com",
+     "url": "mailto:hr.alirshad@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DhaPPObimjq/",
+     "primary": false
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated",
+   "qualification": "Arabic background; eligibility not stated — ask",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 30 Nov 2026 — confirm still open",
+   "warning": "Private academy near the university, not a University of Calicut post. Confirm open before travelling.",
+   "tags": [
+    "Arabic",
+    "Coordinator"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching",
+    "Administration"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies",
+    "Administration"
+   ],
+   "id": "zameel-arabic-coordinator-teacher",
+   "title": "Academic Coordinator + Arabic Teacher",
+   "org": "Zameel International Group — Centre for Arabic Language",
+   "place": "Near Calicut University, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": true,
+   "desc": "Academic Coordinator and Teacher posts at a private Arabic language centre near Calicut University (not a university vacancy). WhatsApp +91 8943539439, academyzameel@gmail.com. Posted 30 Nov/1 Dec — confirm still open.",
+   "links": [
+    {
+     "label": "Instagram post",
+     "url": "https://www.instagram.com/p/DgZfjopzZgV/",
+     "primary": true
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated",
+   "qualification": "Not stated — confirm B.Ed/subject criteria",
+   "quals": [
+    "Arabic / Islamic Studies",
+    "English"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 16–27 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "2027–28",
+    "All subjects"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "markaz-teachers-2027",
+   "title": "Teachers — All Subjects 2027–28",
+   "org": "Markaz English Medium School",
+   "place": "Konthanari & Puthoormadam, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": true,
+   "desc": "Vacancies in all subjects for 2027–28. Submit resume at school office; call 0495-2437313 / 9605005313. Qualifications/B.Ed not stated in poster — confirm.",
+   "links": [
+    {
+     "label": "School post",
+     "url": "https://www.facebook.com/markaz.puthoormadam/posts/pfbid0efYgNh9Xi7fu3CaEfPXbU74FGcHrGaYNpjWaUchvjQro1kSvfM5UhvPm9QSAGbvjl",
+     "primary": true
+    }
+   ],
+   "grad": 4
+  },
+  {
+   "fresher": false,
+   "experience": "Not stated",
+   "qualification": "Degree; Arabic + English mandatory; Wafiyya preferred",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "₹18,000–₹25,000/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Listing seen Nov–Dec 2026 — confirm still open",
+   "warning": "",
+   "tags": [
+    "Translator",
+    "Arabic + English"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Translation"
+   ],
+   "categories": [
+    "Translation",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "wordcraft-arabic-translator",
+   "title": "Arabic Translator — Backend Operations",
+   "org": "Wordcraft Group of Companies",
+   "place": "Ramanattukara, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": true,
+   "desc": "Arabic + English translation/backend work for UAE group’s Kerala team. Bachelor’s, strong Arabic+English mandatory, Wafiyya highly preferred. Confirm still open.",
+   "links": [
+    {
+     "label": "Indeed listing",
+     "url": "https://in.indeed.com/q-translation-l-kerala-jobs.html",
+     "primary": true
+    }
+   ],
+   "grad": 5
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated",
+   "qualification": "English communication; Islamic background a plus",
+   "quals": [
+    "Arabic / Islamic Studies",
+    "English"
+   ],
+   "anyQual": false,
+   "salary": "₹15,000–₹30,000/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "Coordinator",
+    "Qur’an academy"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "quran-mentor-coordinator-calicut",
+   "title": "Academic Coordinator / Counsellor",
+   "org": "The Quran Mentor",
+   "place": "Calicut, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": true,
+   "desc": "Online Qur’an academy: parent enquiries, follow-up, enrolment. Title described as Coordinator/Counsellor — confirm actual role. English + writing skills.",
+   "links": [
+    {
+     "label": "Glassdoor listing",
+     "url": "https://www.glassdoor.co.in/Job/fluent-online-academy-jobs-SRCH_KO0,21.htm",
+     "primary": true
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": true,
+   "experience": "Entry level — experience beneficial, not mandatory",
+   "qualification": "Bachelor’s in Education/related preferred",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted ~23 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "Entry level",
+    "Coordinator"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "id": "campusways-academic-coordinator",
+   "title": "Academic Coordinator (Entry Level)",
+   "org": "Campusways Online Learning",
+   "place": "Karunagappally, Kollam",
+   "districts": [
+    "Kollam"
+   ],
+   "arabic": false,
+   "desc": "Entry-level academic coordination: advising, curriculum/research support, learning platforms. Bachelor’s in Education or related preferred.",
+   "links": [
+    {
+     "label": "Apply on LinkedIn",
+     "url": "https://www.linkedin.com/jobs/view/academic-coordinator-at-campusways-online-learning-private-limited-4503527779",
+     "primary": true
+    }
+   ],
+   "grad": 1
+  },
   {
    "fresher": true,
    "experience": "Entry level — relevant qualifications and experience for the role",
@@ -13,7 +405,7 @@
    "salary": "Salary not stated",
    "fee": "Application fee not stated — check official notice",
    "lastDate": null,
-   "lastDateLabel": "Apply now — posted 26 Dec 2026, no deadline stated",
+   "lastDateLabel": "Apply now — posted 25 Dec 2026, no deadline stated",
    "warning": "It is a girls' school and the advert states no gender restriction — confirm male applicants are accepted when applying.",
    "tags": [
     "Entry level",
@@ -49,7 +441,7 @@
      "primary": true
     }
    ],
-   "grad": 0
+   "grad": 2
   },
   {
    "fresher": true,
@@ -107,7 +499,7 @@
      "primary": false
     }
    ],
-   "grad": 1
+   "grad": 3
   },
   {
    "fresher": true,
@@ -160,60 +552,7 @@
      "primary": false
     }
    ],
-   "grad": 2
-  },
-  {
-   "fresher": true,
-   "experience": "CBSE experience preferred, not mandatory",
-   "qualification": "Excellent English mandatory; no degree/B.Ed specified for PRT Arabic in the poster",
-   "quals": [
-    "Arabic / Islamic Studies"
-   ],
-   "anyQual": false,
-   "salary": "Salary not stated",
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": "2026-12-29",
-   "lastDateLabel": "Apply by 29 Dec 2026",
-   "warning": "Confirm B.Ed expectation and relocation to Thiruvananthapuram before accepting.",
-   "tags": [
-    "Urgent",
-    "CBSE school"
-   ],
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Teaching"
-   ],
-   "categories": [
-    "Schools",
-    "Teaching",
-    "Arabic & Islamic Studies"
-   ],
-   "id": "bright-central-prt-arabic",
-   "title": "PRT Arabic Teacher",
-   "org": "Bright Central School Senior Secondary",
-   "place": "Kazhakkoottam, Thiruvananthapuram",
-   "districts": [
-    "Thiruvananthapuram"
-   ],
-   "arabic": true,
-   "desc": "Primary Arabic teacher vacancy posted by the school on 24 Dec 2026. Send CV to brightschool76282@gmail.com before 29 Dec 2026.",
-   "links": [
-    {
-     "label": "Email CV — brightschool76282@gmail.com",
-     "url": "mailto:brightschool76282@gmail.com",
-     "primary": true
-    },
-    {
-     "label": "School post",
-     "url": "https://www.instagram.com/reel/DhUkhwkpF3U/",
-     "primary": false
-    }
-   ],
-   "grad": 3
+   "grad": 4
   },
   {
    "fresher": true,
@@ -270,7 +609,7 @@
      "primary": false
     }
    ],
-   "grad": 4
+   "grad": 5
   },
   {
    "fresher": true,
@@ -322,56 +661,7 @@
      "primary": false
     }
    ],
-   "grad": 5
-  },
-  {
-   "fresher": true,
-   "experience": "Not stated in the notice",
-   "qualification": "Not stated in the notice — government LP Arabic posts normally require the prescribed Arabic qualification and KTET",
-   "quals": [
-    "Arabic / Islamic Studies"
-   ],
-   "anyQual": false,
-   "salary": "Salary not stated",
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": "2026-12-28",
-   "lastDateLabel": "Walk-in interview 28 Dec 2026, 11:00 AM at the school",
-   "warning": "Urgent — eligibility is not stated in the notice. Confirm qualification/documents before travelling; likely a temporary appointment.",
-   "tags": [
-    "Walk-in interview",
-    "Urgent",
-    "Government school"
-   ],
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Teaching"
-   ],
-   "categories": [
-    "Schools",
-    "Teaching",
-    "Arabic & Islamic Studies"
-   ],
-   "id": "melmuri-jlt-arabic",
-   "title": "Junior Language Teacher (Arabic) — walk-in interview",
-   "org": "Melmuri Central GLP School",
-   "place": "Melmuri, Malappuram",
-   "districts": [
-    "Malappuram"
-   ],
-   "arabic": true,
-   "desc": "Interview for the vacant JLT Arabic post on 28 Dec 2026 at 11:00 AM at the school premises, per District Information Office, Malappuram (posted 24 Dec 2026). Attend with certificates.",
-   "links": [
-    {
-     "label": "Official notice (District Information Office)",
-     "url": "https://www.facebook.com/informationofficemalappuram/posts/pfbid02MRBd2SiPT6sEz1uvReUZiwRb3hSbVRwPkhKthbV5tG7LtuycyVgMw8vojNGBvg4Bl",
-     "primary": true
-    }
-   ],
-   "grad": 6
+   "grad": 0
   },
   {
    "fresher": false,
@@ -423,7 +713,7 @@
      "primary": false
     }
    ],
-   "grad": 0
+   "grad": 1
   },
   {
    "fresher": true,
@@ -470,7 +760,7 @@
      "primary": true
     }
    ],
-   "grad": 1
+   "grad": 2
   },
   {
    "fresher": true,
@@ -517,7 +807,7 @@
      "primary": true
     }
    ],
-   "grad": 2
+   "grad": 3
   },
   {
    "fresher": true,
@@ -564,7 +854,7 @@
      "primary": true
     }
    ],
-   "grad": 3
+   "grad": 4
   },
   {
    "fresher": false,
@@ -617,57 +907,6 @@
     {
      "label": "Source post",
      "url": "https://www.threads.com/@raneezpkpuram/post/DgrCCyNjOJd",
-     "primary": false
-    }
-   ],
-   "grad": 4
-  },
-  {
-   "fresher": false,
-   "experience": "Not stated",
-   "qualification": "Graduation and TTC as stated on the poster (Computer and Pre-primary posts also listed)",
-   "quals": [
-    "Degree"
-   ],
-   "anyQual": false,
-   "salary": "Salary not stated",
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": null,
-   "lastDateLabel": "Call first — posted 30 Nov 2026, no deadline stated",
-   "warning": "TTC is listed and the poster is about 4 weeks old — call before applying.",
-   "tags": [
-    "Confirm still open",
-    "English"
-   ],
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Teaching"
-   ],
-   "categories": [
-    "Schools",
-    "Teaching"
-   ],
-   "id": "darulhuda-english-pariyaram",
-   "title": "English Teacher",
-   "org": "Darul Huda English Medium School",
-   "place": "Pariyaram, Koranpeedika",
-   "districts": [
-    "Statewide"
-   ],
-   "desc": "English teacher vacancy. Call 9947464634, 9656371079 or 9497606372 to confirm the post is still open.",
-   "links": [
-    {
-     "label": "Call 9947464634",
-     "url": "tel:+919947464634",
-     "primary": true
-    },
-    {
-     "label": "Source post",
-     "url": "https://www.facebook.com/ebrahim.ma.984/posts/pfbid023vVuTw176qZo3rvzsKxbcuiqH28zPwwDjyDd4AE3hna5Ptk32RxrndyMW4cwiLiDl",
      "primary": false
     }
    ],
@@ -724,7 +963,7 @@
      "primary": false
     }
    ],
-   "grad": 6
+   "grad": 0
   },
   {
    "fresher": false,
@@ -782,7 +1021,7 @@
      "primary": false
     }
    ],
-   "grad": 0
+   "grad": 1
   },
   {
    "fresher": false,
@@ -811,10 +1050,11 @@
    ],
    "categories": [
     "Schools",
-    "Teaching"
+    "Teaching",
+    "Arabic & Islamic Studies"
    ],
    "id": "islahiya-english-malappuram",
-   "title": "English Teacher / Primary Teacher",
+   "title": "English / Arabic / Primary Teacher",
    "org": "Islahiya English Medium HSS",
    "place": "Varangode, Down Hill P.O., Malappuram",
    "districts": [
@@ -833,58 +1073,8 @@
      "primary": false
     }
    ],
-   "grad": 1
-  },
-  {
-   "fresher": false,
-   "experience": "Not stated",
-   "qualification": "MA English + B.Ed as stated on the school poster dated 26 Dec 2026",
-   "quals": [
-    "PG"
-   ],
-   "anyQual": false,
-   "salary": "Salary not stated",
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": "2026-12-29",
-   "lastDateLabel": "Send CV within 3 days of 26 Dec 2026 (by about 29 Dec)",
-   "warning": "MA English + B.Ed required as stated — BA English without B.Ed does not meet criteria; future-goal/speculative only.",
-   "tags": [
-    "MA + B.Ed — honest gap",
-    "Urgent"
-   ],
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Teaching"
-   ],
-   "categories": [
-    "Schools",
-    "Teaching"
-   ],
-   "id": "alirshad-english-omassery",
-   "title": "English Teacher",
-   "org": "Al Irshad Central School",
-   "place": "Thechiyad, Neeleswaram P.O., Omassery, Kozhikode",
-   "districts": [
-    "Kozhikode"
-   ],
-   "desc": "CBSE school English teacher vacancy. Send CV to hr.alirshad@gmail.com or WhatsApp 9645434552 within 3 days.",
-   "links": [
-    {
-     "label": "Email CV — hr.alirshad@gmail.com",
-     "url": "mailto:hr.alirshad@gmail.com",
-     "primary": true
-    },
-    {
-     "label": "School post",
-     "url": "https://www.instagram.com/p/DhaPPObimjq/",
-     "primary": false
-    }
-   ],
-   "grad": 2
+   "grad": 2,
+   "arabic": true
   },
   {
    "fresher": false,
@@ -991,54 +1181,6 @@
    "grad": 4
   },
   {
-   "fresher": false,
-   "experience": "Candidates with required qualifications",
-   "qualification": "Standard HSST (Junior) qualification is Master's with B.Ed and SET — notice says bring original certificates",
-   "quals": [
-    "PG"
-   ],
-   "anyQual": false,
-   "salary": "Salary not stated",
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": "2026-12-28",
-   "lastDateLabel": "Walk-in interview 28 Dec 2026, 10:30 AM",
-   "warning": "B.Ed + SET normally required — a PG fresher without B.Ed/SET is not eligible on standard criteria; future-goal only.",
-   "tags": [
-    "Walk-in interview",
-    "B.Ed + SET — honest gap"
-   ],
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Teaching"
-   ],
-   "categories": [
-    "Schools",
-    "Teaching",
-    "Arabic & Islamic Studies"
-   ],
-   "id": "ghss-thodiyoor-arabic",
-   "title": "HSST (Junior) Arabic — walk-in interview",
-   "org": "GHSS Thodiyoor",
-   "place": "Karunagappally, Kollam",
-   "districts": [
-    "Kollam"
-   ],
-   "arabic": true,
-   "desc": "Walk-in interview for the temporary HSST (Junior) Arabic post on 28 Dec 2026 at 10:30 AM with original certificates. Earlier round listed phone 0476 2865828.",
-   "links": [
-    {
-     "label": "Source post",
-     "url": "https://www.instagram.com/reel/DhS8yKnMIRg/",
-     "primary": true
-    }
-   ],
-   "grad": 5
-  },
-  {
    "fresher": true,
    "experience": "Qualification or relevant teaching experience; teaching children preferred",
    "qualification": "Arabic / Islamic Studies qualification or relevant teaching experience; explain in Malayalam, English or both; accurate Tajweed and Makharij for Qur'an",
@@ -1093,7 +1235,7 @@
      "primary": false
     }
    ],
-   "grad": 6
+   "grad": 5
   },
   {
    "fresher": true,
@@ -1352,7 +1494,7 @@
     "Arabic / Islamic Studies"
    ],
    "anyQual": false,
-   "salary": "Competitive pay per session — no amount stated",
+   "salary": "Fixed monthly payout per source — amount not stated, confirm",
    "fee": "No fee stated — never pay a registration fee without verifying the employer",
    "lastDate": null,
    "lastDateLabel": "Apply soon — hiring posts 11 and 20 Dec 2026, no deadline stated",
@@ -1381,7 +1523,7 @@
     "Remote / Online"
    ],
    "arabic": true,
-   "desc": "Teach Qur'an online to children aged 5–13 from home in India, flexible hours. Contact +91 8882921131.",
+   "desc": "Teach Qur’an online from home in India. Source says fixed monthly payout, Monday–Friday — confirm hours and pay when applying.",
    "links": [
     {
      "label": "WhatsApp +91 8882921131",
@@ -1448,20 +1590,20 @@
      "primary": false
     }
    ],
-   "grad": 6
+   "grad": 0
   },
   {
    "fresher": false,
    "experience": "Qualification certificate required before starting",
-   "qualification": "Ijazah, Alimiyyah, hifz/tajweed certificate, or degree in Islamic Studies/Arabic; teach confidently in English",
+   "qualification": "Degree / Alimiyyah / recognised Arabic qualification; has taught before",
    "quals": [
     "Arabic / Islamic Studies"
    ],
    "anyQual": false,
    "salary": "Estimate only: about £330/month for 1 hour/week with a full group — not a guaranteed wage",
    "fee": "No fee stated — never pay a registration fee without verifying the employer",
-   "lastDate": "2027-01-16",
-   "lastDateLabel": "Open until 16 Jan 2027",
+   "lastDate": null,
+   "lastDateLabel": "Apply now — no deadline stated for this variant, confirm open",
    "warning": "Earnings depend on bookings and class size; income is not guaranteed.",
    "tags": [
     "Remote / Online",
@@ -1497,7 +1639,7 @@
      "primary": true
     }
    ],
-   "grad": 0
+   "grad": 1
   },
   {
    "fresher": false,
@@ -1546,7 +1688,7 @@
      "primary": true
     }
    ],
-   "grad": 1
+   "grad": 2
   },
   {
    "fresher": true,
@@ -1593,7 +1735,7 @@
      "primary": true
     }
    ],
-   "grad": 2
+   "grad": 3
   },
   {
    "fee": "Application fee not stated — check official notice",
@@ -1609,7 +1751,7 @@
    ],
    "arabic": false,
    "id": "edclick-office-executive-pandikkad",
-   "grad": 3,
+   "grad": 4,
    "fresher": true,
    "title": "Office Executive — Telecalling & Administration",
    "org": "Edclick Classrooms",
@@ -1663,7 +1805,7 @@
    ],
    "arabic": false,
    "id": "zuboc-office-administrator-malappuram",
-   "grad": 4,
+   "grad": 5,
    "fresher": true,
    "title": "Office Administrator",
    "org": "Zuboc (by Creative Stories)",
@@ -1722,7 +1864,7 @@
    ],
    "arabic": false,
    "id": "bavas-office-administrator-manjeri",
-   "grad": 5,
+   "grad": 0,
    "fresher": false,
    "title": "Office Administrator",
    "org": "BAVAS Business Services",
@@ -1774,7 +1916,7 @@
    ],
    "arabic": false,
    "id": "innov8-office-administrator-kozhikode",
-   "grad": 6,
+   "grad": 1,
    "fresher": true,
    "title": "Office Administrator",
    "org": "Innov8 Incubator",
@@ -1811,7 +1953,7 @@
   {
    "fee": "Application fee not stated — check official notice",
    "lastDate": null,
-   "warning": "Listing is via Aspire Kerala and does not name the institute; it is marked female (F). Ask who the employer is before sending certificates, and never pay for a job.",
+   "warning": "Listing is female-only per source — check before applying.",
    "regions": [
     "Kerala",
     "India"
@@ -1822,7 +1964,7 @@
    ],
    "arabic": false,
    "id": "aspire-office-executive-palayam",
-   "grad": 0,
+   "grad": 2,
    "fresher": true,
    "title": "Office Executive",
    "org": "Institute in Palayam (employer name not shown on listing)",
@@ -1871,7 +2013,7 @@
    ],
    "arabic": false,
    "id": "career-campus-front-office",
-   "grad": 1,
+   "grad": 3,
    "fresher": true,
    "title": "Front Office Executive",
    "org": "Career Campus — College of Aviation, Language & Management Studies",
@@ -1930,7 +2072,7 @@
    ],
    "arabic": false,
    "id": "neethus-receptionist-aluva",
-   "grad": 2,
+   "grad": 4,
    "fresher": true,
    "title": "Receptionist / Front Office Administration",
    "org": "Neethu's Academy Pvt. Ltd.",
@@ -1983,7 +2125,7 @@
    ],
    "arabic": false,
    "id": "vcms-academic-coordinator-kochi",
-   "grad": 3,
+   "grad": 5,
    "fresher": false,
    "title": "Academic Coordinator — College Administration",
    "org": "VCMS Cochin (Viswam College of Management Studies)",
@@ -2030,7 +2172,7 @@
    ],
    "arabic": false,
    "id": "linfoitech-support-staff-thrissur",
-   "grad": 4,
+   "grad": 0,
    "fresher": true,
    "title": "Support Staff — Office Administration",
    "org": "Linfoitech (IGI India)",
@@ -2082,7 +2224,7 @@
    ],
    "arabic": false,
    "id": "mother-dental-front-office-kozhikode",
-   "grad": 5,
+   "grad": 1,
    "fresher": true,
    "title": "Front Office Executive cum Admin",
    "org": "Mother Dental Hospital (Pottammal Branch)",
@@ -2131,7 +2273,7 @@
    ],
    "arabic": false,
    "id": "aizin-office-administrator-wayanad",
-   "grad": 6,
+   "grad": 2,
    "fresher": true,
    "title": "Office Administrator",
    "org": "Aizin Learning Hub",
@@ -2180,7 +2322,7 @@
    ],
    "arabic": false,
    "id": "axirise-hr-front-office-kannur",
-   "grad": 0,
+   "grad": 3,
    "fresher": true,
    "title": "HR Executive cum Front Office Executive",
    "org": "AXIRISE Elevators LLP",
@@ -2228,7 +2370,7 @@
    ],
    "arabic": false,
    "id": "century-group-office-assistant-kannur",
-   "grad": 1,
+   "grad": 4,
    "fresher": true,
    "title": "Office Assistant — Back Office",
    "org": "Century Group",
@@ -2276,7 +2418,7 @@
    ],
    "arabic": false,
    "id": "acca-academic-coordinator-kannur",
-   "grad": 2,
+   "grad": 5,
    "fresher": false,
    "title": "Academic Coordinator (ACCA)",
    "org": "ACCA academy in Kannur district (employer name not shown on listing)",
@@ -2324,7 +2466,7 @@
    ],
    "arabic": false,
    "id": "kuniya-administrator-kasaragod",
-   "grad": 3,
+   "grad": 0,
    "fresher": false,
    "title": "Administrator — Education Group",
    "org": "Kuniya Group of Institutions",
@@ -2342,7 +2484,7 @@
     "Degree"
    ],
    "anyQual": false,
-   "salary": "From ₹35,000/month",
+   "salary": "Salary not stated (as per norms)",
    "lastDateLabel": "Apply immediately — reposted 17 Dec 2026, no last date given",
    "tags": [
     "College administration",
@@ -2376,7 +2518,7 @@
    ],
    "arabic": false,
    "id": "unique-secure-document-scanning-kasaragod",
-   "grad": 4,
+   "grad": 1,
    "fresher": true,
    "title": "Document Scanning — Back Office Administration",
    "org": "Unique Secure Services",
@@ -2413,59 +2555,6 @@
   {
    "fee": "Application fee not stated — check official notice",
    "lastDate": null,
-   "warning": "Post is by a placement agency and does not name the employer; it is marked female only. Ask who the employer is before sending certificates, and never pay a placement fee for a job.",
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Administration"
-   ],
-   "arabic": false,
-   "id": "smilz-office-staff-palakkad",
-   "grad": 5,
-   "fresher": true,
-   "title": "Office Staff",
-   "org": "Employer in Palakkad via SMILZ HR House (employer name not shown in post)",
-   "place": "Palakkad",
-   "districts": [
-    "Palakkad"
-   ],
-   "categories": [
-    "Administration",
-    "Companies"
-   ],
-   "experience": "Experienced / freshers",
-   "qualification": "Plus Two / Degree. Female candidates, per post",
-   "quals": [
-    "Plus Two",
-    "Degree"
-   ],
-   "anyQual": false,
-   "salary": "₹10,000/month starting",
-   "lastDateLabel": "Apply soon — posted 24 Dec 2026, no deadline stated",
-   "tags": [
-    "Freshers welcome",
-    "10:00–6:00"
-   ],
-   "desc": "Office staff vacancy in Palakkad, 10:00 AM–6:00 PM. Call 9400 878 510 to apply and confirm the employer's name, exact location and duties first.",
-   "links": [
-    {
-     "label": "Call 9400878510",
-     "url": "tel:+919400878510",
-     "primary": true
-    },
-    {
-     "label": "Source post (Instagram)",
-     "url": "https://www.instagram.com/p/DhVAmhWpBOW/",
-     "primary": false
-    }
-   ]
-  },
-  {
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": null,
    "warning": "Listing does not name the firm, and the role includes collecting/delivering client documents and government office visits. Ask who the employer is before sending certificates.",
    "regions": [
     "Kerala",
@@ -2477,7 +2566,7 @@
    ],
    "arabic": false,
    "id": "ca-firm-office-assistant-kottayam",
-   "grad": 6,
+   "grad": 2,
    "fresher": true,
    "title": "Office Assistant",
    "org": "Chartered Accountants firm in Kottayam (firm name not shown on listing)",
@@ -2524,7 +2613,7 @@
    ],
    "arabic": false,
    "id": "academy-office-administrator-kottayam",
-   "grad": 0,
+   "grad": 3,
    "fresher": false,
    "title": "Office Administrator — Student Coordination & Hostel",
    "org": "Academy in Kottayam (employer name not shown on listing)",
@@ -2571,7 +2660,7 @@
    ],
    "arabic": false,
    "id": "ayur-rishi-office-assistant-alappuzha",
-   "grad": 1,
+   "grad": 4,
    "fresher": true,
    "title": "Office Assistant — Back Office",
    "org": "Ayur Rishi",
@@ -2619,7 +2708,7 @@
    ],
    "arabic": false,
    "id": "aspire-junior-assistant-pathanamthitta",
-   "grad": 2,
+   "grad": 5,
    "fresher": true,
    "title": "Junior Assistant — Administration",
    "org": "Finance company in Pathanamthitta (employer name not shown on listing)",
@@ -2666,7 +2755,7 @@
    ],
    "arabic": false,
    "id": "cochin-bakers-front-office-kollam",
-   "grad": 3,
+   "grad": 0,
    "fresher": true,
    "title": "Front Office Assistant",
    "org": "Cochin Bakers and Spices",
@@ -2719,7 +2808,7 @@
    ],
    "arabic": false,
    "id": "kkm-front-office-thiruvananthapuram",
-   "grad": 4,
+   "grad": 1,
    "fresher": true,
    "title": "Front Office Assistant",
    "org": "KKM International",
@@ -2756,55 +2845,7 @@
   {
    "fee": "Application fee not stated — check official notice",
    "lastDate": null,
-   "warning": "Listing is via Evanios Jobs and does not name the hotel; food and accommodation are listed as not provided. Ask who the employer is before sending certificates, and never pay for a job.",
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Administration"
-   ],
-   "arabic": false,
-   "id": "evanios-front-office-thodupuzha",
-   "grad": 5,
-   "fresher": true,
-   "title": "Front Office Executive",
-   "org": "Hotel in Thodupuzha (employer name not shown on listing)",
-   "place": "Thodupuzha, Idukki",
-   "districts": [
-    "Idukki"
-   ],
-   "categories": [
-    "Administration",
-    "Companies"
-   ],
-   "experience": "Fresher",
-   "qualification": "Associate degree in listing. Female candidate, per listing",
-   "quals": [
-    "Plus Two",
-    "Degree"
-   ],
-   "anyQual": false,
-   "salary": "₹14,000–₹15,999/month",
-   "lastDateLabel": "Apply soon — posted 5 Dec 2026, no deadline stated; confirm still open",
-   "tags": [
-    "Fresher",
-    "Hotel front office"
-   ],
-   "desc": "First point of contact for guests in Thodupuzha: reception, communications and daily administrative support. Apply through the Evanios Jobs listing (Job Id 2687177) and confirm the post is still open.",
-   "links": [
-    {
-     "label": "Apply / source listing (Evanios Jobs)",
-     "url": "https://www.evaniosjobs.com/job-apply/2687177/front-office-executive-job-in-thodupuzha",
-     "primary": true
-    }
-   ]
-  },
-  {
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": null,
-   "warning": "Tutoring platform, not a salaried post — income depends on students booked. Check commission and terms before joining; never pay a fee.",
+   "warning": "Commission-based platform (33% down to 18%); payout Monday only at $25+ balance. Never pay a fee.",
    "regions": [
     "Kerala",
     "India",
@@ -2826,9 +2867,9 @@
     "Teaching",
     "Arabic & Islamic Studies"
    ],
-   "grad": 1,
+   "grad": 2,
    "fresher": true,
-   "experience": "No experience requirement stated in post",
+   "experience": "Real teaching experience and qualifications required — ID/qualification check",
    "qualification": "No qualification stated in post — subject competence presumably assessed on application; confirm when applying",
    "quals": [
     "Arabic / Islamic Studies"
@@ -2878,7 +2919,7 @@
     "Teaching",
     "Arabic & Islamic Studies"
    ],
-   "grad": 2,
+   "grad": 3,
    "fresher": false,
    "experience": "Experience not stated, but ijazah in the subject is required",
    "qualification": "Ijazah in your subject required, following the way of the salaf, with good akhlaq — not open to a general fresher without ijazah",
@@ -2928,7 +2969,7 @@
     "Teaching",
     "Arabic & Islamic Studies"
    ],
-   "grad": 3,
+   "grad": 4,
    "fresher": false,
    "experience": "Qur'an-teaching experience asked for in the post",
    "qualification": "Qualified Qur'an teachers with prior Qur'an-teaching experience",
@@ -2975,7 +3016,7 @@
     "Teaching",
     "Colleges & Institutions"
    ],
-   "grad": 4,
+   "grad": 5,
    "fresher": true,
    "experience": "Fresher — explicitly stated in listing",
    "qualification": "Graduate in any discipline; no B.Ed stated",
@@ -2997,7 +3038,7 @@
    ]
   },
   {
-   "fee": "₹500 general / ₹250 SC/ST via SB Collect or challan (official notice)",
+   "fee": "Application fee ₹500 General / ₹250 SC-ST (official notice)",
    "lastDate": "2027-01-08",
    "warning": "Apply only via the official form and fee route in the notice (www.simet.in).",
    "regions": [
@@ -3022,7 +3063,7 @@
     "Administration",
     "Colleges & Institutions"
    ],
-   "grad": 5,
+   "grad": 0,
    "fresher": true,
    "experience": "No experience required in the official notice",
    "qualification": "Any degree from a recognised university with working knowledge of computer operations and word processing. Age max 40 (relaxation as per rules); Thiruvananthapuram-district candidates preferred",
@@ -3045,7 +3086,7 @@
    ]
   },
   {
-   "fee": "Application fee not stated — check official notice",
+   "fee": "Application fee ₹500 General / ₹250 SC-ST (official notice)",
    "lastDate": "2027-01-08",
    "warning": "Confirm the full notice and application form on simet.in before applying.",
    "regions": [
@@ -3070,7 +3111,7 @@
     "Administration",
     "Colleges & Institutions"
    ],
-   "grad": 6,
+   "grad": 1,
    "fresher": false,
    "experience": "Experience not stated, but KGTE certificates are required",
    "qualification": "Any degree plus Lower Grade KGTE Typewriting (English & Malayalam) with Computer Word Processing and Lower Grade KGTE Shorthand (English & Malayalam), or equivalent — specialist certificates most freshers will not hold. Age up to 40, relaxation as per rules",
@@ -3118,7 +3159,7 @@
     "Administration",
     "Colleges & Institutions"
    ],
-   "grad": 0,
+   "grad": 2,
    "fresher": true,
    "experience": "Freshers and experienced both welcome",
    "qualification": "Bachelor's degree in any discipline mandatory; English communication an advantage",
@@ -3165,7 +3206,7 @@
     "Administration",
     "Colleges & Institutions"
    ],
-   "grad": 1,
+   "grad": 3,
    "fresher": true,
    "experience": "1 year relevant experience preferred; freshers with good CA/CMA/ACCA knowledge can also apply",
    "qualification": "Degree or PG in Commerce or related field, with knowledge of CA/CMA/ACCA professional courses",
@@ -3213,7 +3254,7 @@
     "Administration",
     "Colleges & Institutions"
    ],
-   "grad": 2,
+   "grad": 4,
    "fresher": true,
    "experience": "Freshers and experienced can apply; prior admin experience an advantage only",
    "qualification": "Bachelor's degree in any discipline (BA/MA English preferred); MS Office / Google Workspace",
@@ -3260,7 +3301,7 @@
     "Administration",
     "Companies"
    ],
-   "grad": 3,
+   "grad": 5,
    "fresher": true,
    "experience": "Freshers with good communication skills can apply; telecalling/education experience an advantage",
    "qualification": "Qualification not stated — excellent Malayalam, basic English, MS Office / Google Sheets",
@@ -3281,6 +3322,800 @@
      "primary": true
     }
    ]
+  },
+  {
+   "fresher": false,
+   "experience": "Qualification-based",
+   "qualification": "ST/SC only; Master’s Arabic + NET/PhD",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "UGC Scale",
+   "fee": "No application fee",
+   "lastDate": "2027-01-20",
+   "lastDateLabel": "Apply by 20 Jan 2027 midnight",
+   "warning": "Community-restricted NCA posts. Completed Master’s + NET required.",
+   "tags": [
+    "Govt",
+    "PSC"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Colleges & Institutions",
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "psc-arabic-ap-228-230-2026",
+   "title": "Assistant Professor in Arabic — Cat. 228/229/230/2026 (ST/SC)",
+   "org": "Kerala PSC — Collegiate Education",
+   "place": "Kerala (statewide)",
+   "districts": [],
+   "arabic": true,
+   "desc": "228 ST (1), 229 SC (1), 230 SC (1). Master’s in Arabic 50%+ and NET (PhD exempt), age 22–50. Apply via Thulasi, keralapsc.gov.in.",
+   "links": [
+    {
+     "label": "Official notification (Cat. 230 PDF)",
+     "url": "https://www.keralapsc.gov.in/sites/default/files/2026-12/noti-230-26.pdf",
+     "primary": true
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": false,
+   "experience": "Prior Tajweed teaching required",
+   "qualification": "Tajweed command; online platform basics",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Per-student basis — amount not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 11 Dec 2026 — confirm open",
+   "warning": "",
+   "tags": [
+    "Online",
+    "Tajweed"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "snbarakah-tajweed-teacher",
+   "title": "Male Tajweed Teacher (Online)",
+   "org": "SN Barakah",
+   "place": "Online, Kerala",
+   "districts": [],
+   "arabic": true,
+   "desc": "Teach Tajweed/Qur’an recitation online, all age groups. Prior Tajweed teaching experience required. WhatsApp 6006455739. Never pay a registration fee.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "http://jobs.teachup.in/jobs/10139-male-tajweed-teacher",
+     "primary": true
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": false,
+   "experience": "Prior online teaching mandatory",
+   "qualification": "Graduate/PG; Arabic + English fluency",
+   "quals": [
+    "Arabic / Islamic Studies",
+    "English"
+   ],
+   "anyQual": false,
+   "salary": "₹150–₹175/hour per body (header differs — confirm)",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Verified 26 Dec 2026 — apply now",
+   "warning": "Salary conflict in listing — confirm actual pay before accepting.",
+   "tags": [
+    "Remote",
+    "Arabic"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "tuteome-arabic-tutor",
+   "title": "Arabic Tutor (Remote)",
+   "org": "TUTEOME",
+   "place": "Remote — afternoon/evening IST",
+   "districts": [],
+   "arabic": true,
+   "desc": "Online Arabic tutoring. Graduate/PG, excellent Arabic + strong English, prior online teaching mandatory. Pay figures conflict in listing — confirm. WhatsApp 9003061212, hr@tuteome.in.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://www.wimaan.in/jobs/arabic-tutor-india-18291",
+     "primary": true
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": false,
+   "experience": "2 years curriculum development",
+   "qualification": "Strong Arabic; Linguistics/Education background preferred",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Careers page live 28 Dec 2026",
+   "warning": "",
+   "tags": [
+    "Remote",
+    "Curriculum"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "arabic101-curriculum-developer",
+   "title": "Arabic Curriculum Developer (Remote)",
+   "org": "Arabic101",
+   "place": "Remote",
+   "districts": [],
+   "arabic": true,
+   "desc": "Design children’s Arabic curricula and lesson plans. 2 years curriculum/content experience required. Email admin@arabic101.org.",
+   "links": [
+    {
+     "label": "Official vacancy page",
+     "url": "https://courses.arabic101.org/vacancy-curriculum-development/",
+     "primary": true
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": false,
+   "experience": "2–4 years",
+   "qualification": "Arabic teaching; check B.Ed on listing",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Published 22 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "Remote",
+    "Online school"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": true,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "id": "21k-arabic-facilitator",
+   "title": "Arabic Facilitator — British Curriculum G1–G5 (Remote)",
+   "org": "21K School",
+   "place": "Remote, full-time",
+   "districts": [],
+   "arabic": true,
+   "desc": "Online Arabic teaching Grades 1–5, lesson planning and content curation. 2–4 years experience.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://www.switchly.in/j/c273cb35-d7df-4acc-ac93-3ee156314a7e",
+     "primary": true
+    }
+   ],
+   "grad": 4
+  },
+  {
+   "fresher": false,
+   "experience": "Minimum 3 years",
+   "qualification": "Subject qualification; B.Ed check with school",
+   "quals": [
+    "English"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 19 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "All subjects"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "gadha-teachers-poonoor",
+   "title": "Teachers — All Subjects incl. English",
+   "org": "Gadha Public School",
+   "place": "Poonoor, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": false,
+   "desc": "Teachers for all subjects including English. Minimum 3 years experience. Email gadhaofficial2023@gmail.com, WhatsApp 8943004355 / 8592087409.",
+   "links": [
+    {
+     "label": "Instagram post",
+     "url": "https://www.instagram.com/p/DhKYWr0uo7D/",
+     "primary": true
+    }
+   ],
+   "grad": 5
+  },
+  {
+   "fresher": false,
+   "experience": "As per CBSE norms",
+   "qualification": "B.Ed + first class/TET as applicable",
+   "quals": [
+    "English"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-15",
+   "lastDateLabel": "Apply by 15 Jan 2027",
+   "warning": "B.Ed/TET required — not a fresher-without-B.Ed post.",
+   "tags": [
+    "2027–28",
+    "CBSE"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching",
+    "Administration"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "chinmaya-kannur-teachers-2027",
+   "title": "Teachers 2027–28 — English PGT/TGT/PRT + Office",
+   "org": "Chinmaya Vidyalaya",
+   "place": "Kannur",
+   "districts": [
+    "Kannur"
+   ],
+   "arabic": false,
+   "desc": "2027–28 teaching posts including English PGT/TGT/PRT plus office roles. B.Ed + first class/TET norms apply. Verified on official school website.",
+   "links": [
+    {
+     "label": "Official website",
+     "url": "https://chinmayakannur.ac.in",
+     "primary": true
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": false,
+   "experience": "Experienced faculty sought",
+   "qualification": "Qualified; B.Ed likely — confirm",
+   "quals": [
+    "English"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 21 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "2027–28",
+    "CBSE"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Schools",
+    "Teaching"
+   ],
+   "id": "infantjesus-teachers-2027",
+   "title": "Teachers — All Subjects 2027–28",
+   "org": "Infant Jesus Central School",
+   "place": "Thuvayoor, Pathanamthitta",
+   "districts": [
+    "Pathanamthitta"
+   ],
+   "arabic": false,
+   "desc": "Qualified and experienced faculty, all subjects. Email infantjesusthuvayoor@gmail.com, call 8078315174. CBSE school — B.Ed normally required, confirm.",
+   "links": [
+    {
+     "label": "School poster",
+     "url": "https://www.facebook.com/rakeshm079/posts/pfbid02ybSDg8Eo1xFY821Pv1FU1s8BRghMJXFrL8pPbS7m9XQGYGPisUPoiCNixAt6yfXFl",
+     "primary": true
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers welcome",
+   "qualification": "Plus Two / any graduate",
+   "quals": [
+    "Plus Two",
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "₹15,000–₹25,000/month + incentives",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 28 Dec 2026 — apply now",
+   "warning": "Admissions/counselling role with incentives — ask about targets.",
+   "tags": [
+    "Fresher",
+    "Counsellor"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "id": "vcms-academic-counsellor-kochi",
+   "title": "Academic Counsellor",
+   "org": "VCMS Cochin",
+   "place": "Kochi, Ernakulam",
+   "districts": [
+    "Ernakulam"
+   ],
+   "arabic": false,
+   "desc": "Student counselling/admissions. Plus Two or graduate, freshers welcome, immediate joiners preferred. Email pulariushassvcms@gmail.com, call 7736154022.",
+   "links": [
+    {
+     "label": "Instagram post",
+     "url": "https://www.instagram.com/p/DheyGA7SNz5/",
+     "primary": true
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": true,
+   "experience": "0–1 year, freshers welcome",
+   "qualification": "Any bachelor’s degree",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "₹10,000–₹20,000/month + incentives (by branch)",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted ~7 Dec 2026 — confirm open",
+   "warning": "Admissions/inside-sales targets — ask before joining.",
+   "tags": [
+    "Fresher",
+    "Counsellor"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "id": "eddream-academic-counsellors",
+   "title": "Academic Counsellors (5)",
+   "org": "EdDream Distance & Overseas Education",
+   "place": "Perinthalmanna & Calicut",
+   "districts": [
+    "Malappuram",
+    "Kozhikode"
+   ],
+   "arabic": false,
+   "desc": "Any degree, Malayalam communication, Excel/CRM basics. Freshers welcome. Email hr@eddream.in, WhatsApp 8891380111.",
+   "links": [
+    {
+     "label": "Apply on LinkedIn",
+     "url": "https://www.linkedin.com/jobs/view/academic-counsellors-at-eddream-distance-and-overseas-education-4497511553",
+     "primary": true
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": true,
+   "experience": "Not stated — ask",
+   "qualification": "Communication skills; degree not stated",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "₹20,000–₹25,000/month + incentives",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted ~16 Dec 2026 — apply now",
+   "warning": "Admissions role — ask about targets.",
+   "tags": [
+    "AI institute",
+    "Counsellor"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "id": "novusai-academic-counselor",
+   "title": "Academic Counselor — AI Institute",
+   "org": "NovusAI",
+   "place": "Kochi, Ernakulam",
+   "districts": [
+    "Ernakulam"
+   ],
+   "arabic": false,
+   "desc": "Guide students into AI/software training programmes. Call 8714635695, novusaifutura@gmail.com.",
+   "links": [
+    {
+     "label": "LinkedIn post",
+     "url": "https://www.linkedin.com/posts/quadlync_hiring-jobalert-ai-activity-7538904921669062656-_M8p",
+     "primary": true
+    }
+   ],
+   "grad": 4
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers welcome",
+   "qualification": "English + Malayalam fluency",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Based on interview + incentives",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 17 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "Fresher",
+    "Counsellor"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "id": "bestforyou-academic-counselor",
+   "title": "Academic Counselor",
+   "org": "Best For You Workforce Planning",
+   "place": "Kochi, Ernakulam",
+   "districts": [
+    "Ernakulam"
+   ],
+   "arabic": false,
+   "desc": "English + Malayalam fluency, freshers welcome. Email recruiter@best4ucareers.com, WhatsApp 7594008200.",
+   "links": [
+    {
+     "label": "LinkedIn post",
+     "url": "https://www.linkedin.com/posts/best-for-you-workforce-planning-experts-llp_hiring-wearehiring-academiccounselor-activity-7539289133886894080-plnW",
+     "primary": true
+    }
+   ],
+   "grad": 5
+  },
+  {
+   "fresher": true,
+   "experience": "Fresher to 2 years",
+   "qualification": "Bachelor’s degree",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "₹17,000–₹27,000/month + incentives",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 19 Dec 2026 — apply now",
+   "warning": "Target-driven admissions role.",
+   "tags": [
+    "Fresher",
+    "Counsellor"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "id": "catalyst-thrissur-counselor",
+   "title": "Academic Counselor",
+   "org": "Catalyst Education",
+   "place": "Thrissur",
+   "districts": [
+    "Thrissur"
+   ],
+   "arabic": false,
+   "desc": "Bachelor’s any stream, Malayalam + English, CRM/call-log work. Freshers or 6 months–2 years.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://www.kitjob.in/job/362142793/academic-counselor-fresher-thrissur",
+     "primary": true
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers welcome",
+   "qualification": "Communication skills",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "₹12,000–₹20,000/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 6 Dec 2026 — confirm open",
+   "warning": "",
+   "tags": [
+    "Fresher",
+    "Counsellor"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "id": "ksf-academic-counsellor",
+   "title": "Academic Counsellor",
+   "org": "KSF Campus — Kerala Speech Foundation",
+   "place": "Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": false,
+   "desc": "Freshers with excellent communication welcome. Office-based — confirm hybrid note in listing.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://www.kitjob.in/job/358432195/academic-counsellor-kozhikode",
+     "primary": true
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers and experienced",
+   "qualification": "Any degree",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted ~17 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "Front office",
+    "Fresher"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Companies"
+   ],
+   "id": "jeevaniyam-front-office",
+   "title": "Front Office Executive",
+   "org": "Jeevaniyam Medipolis",
+   "place": "Edappally, Kochi",
+   "districts": [
+    "Ernakulam"
+   ],
+   "arabic": false,
+   "desc": "Any degree, hospital administration preferred. Freshers can apply. Email hr@jeevaniyam.in, call 9995777621.",
+   "links": [
+    {
+     "label": "LinkedIn post",
+     "url": "https://www.linkedin.com/posts/ibobaby_we-are-hiring-front-office-executive-jeevaniyam-activity-7539377608837443584-YRc0",
+     "primary": true
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "fresher": true,
+   "experience": "Fresher / 0–2 years",
+   "qualification": "Plus Two / degree",
+   "quals": [
+    "Plus Two",
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "₹8,000–₹10,000/month + food",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 17 Dec 2026 — apply now",
+   "warning": "",
+   "tags": [
+    "Front office",
+    "Fresher"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Companies"
+   ],
+   "id": "wellfort-front-office",
+   "title": "Medical Receptionist / Front Office",
+   "org": "Wellfort Clinic & Laboratory",
+   "place": "Pantheeramkavu, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": false,
+   "desc": "Plus Two/degree, Malayalam + English, computer basics. Fresher training provided. Confirm employer identity at interview.",
+   "links": [
+    {
+     "label": "Shine listing",
+     "url": "https://www.shine.com/jobs/medical-receptionist/lamiya-apparels/20299837",
+     "primary": true
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "fresher": true,
+   "experience": "Freshers and experienced",
+   "qualification": "Computer/Office skills",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": false,
+   "salary": "From ₹13,500/month",
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "lastDateLabel": "Posted 2 Dec 2026 — confirm open",
+   "warning": "",
+   "tags": [
+    "Admin",
+    "Fresher"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Companies"
+   ],
+   "id": "qualityassay-office-administrator",
+   "title": "Office Administrator",
+   "org": "Quality Assay & Hallmarking",
+   "place": "Calicut, Kozhikode",
+   "districts": [
+    "Kozhikode"
+   ],
+   "arabic": false,
+   "desc": "MS Excel/Office, coordination. Freshers and experienced can apply. Food, health insurance, paid sick time.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://www.kitjob.in/job/357484857/office-administrator-kozhikode",
+     "primary": true
+    }
+   ],
+   "grad": 4
   }
  ]
 }
