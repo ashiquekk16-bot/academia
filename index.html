@@ -1273,6 +1273,14 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 .job-filters-wrap{background:#fff;border:1px solid #e2ecef;border-radius:18px;padding:14px 16px;margin:0 0 16px}
 .job-filters-wrap summary{font-weight:800;color:#162A43;cursor:pointer;min-height:32px}
 .job-filters-wrap .job-filters{margin-top:12px}
+
+.infeed-ats{border-radius:24px;padding:20px;margin:0 0 16px;background:linear-gradient(130deg,#162A43,#14607A 60%,#2FAE8F);color:#fff;box-shadow:0 16px 32px -20px rgba(22,42,67,.55)}
+.infeed-ats .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:#9CC63B;margin:0 0 6px}
+.infeed-ats h3{margin:0 0 6px;font-size:21px;line-height:1.2}
+.infeed-ats h3 em{color:#9CC63B;font-style:normal}
+.infeed-ats p{margin:0 0 14px;font-size:14px;color:#dcebf0}
+.infeed-ats button{border:0;border-radius:999px;background:#9CC63B;color:#162A43;font:inherit;font-weight:800;padding:13px 20px;min-height:48px;cursor:pointer}
+.infeed-ats button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -2860,7 +2868,12 @@ function renderJobs(){
   $("#jobSummary").innerHTML = "<b>"+shown.length+" of "+openJobs().length+" open real jobs</b>"+
     (closedCount ? "<span>"+closedCount+" closed (last date passed) hidden</span>" : "")+
     (active.length ? "<span>"+esc(active.join(" • "))+"</span>" : "<span>Sorted by last date, closing soonest first</span>");
-  $("#jobList").innerHTML = shown.length ? shown.map(jobCard).join("")
+  var cards = shown.map(jobCard);
+  var atsPromo = '<section class="infeed-ats" aria-label="ATS-friendly CV service"><p class="eyebrow">ACADEMIA · CAREER DOCUMENTS</p><h3>Want an <em>ATS-friendly CV?</em></h3><p>Made manually for you. Ready to apply.</p><button type="button" data-cv-req>💼 Request my ATS CV</button></section>';
+  var atsTeaser = '<section class="infeed-ats" aria-label="Quick ATS self-check"><p class="eyebrow">✓ QUICK ATS SELF-CHECK</p><h3>Will your CV <em>pass ATS?</em></h3><p>Tick 8 points. See your score in seconds.</p><button type="button" data-ats-scroll>Check my CV</button></section>';
+  if(cards.length > 5) cards.splice(5,0,atsPromo);
+  if(cards.length > 16) cards.splice(16,0,atsTeaser);
+  $("#jobList").innerHTML = shown.length ? cards.join("")
     : '<div class="empty"><b>No real jobs match these filters</b>Clear a filter or try a wider district, category or qualification. Gulf listings are in the 500+ Job Access portals below.<br><br><button class="btn primary" data-clear-job-filters>Clear all filters</button></div>';
 }
 function clearJobFilters(){
@@ -3550,6 +3563,7 @@ document.addEventListener("click", function(e){
     }
     return;
   }
+  if(hit("[data-ats-scroll]")){ var ac=document.querySelector(".ats-check"); if(ac) ac.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   if(hit("[data-cv-req]")){ closeDrawer(); openCVReq({}); return; }
   if(hit("[data-cv-req-job]")){
     var rj = jobById(el.getAttribute("data-cv-req-job"));
