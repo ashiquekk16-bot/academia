@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-27",
- "source_note": "ilm. jobs checked 27 Dec 2026 — Kerala school Arabic / Islamic Studies / English vacancies, online Qur'an/Arabic teaching, and Kerala administration jobs across all districts (office, front office and college administration), fresher-first with honest experience and salary gaps marked",
+ "updated_at": "2026-12-28",
+ "source_note": "ilm. jobs checked 28 Dec 2026 — Kerala school Arabic / Islamic Studies / English vacancies, online Qur'an/Arabic teaching, and Kerala administration jobs across all districts (office, front office and college administration), fresher-first with honest experience and salary gaps marked",
  "jobs": [
   {
    "fresher": true,
@@ -2797,6 +2797,487 @@
     {
      "label": "Apply / source listing (Evanios Jobs)",
      "url": "https://www.evaniosjobs.com/job-apply/2687177/front-office-executive-job-in-thodupuzha",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Tutoring platform, not a salaried post — income depends on students booked. Check commission and terms before joining; never pay a fee.",
+   "regions": [
+    "Kerala",
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": true,
+   "anyQual": false,
+   "salary": "You set your price and weekly hours; earnings sent every Monday — amount not stated",
+   "id": "ustadly-online-tutor",
+   "title": "Online Tutor — Qur'an / Arabic",
+   "org": "Ustadly",
+   "place": "Online (anywhere, including Kerala)",
+   "districts": [],
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "grad": 1,
+   "fresher": true,
+   "experience": "No experience requirement stated in post",
+   "qualification": "No qualification stated in post — subject competence presumably assessed on application; confirm when applying",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "lastDateLabel": "Apply now — posted 26 Dec 2026, no deadline stated",
+   "tags": [
+    "Online",
+    "Flexible hours",
+    "Weekly pay"
+   ],
+   "desc": "Teach Qur'an and Arabic online (languages, maths and coding also listed), flexible timings, work from home, paid weekly.",
+   "links": [
+    {
+     "label": "Apply — ustadly.com/teach",
+     "url": "https://ustadly.com/teach",
+     "primary": true
+    },
+    {
+     "label": "Source post (TeachUp)",
+     "url": "http://jobs.teachup.in/jobs/34716-online-tutor",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Per-student pay, amount unstated — confirm rate and hours by email before committing.",
+   "regions": [
+    "Kerala",
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": true,
+   "anyQual": false,
+   "salary": "Paid per student — amount not stated",
+   "id": "sunnah-halaqah-online-teacher",
+   "title": "Online Teacher — Qur'an & Islamic Studies",
+   "org": "Sunnah Halaqah",
+   "place": "Kerala (online)",
+   "districts": [],
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "grad": 2,
+   "fresher": false,
+   "experience": "Experience not stated, but ijazah in the subject is required",
+   "qualification": "Ijazah in your subject required, following the way of the salaf, with good akhlaq — not open to a general fresher without ijazah",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "lastDateLabel": "Apply now — posted 19 Dec 2026, no deadline stated",
+   "tags": [
+    "Online",
+    "Ijazah required"
+   ],
+   "desc": "Teach Islamic subjects online to all ages; brothers and sisters taught separately. Email CV, subject(s) and a copy of your ijazah with subject line “Teacher Application: [Subject]”.",
+   "links": [
+    {
+     "label": "Email CV — sunnahhalaqah@gmail.com",
+     "url": "mailto:sunnahhalaqah@gmail.com",
+     "primary": true
+    },
+    {
+     "label": "Source post (TeachUp)",
+     "url": "http://jobs.teachup.in/jobs/28164-online-teacher-for-sunnah-halaqah",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Pay and hours undisclosed and applying is by Instagram DM only — confirm pay, timings and legitimacy in DM; never pay a fee.",
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": true,
+   "anyQual": false,
+   "salary": "Salary not stated",
+   "id": "aliftohifz-online-quran-teacher",
+   "title": "Online Quran Teacher (Male & Female)",
+   "org": "Alif To Hifz",
+   "place": "Work from anywhere (online)",
+   "districts": [],
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies"
+   ],
+   "grad": 3,
+   "fresher": false,
+   "experience": "Qur'an-teaching experience asked for in the post",
+   "qualification": "Qualified Qur'an teachers with prior Qur'an-teaching experience",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "lastDateLabel": "Apply now — posted 22 Dec 2026, no deadline stated",
+   "tags": [
+    "Online",
+    "Male & female"
+   ],
+   "desc": "Teach Qur'an online from home. Male and female teachers; apply by DM to @aliftohifz on Instagram.",
+   "links": [
+    {
+     "label": "Source post (TeachUp) — DM @aliftohifz to apply",
+     "url": "http://jobs.teachup.in/jobs/30796-online-quran-teacher",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Language-training academy, not a school; hours 9:30 AM–6:30 PM Monday–Saturday — confirm exact Kochi location and role before applying.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "salary": "₹10,000–₹12,000/month as stated, based on skills and interview",
+   "id": "campers-academy-english-ernakulam",
+   "title": "English Teacher",
+   "org": "Campers Academy",
+   "place": "Ernakulam, Kochi",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Colleges & Institutions"
+   ],
+   "grad": 4,
+   "fresher": true,
+   "experience": "Fresher — explicitly stated in listing",
+   "qualification": "Graduate in any discipline; no B.Ed stated",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply soon — posted 14 Dec 2026, no deadline stated",
+   "tags": [
+    "Fresher",
+    "Language academy"
+   ],
+   "desc": "Teach English through interactive lessons — grammar, vocabulary and communication skills. Both male and female can apply.",
+   "links": [
+    {
+     "label": "Apply on WorkIndia",
+     "url": "https://www.workindia.in/jobs/english_teacher-ernakulam-kochi-12170698/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "₹500 general / ₹250 SC/ST via SB Collect or challan (official notice)",
+   "lastDate": "2027-01-08",
+   "warning": "Apply only via the official form and fee route in the notice (www.simet.in).",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "salary": "₹27,040/month consolidated (stated) — 1 vacancy, 1-year contract",
+   "id": "simet-assistant-thiruvananthapuram",
+   "title": "Assistant — SI-MET Directorate (Govt. of Kerala)",
+   "org": "State Institute of Medical Education and Technology (SI-MET)",
+   "place": "Pattoor, Thiruvananthapuram",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "grad": 5,
+   "fresher": true,
+   "experience": "No experience required in the official notice",
+   "qualification": "Any degree from a recognised university with working knowledge of computer operations and word processing. Age max 40 (relaxation as per rules); Thiruvananthapuram-district candidates preferred",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 8 Jan 2027, before 5:00 PM",
+   "tags": [
+    "Government",
+    "Any degree",
+    "Contract"
+   ],
+   "desc": "Administrative Assistant at the SI-MET Directorate, Pattoor, on a 1-year contract. Offline application to The Director, SI-MET, Pattoor, Vanchiyoor P.O., Thiruvananthapuram – 695035.",
+   "links": [
+    {
+     "label": "Official notification (PDF)",
+     "url": "https://simet.in/storage/2026/12/document-48.pdf",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-08",
+   "warning": "Confirm the full notice and application form on simet.in before applying.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "salary": "₹24,590/month (stated) — 3 vacancies, 1-year contract",
+   "id": "simet-confidential-assistant-thiruvananthapuram",
+   "title": "Confidential Assistant to Principal — SI-MET Colleges",
+   "org": "State Institute of Medical Education and Technology (SI-MET)",
+   "place": "Thiruvananthapuram district",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "grad": 6,
+   "fresher": false,
+   "experience": "Experience not stated, but KGTE certificates are required",
+   "qualification": "Any degree plus Lower Grade KGTE Typewriting (English & Malayalam) with Computer Word Processing and Lower Grade KGTE Shorthand (English & Malayalam), or equivalent — specialist certificates most freshers will not hold. Age up to 40, relaxation as per rules",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 8 Jan 2027",
+   "tags": [
+    "Government",
+    "KGTE required",
+    "Contract"
+   ],
+   "desc": "Confidential Assistant to the Principal in SI-MET colleges in Thiruvananthapuram district, 1-year contract.",
+   "links": [
+    {
+     "label": "Notification summary — confirm on simet.in",
+     "url": "https://jobdikhao.com/jobs/government/state-institute-of-medical-education-and-technology-si-met-kerala/confidential-assistant-ca-to-principal-d64a016a",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Employer email/phone hidden on the listing — apply via the listing; never pay any fee to apply.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "salary": "From ₹15,000/month (stated in listing)",
+   "id": "mcmat-admission-coordinator-perumbavoor",
+   "title": "Admission Coordinator",
+   "org": "Mar Thoma College of Management and Technology (MCMAT)",
+   "place": "Perumbavoor, Ernakulam",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "grad": 0,
+   "fresher": true,
+   "experience": "Freshers and experienced both welcome",
+   "qualification": "Bachelor's degree in any discipline mandatory; English communication an advantage",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply soon — posted 20 Dec 2026, no deadline stated",
+   "tags": [
+    "Freshers welcome",
+    "College administration"
+   ],
+   "desc": "Admission coordination at Asramam Campus, Perumbavoor: guiding students and parents through enrolment, enquiry/application records and follow-ups.",
+   "links": [
+    {
+     "label": "Apply via listing (KitJob)",
+     "url": "https://www.kitjob.in/job/362188176/academic-coordinator-perumbavoor",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Fresher entry only with professional-course (CA/CMA/ACCA) knowledge. Never pay to apply.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "salary": "₹10,000–₹20,000/month based on experience/interview (stated)",
+   "id": "catalyst-academic-coordinator-perinthalmanna",
+   "title": "Academic Coordinator",
+   "org": "Catalyst Education",
+   "place": "Perinthalmanna, Malappuram",
+   "districts": [
+    "Malappuram"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "grad": 1,
+   "fresher": true,
+   "experience": "1 year relevant experience preferred; freshers with good CA/CMA/ACCA knowledge can also apply",
+   "qualification": "Degree or PG in Commerce or related field, with knowledge of CA/CMA/ACCA professional courses",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "lastDateLabel": "Apply soon — posted 20 Dec 2026, no deadline stated",
+   "tags": [
+    "Academic coordination",
+    "Commerce"
+   ],
+   "desc": "Coordinate daily academic activities and schedules, faculty and student progress, and academic records/reports. Full-time, in person.",
+   "links": [
+    {
+     "label": "Apply via listing (KitJob)",
+     "url": "https://www.kitjob.in/job/362183102/academic-coordinator-perintalmanna",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Posted 2 Dec — confirm the vacancy is still open before applying; never pay to apply.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "salary": "₹15,000–₹20,000/month (stated)",
+   "id": "mypharmville-admin-executive-kakkanad",
+   "title": "Admin Executive",
+   "org": "My Pharmville",
+   "place": "Kakkanad, Kochi (hybrid)",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "grad": 2,
+   "fresher": true,
+   "experience": "Freshers and experienced can apply; prior admin experience an advantage only",
+   "qualification": "Bachelor's degree in any discipline (BA/MA English preferred); MS Office / Google Workspace",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply soon — posted 2 Dec 2026, no deadline stated",
+   "tags": [
+    "Freshers welcome",
+    "Hybrid"
+   ],
+   "desc": "Day-to-day admin and office operations at a pharmacist licensing-exam coaching institute: student admissions, enquiries, schedules, calls/emails, records and fee follow-ups.",
+   "links": [
+    {
+     "label": "Apply via listing (KitJob)",
+     "url": "https://www.kitjob.in/job/357366983/administration-officer-kakkanad",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Role includes admission targets — confirm salary and targets in writing; never pay to apply. Listing is filed under Kozhikode; workplace is Kinfra, Kakkanchery.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "salary": "₹12,000–₹18,000/month advertised plus admission incentives (stated; based on experience/skills)",
+   "id": "prepscale-telecaller-receptionist-kakkanchery",
+   "title": "Telecaller cum Receptionist",
+   "org": "Prepscale Solutions LLP",
+   "place": "Kinfra, Kakkanchery",
+   "districts": [
+    "Malappuram"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Companies"
+   ],
+   "grad": 3,
+   "fresher": true,
+   "experience": "Freshers with good communication skills can apply; telecalling/education experience an advantage",
+   "qualification": "Qualification not stated — excellent Malayalam, basic English, MS Office / Google Sheets",
+   "quals": [
+    "Plus Two",
+    "Degree"
+   ],
+   "lastDateLabel": "Apply soon — listed 15 Dec 2026, verified 27 Dec, no deadline stated",
+   "tags": [
+    "Freshers welcome",
+    "Front office"
+   ],
+   "desc": "Front desk and reception, incoming/outgoing calls, course enquiries and admission follow-ups, and lead records.",
+   "links": [
+    {
+     "label": "Apply via listing (Wimaan)",
+     "url": "https://www.wimaan.in/jobs/telecaller-cum-receptionist-kozhikode-27938",
      "primary": true
     }
    ]
