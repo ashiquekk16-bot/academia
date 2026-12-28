@@ -9,7 +9,7 @@
     return String(e).toLowerCase();
   });
   var configured = !!(cfg && cfg.apiKey && cfg.projectId && cfg.authDomain);
-  var auth = null, db = null, user = null, lastSnap = "", syncTimer = null, authResolved = false;
+  var auth = null, db = null, user = null, lastSnap = "", syncTimer = null, authResolved = false, syncError = "";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -18,6 +18,33 @@
   }
   function isAdmin() {
     return !!(user && user.email && admins.indexOf(user.email.toLowerCase()) > -1);
+  }
+
+  function initials(name, email) {
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return String(email || "S").slice(0, 1).toUpperCase();
+  }
+  function updateIdentity() {
+    window.__academiaUser = user || null;
+    if (!user) return;
+    var name = user.displayName || "Student";
+    document.querySelectorAll("[data-user-name]").forEach(function (el) { el.textContent = name; });
+    document.querySelectorAll("[data-user-sub]").forEach(function (el) {
+      el.textContent = isAdmin() ? "Founder · Academia" : (user.email || "Academia student");
+    });
+    document.querySelectorAll("[data-user-handle]").forEach(function (el) {
+      el.textContent = isAdmin() ? "Founder · Academia · " + (user.email || "") : (user.email || "Academia student");
+    });
+    document.querySelectorAll("[data-user-bio]").forEach(function (el) {
+      el.textContent = isAdmin() ? "Founder of Academia. Building tools for students."
+        : "Learning with Academia — jobs, events, dissertation & CV support.";
+    });
+    document.querySelectorAll("[data-user-badge]").forEach(function (el) {
+      el.style.display = isAdmin() ? "" : "none";
+    });
+    updateAvatars();
   }
 
   /* ---------- UI card in Profile ---------- */
@@ -89,26 +116,30 @@
     var photo = user.photoURL
       ? '<img src="' + esc(user.photoURL) + '" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover">'
       : '<span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#14607A,#162A43);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">' +
-        esc((user.displayName || "S").slice(0, 1)) + "</span>";
+        esc(initials(user.displayName, user.email)) + "</span>";
     el.innerHTML =
       '<div style="display:flex;gap:14px;align-items:center">' + photo +
       '<div style="min-width:0"><h2 style="margin:0;color:#162A43;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
       esc(user.displayName || "Student") + '</h2>' +
       '<p style="margin:2px 0 0;color:#5b6b7a;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
       esc(user.email || "") + "</p></div></div>" +
-      '<p style="margin:12px 0;color:#14607A;font-size:13px;font-weight:600">✓ Signed in — saved items sync to your account.</p>' +
+      '<p id="academiaSyncStatus" style="margin:12px 0;color:' + (syncError ? "#b3261e" : "#14607A") + ';font-size:13px;font-weight:600">' +
+      (syncError ? esc(syncError) : "✓ Signed in — saved items sync to your account.") + "</p>" +
       '<button id="academiaSignOut" style="min-height:44px;padding:10px 18px;border:1px solid #d7e2e8;border-radius:999px;background:#F4F7F9;color:#162A43;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer">Sign out</button>' +
       (isAdmin() ? '<div id="academiaAdmin" style="margin-top:18px"></div>' : "");
     var so = document.getElementById("academiaSignOut");
     if (so) so.addEventListener("click", function () { auth.signOut(); });
-    updateAvatars();
-    if (isAdmin()) renderAdmin();
+    updateIdentity();
   }
   function updateAvatars() {
     if (!user) return;
-    var label = (user.displayName || "You").split(" ")[0].slice(0, 8);
-    document.querySelectorAll(".avatar").forEach(function (a) {
-      if (a.textContent.trim() === "You") a.textContent = label;
+    var ini = initials(user.displayName, user.email);
+    document.querySelectorAll("[data-user-avatar]").forEach(function (a) {
+      if (user.photoURL) {
+        a.innerHTML = '<img src="' + esc(user.photoURL) + '" alt="">';
+      } else {
+        a.textContent = ini;
+      }
     });
   }
 
@@ -124,14 +155,14 @@
     var host = document.getElementById("academiaAdmin");
     if (!host || !db) return;
     host.innerHTML = '<h3 style="margin:0 0 8px;color:#162A43">Students</h3><p style="color:#5b6b7a;font-size:13px">Loading…</p>';
-    db.collection("students").orderBy("lastActive", "desc").limit(200).get()
+    db.collection("students").limit(200).get()
       .then(function (snap) {
         var rows = "";
         snap.forEach(function (doc) {
           var s = doc.data() || {};
           rows += '<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef3f6">' +
             (s.photo ? '<img src="' + esc(s.photo) + '" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover">'
-                     : '<span style="width:38px;height:38px;border-radius:50%;background:#14607A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">' + esc((s.name || "S").slice(0, 1)) + "</span>") +
+                     : '<span style="width:38px;height:38px;border-radius:50%;background:#14607A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">' + esc(initials(s.name, s.email)) + "</span>") +
             '<div style="min-width:0;flex:1"><b style="color:#162A43;font-size:14px">' + esc(s.name || "Student") + "</b>" +
             '<div style="color:#5b6b7a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(s.email || "") + "</div>" +
             '<div style="color:#8496a5;font-size:12px">Joined ' + fmtDate(s.joinedAt) + " · Active " + fmtDate(s.lastActive) +
@@ -155,7 +186,7 @@
     return Object.keys(obj || {}).filter(function (k) { return obj[k]; });
   }
   function sync() {
-    if (!user || !db) return;
+    if (!user || !db) return Promise.resolve(false);
     var d = localData();
     var payload = {
       name: user.displayName || "", email: user.email || "", photo: user.photoURL || "",
@@ -179,7 +210,16 @@
       }
       lastSnap = snap;
       return ref.set(write, { merge: true });
-    }).catch(function () { /* offline etc: stay silent, retry next sync */ });
+    }).then(function () {
+      if (syncError) { syncError = ""; render(); }
+      return true;
+    }).catch(function (err) {
+      syncError = "⚠ Could not save your student record (" + (err && err.code ? err.code : "error") +
+        "). Check internet / Firestore rules, then reopen.";
+      var st = document.getElementById("academiaSyncStatus");
+      if (st) { st.textContent = syncError; st.style.color = "#b3261e"; }
+      return false;
+    });
   }
   function logEnquiry(kind) {
     if (!user || !db) return;
@@ -241,7 +281,7 @@
           user = u;
           render();
           if (u) {
-            sync();
+            sync().then(function () { if (isAdmin()) renderAdmin(); });
             clearInterval(syncTimer);
             syncTimer = setInterval(sync, 30000);
           } else {
