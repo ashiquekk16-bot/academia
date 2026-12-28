@@ -939,32 +939,61 @@ body{background:var(--bg)}
 }
 @media(prefers-reduced-motion:reduce){.post,.tile,.prog-card{animation:none}}
 
-/* ===== Right-edge orb navigation (28 Dec 2026) — bottom bar removed ===== */
+/* ===== Morphing floating bottom bar (28 Dec 2026, Sinan's reference video) =====
+   Frosted pill; inactive tabs are icon circles, the active tab morphs wide
+   into an emerald pill with its label. Drag across without lifting to switch. */
 .logo-btn{text-align:left;padding:0;min-height:44px}
-@media(max-width:860px){
-  .bottomnav{display:none!important}
-  .wrap{padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
-  .install-banner{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.bottomnav{display:flex!important;position:fixed;left:50%;right:auto;transform:translateX(-50%);
+  width:min(460px,calc(100vw - 24px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;
+  align-items:center;gap:5px;padding:7px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 74%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);
+  border:1px solid color-mix(in srgb,#fff 55%,var(--line));
+  box-shadow:0 24px 50px -16px rgba(10,30,24,.38),inset 0 1px 0 rgba(255,255,255,.65);
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  transition:transform .3s cubic-bezier(.34,1.45,.4,1)}
+.bottomnav.dragging{transform:translateX(-50%) scale(1.02)}
+.bottomnav .nav-pill{display:none!important}
+.bottomnav button[data-nav]{position:relative;z-index:1;flex:0 0 48px;min-width:0;height:52px;min-height:52px;
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;padding:0;border-radius:999px;
+  color:var(--ink3);background:transparent;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;
+  transition:flex-grow .48s cubic-bezier(.34,1.45,.4,1),flex-basis .48s cubic-bezier(.34,1.45,.4,1),
+    background .3s,color .3s,box-shadow .3s}
+.bottomnav button[data-nav] svg{width:22px;height:22px;flex:0 0 22px;transition:transform .3s cubic-bezier(.34,1.45,.4,1)}
+.bottomnav button[data-nav] .nav-label{position:static;width:auto;height:auto;clip:auto;overflow:hidden;
+  max-width:0;opacity:0;margin-left:0;font-size:13px;line-height:1;white-space:nowrap;
+  transform:translateX(-4px);transition:max-width .48s cubic-bezier(.34,1.45,.4,1),opacity .25s,margin .48s,transform .48s}
+.bottomnav button[data-nav].active,.bottomnav button[data-nav].drag-over{flex:1 1 0;color:var(--accent);
+  background:linear-gradient(120deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 55%,#fff));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+.bottomnav button[data-nav].active .nav-label,.bottomnav button[data-nav].drag-over .nav-label{
+  max-width:118px;opacity:1;margin-left:7px;transform:none}
+.bottomnav button[data-nav].drag-over svg{transform:scale(1.14)}
+.bottomnav button[data-nav]:active svg{transform:scale(.92)}
+.bottomnav .create-fab{flex:0 0 50px;width:50px;height:50px;min-height:50px;margin-left:2px;border-radius:50%;
+  align-self:center;transform:none;background:linear-gradient(140deg,#0e7c66,#14919b 60%,#c9a35c);color:#fff;
+  display:grid;place-items:center;padding:0;border:3px solid #fff;
+  box-shadow:0 12px 26px -8px rgba(14,124,102,.8);transition:transform .25s cubic-bezier(.34,1.45,.4,1)}
+.bottomnav .create-fab:active{transform:scale(.92)}
+.bottomnav .create-fab svg{width:24px;height:24px}
+.bottomnav .nav-tip{position:absolute;bottom:calc(100% + 12px);transform:translateX(-50%) translateY(4px);
+  background:rgba(20,32,26,.94);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;z-index:2}
+.bottomnav.dragging .nav-tip{opacity:1;transform:translateX(-50%)}
+.wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+.install-banner{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+@media(max-width:374px){
+  .bottomnav{gap:4px;padding:6px;width:calc(100vw - 12px)}
+  .bottomnav button[data-nav] svg{width:20px;height:20px;flex-basis:20px}
+  .bottomnav button[data-nav]{flex-basis:44px;height:50px;min-height:50px}
+  .bottomnav button[data-nav] .nav-label{font-size:12px}
+  .bottomnav .create-fab{flex-basis:46px;width:46px;height:46px;min-height:46px}
 }
-.orb-wrap{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:80;display:none}
-@media(max-width:860px){.orb-wrap{display:block}}
-.orb{position:relative;width:54px;height:54px;margin-right:-14px;border-radius:50%;border:3px solid #fff;
-  background:linear-gradient(140deg,#0e7c66,#14919b 60%,#c9a35c);color:#fff;box-shadow:0 16px 34px -12px rgba(14,124,102,.75);
-  touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform .22s cubic-bezier(.32,.72,.24,1)}
-.orb:active{transform:scale(.94)}
-.orb-face{position:absolute;inset:9px;border-radius:50%;background:#fff;display:block}
-.orb-eye{position:absolute;top:13px;width:4px;height:7px;border-radius:99px;background:#0e7c66}
-.orb-eye:first-child{left:11px}.orb-eye:nth-child(2){right:11px}
-.orb-smile{position:absolute;left:50%;top:19px;transform:translateX(-50%);width:13px;height:8px;border:2.5px solid #0e7c66;border-top:0;border-left-color:transparent;border-right-color:transparent;border-radius:0 0 99px 99px}
-.orb-plus{position:absolute;left:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-weight:900;font-size:14px;line-height:20px;text-align:center;border:2px solid #fff}
-.orb-hint,.orb-label{position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(20,32,26,.94);color:#fff;
-  font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .25s}
-.orb-hint.on{opacity:1}
-.orb-label{font-size:13px;padding:8px 14px}
-.orb-label.on{opacity:1}
-@keyframes orb-pulse{0%,100%{box-shadow:0 16px 34px -12px rgba(14,124,102,.75)}50%{box-shadow:0 16px 40px -8px rgba(14,124,102,.95)}}
-.orb{animation:orb-pulse 3s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  .bottomnav,.bottomnav button[data-nav],.bottomnav button[data-nav] .nav-label,
+  .bottomnav button[data-nav] svg,.bottomnav .create-fab{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1201,16 +1230,6 @@ body{background:var(--bg)}
 
 <!-- mobile bottom nav -->
 <nav class="bottomnav" id="bottomNav" aria-label="Main"></nav>
-
-<!-- right-edge orb: swipe down/up = sections, tap = upload -->
-<div class="orb-wrap" id="orbWrap">
-  <span class="orb-hint" id="orbHint">Swipe ↓ Programmes · Tap to upload</span>
-  <span class="orb-label" id="orbLabel" aria-hidden="true"></span>
-  <button class="orb" id="orb" type="button" aria-label="Upload: tap to create a post or programme. Swipe down for Programmes, then Jobs. Swipe up to go back.">
-    <span class="orb-face" aria-hidden="true"><span class="orb-eye"></span><span class="orb-eye"></span><span class="orb-smile"></span></span>
-    <span class="orb-plus" aria-hidden="true">+</span>
-  </button>
-</div>
 
 <!-- notifications drawer -->
 <div class="scrim" id="scrim"></div>
@@ -1739,9 +1758,9 @@ function renderNav(){
       return '<button data-nav="'+n.id+'" class="'+(state.view===n.id?"active":"")+'">'+icon(n.icon)+esc(n.label)+(n.dot?'<span class="dot">'+esc(n.dot)+'</span>':"")+"</button>";
     }).join("") +
     '<button data-notify>'+icon("bell")+'Notifications'+(notifications.some(function(n){return n.unread;})?'<span class="dot">'+notifications.filter(function(n){return n.unread;}).length+"</span>":"")+"</button>";
-  var mobile = [NAV[0], NAV[1], null, NAV[2], NAV[3]]; /* Profile/You stays top-right only */
+  var mobile = [NAV[0], NAV[1], NAV[2], NAV[3], null]; /* Profile/You top-right only; + Upload circle at right end */
   $("#bottomNav").innerHTML = mobile.map(function(n){
-    if(!n) return '<button class="create-fab" data-create aria-label="Create post" title="Create">'+icon("plus")+"</button>";
+    if(!n) return '<button class="create-fab" data-create aria-label="Upload: create a post or programme" title="Upload">'+icon("plus")+"</button>";
     var inner = n.id==="profile"
       ? '<span class="avatar nav-avatar" style="background:linear-gradient(135deg,#0e7c66,#14919b)">You</span>'
       : icon(n.icon);
@@ -3584,61 +3603,6 @@ loadExternalData(false);
 </script>
 <script>try{var pc=document.getElementById("pillCount");if(pc&&typeof programmes!=="undefined")pc.textContent=programmes.length;}catch(e){}</script>
 
-<script>
-/* Right-edge orb: swipe down Home->Programmes->Jobs->Home, swipe up reverse, tap = upload */
-(function(){
-  var orb=document.getElementById("orb"), label=document.getElementById("orbLabel"), hint=document.getElementById("orbHint");
-  if(!orb) return;
-  var ORDER=["home","programmes","jobs"], NAMES={home:"Home",programmes:"Programmes",jobs:"Jobs",explore:"Explore"};
-  function dest(dir){
-    var cur=(typeof state!=="undefined"&&state.view)||"home", i=ORDER.indexOf(cur);
-    if(i<0) return dir>0?"programmes":"home";
-    return ORDER[(i+dir+ORDER.length)%ORDER.length];
-  }
-  var seen=false; try{seen=localStorage.getItem("ilm-orb-hint")==="1";}catch(e){}
-  if(!seen&&hint){ hint.classList.add("on"); setTimeout(function(){hint.classList.remove("on");},5200); }
-  function doneHint(){ if(hint)hint.classList.remove("on"); try{localStorage.setItem("ilm-orb-hint","1");}catch(e){} }
-  var startY=0,startT=0,dragging=false,moved=0;
-  orb.addEventListener("pointerdown",function(e){
-    dragging=true;moved=0;startY=e.clientY;startT=Date.now();
-    try{orb.setPointerCapture(e.pointerId);}catch(err){}
-    e.preventDefault();
-  });
-  orb.addEventListener("pointermove",function(e){
-    if(!dragging)return;
-    moved=e.clientY-startY;
-    orb.style.transform="translateY("+Math.max(-64,Math.min(64,moved))+"px) scale(.96)";
-    if(Math.abs(moved)>14&&label){
-      var d=dest(moved>0?1:-1);
-      label.textContent=(moved>0?"↓ ":"↑ ")+NAMES[d];
-      label.classList.add("on"); if(hint)hint.classList.remove("on");
-    }
-  });
-  function end(e){
-    if(!dragging)return; dragging=false;
-    orb.style.transform=""; if(label)label.classList.remove("on");
-    var dt=Date.now()-startT;
-    if(Math.abs(moved)>=36){
-      var d=dest(moved>0?1:-1); doneHint();
-      if(typeof go==="function")go(d);
-      if(navigator.vibrate)navigator.vibrate(12);
-    }else if(Math.abs(moved)<10&&dt<450){
-      doneHint();
-      if(typeof openCreate==="function")openCreate("post");
-    }
-    moved=0;
-  }
-  orb.addEventListener("pointerup",end);
-  orb.addEventListener("pointercancel",function(){dragging=false;moved=0;orb.style.transform="";if(label)label.classList.remove("on");});
-  orb.addEventListener("contextmenu",function(e){
-    e.preventDefault();
-    if(typeof openModal==="function"&&typeof modalHead==="function"){
-      openModal(modalHead("Go to","")+'<div class="modal-body"><div style="display:grid;gap:10px">'+
-      ["home","programmes","jobs","explore"].map(function(v){return '<button class="btn ghost" data-nav="'+v+'" style="width:100%">'+NAMES[v]+"</button>";}).join("")+
-      "</div></div>");
-    }
-  });
-})();
-</script>
+
 </body>
 </html>
