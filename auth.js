@@ -1,0 +1,211 @@
+/* Academia student sign-in (Firebase Auth Google + Firestore).
+   Inactive until auth-config.js contains a real Firebase web config.
+   Never breaks the app: every path is guarded and failures stay silent
+   except a small note in Profile. */
+(function () {
+  "use strict";
+  var cfg = window.ACADEMIA_FIREBASE_CONFIG || null;
+  var admins = (window.ACADEMIA_ADMIN_EMAILS || []).map(function (e) {
+    return String(e).toLowerCase();
+  });
+  var configured = !!(cfg && cfg.apiKey && cfg.projectId && cfg.authDomain);
+  var auth = null, db = null, user = null, lastSnap = "", syncTimer = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function isAdmin() {
+    return !!(user && user.email && admins.indexOf(user.email.toLowerCase()) > -1);
+  }
+
+  /* ---------- UI card in Profile ---------- */
+  function card() {
+    var host = document.getElementById("view-profile");
+    if (!host) return null;
+    var el = document.getElementById("academiaAuthCard");
+    if (!el) {
+      el = document.createElement("section");
+      el.id = "academiaAuthCard";
+      el.setAttribute("aria-label", "Student sign in");
+      el.style.cssText = "background:#fff;border:1px solid #e3ebef;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 8px 24px rgba(22,42,67,.06)";
+      host.insertBefore(el, host.firstChild);
+    }
+    return el;
+  }
+  function render() {
+    var el = card();
+    if (!el) return;
+    if (!configured) {
+      el.innerHTML =
+        '<h2 style="margin:0 0 6px;color:#162A43;font-size:19px">Student sign-in</h2>' +
+        '<p style="margin:0;color:#5b6b7a;font-size:14px">Coming soon. Saved jobs stay on this phone for now.</p>';
+      return;
+    }
+    if (!user) {
+      el.innerHTML =
+        '<h2 style="margin:0 0 6px;color:#162A43;font-size:19px">Sign in to Academia</h2>' +
+        '<p style="margin:0 0 14px;color:#5b6b7a;font-size:14px">Your saved jobs &amp; events follow you on any phone.</p>' +
+        '<button id="academiaSignIn" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid #d7e2e8;border-radius:999px;background:#fff;color:#162A43;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer">' +
+        '<span style="font-weight:800;color:#14607A">G</span> Continue with Google</button>' +
+        '<p style="margin:12px 0 0;color:#8496a5;font-size:12px">We save your name, email and saved items so Academia can help you. Only Academia can see them.</p>';
+      var b = document.getElementById("academiaSignIn");
+      if (b) b.addEventListener("click", signIn);
+      return;
+    }
+    var photo = user.photoURL
+      ? '<img src="' + esc(user.photoURL) + '" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover">'
+      : '<span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#14607A,#162A43);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">' +
+        esc((user.displayName || "S").slice(0, 1)) + "</span>";
+    el.innerHTML =
+      '<div style="display:flex;gap:14px;align-items:center">' + photo +
+      '<div style="min-width:0"><h2 style="margin:0;color:#162A43;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+      esc(user.displayName || "Student") + '</h2>' +
+      '<p style="margin:2px 0 0;color:#5b6b7a;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+      esc(user.email || "") + "</p></div></div>" +
+      '<p style="margin:12px 0;color:#14607A;font-size:13px;font-weight:600">✓ Signed in — saved items sync to your account.</p>' +
+      '<button id="academiaSignOut" style="min-height:44px;padding:10px 18px;border:1px solid #d7e2e8;border-radius:999px;background:#F4F7F9;color:#162A43;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer">Sign out</button>' +
+      (isAdmin() ? '<div id="academiaAdmin" style="margin-top:18px"></div>' : "");
+    var so = document.getElementById("academiaSignOut");
+    if (so) so.addEventListener("click", function () { auth.signOut(); });
+    updateAvatars();
+    if (isAdmin()) renderAdmin();
+  }
+  function updateAvatars() {
+    if (!user) return;
+    var label = (user.displayName || "You").split(" ")[0].slice(0, 8);
+    document.querySelectorAll(".avatar").forEach(function (a) {
+      if (a.textContent.trim() === "You") a.textContent = label;
+    });
+  }
+
+  /* ---------- Admin tracking (Sinan only, enforced by Firestore rules) ---------- */
+  function fmtDate(ts) {
+    try {
+      var d = ts && ts.toDate ? ts.toDate() : null;
+      return d ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) +
+        " " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) : "—";
+    } catch (e) { return "—"; }
+  }
+  function renderAdmin() {
+    var host = document.getElementById("academiaAdmin");
+    if (!host || !db) return;
+    host.innerHTML = '<h3 style="margin:0 0 8px;color:#162A43">Students</h3><p style="color:#5b6b7a;font-size:13px">Loading…</p>';
+    db.collection("students").orderBy("lastActive", "desc").limit(200).get()
+      .then(function (snap) {
+        var rows = "";
+        snap.forEach(function (doc) {
+          var s = doc.data() || {};
+          rows += '<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef3f6">' +
+            (s.photo ? '<img src="' + esc(s.photo) + '" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover">'
+                     : '<span style="width:38px;height:38px;border-radius:50%;background:#14607A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">' + esc((s.name || "S").slice(0, 1)) + "</span>") +
+            '<div style="min-width:0;flex:1"><b style="color:#162A43;font-size:14px">' + esc(s.name || "Student") + "</b>" +
+            '<div style="color:#5b6b7a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(s.email || "") + "</div>" +
+            '<div style="color:#8496a5;font-size:12px">Joined ' + fmtDate(s.joinedAt) + " · Active " + fmtDate(s.lastActive) +
+            " · Saved " + (s.savedCount || 0) + " · Applied " + (s.appliedCount || 0) + "</div></div></div>";
+        });
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Students (' + snap.size + ")</h3>" +
+          (rows || '<p style="color:#5b6b7a;font-size:13px">No students yet.</p>');
+      })
+      .catch(function () {
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">Students</h3>' +
+          '<p style="color:#b3261e;font-size:13px">Could not load. Check Firestore rules admin email.</p>';
+      });
+  }
+
+  /* ---------- Sync saved items from phone storage ---------- */
+  function localData() {
+    try { return JSON.parse(localStorage.getItem("ilm-student-data-v1") || "{}"); }
+    catch (e) { return {}; }
+  }
+  function trueKeys(obj) {
+    return Object.keys(obj || {}).filter(function (k) { return obj[k]; });
+  }
+  function sync() {
+    if (!user || !db) return;
+    var d = localData();
+    var payload = {
+      name: user.displayName || "", email: user.email || "", photo: user.photoURL || "",
+      savedJobs: trueKeys(d.savedJobs), applied: trueKeys(d.applied),
+      registered: trueKeys(d.registered), notified: trueKeys(d.notified),
+      savedCount: trueKeys(d.savedJobs).length + trueKeys(d.registered).length,
+      appliedCount: trueKeys(d.applied).length
+    };
+    var snap = JSON.stringify(payload);
+    var ref = db.collection("students").doc(user.uid);
+    var FV = firebase.firestore.FieldValue;
+    ref.get().then(function (doc) {
+      var write = Object.assign({}, payload, { lastActive: FV.serverTimestamp() });
+      if (!doc.exists) write.joinedAt = FV.serverTimestamp();
+      if (snap === lastSnap && doc.exists) {
+        return ref.set({ lastActive: FV.serverTimestamp() }, { merge: true });
+      }
+      lastSnap = snap;
+      return ref.set(write, { merge: true });
+    }).catch(function () { /* offline etc: stay silent, retry next sync */ });
+  }
+  function logEnquiry(kind) {
+    if (!user || !db) return;
+    db.collection("enquiries").add({
+      uid: user.uid, name: user.displayName || "", email: user.email || "",
+      kind: kind, at: firebase.firestore.FieldValue.serverTimestamp()
+    }).catch(function () {});
+  }
+
+  /* ---------- Sign in ---------- */
+  function signIn() {
+    if (!auth) return;
+    var provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(function (err) {
+      if (err && (err.code === "auth/popup-blocked" ||
+                  err.code === "auth/operation-not-supported-in-this-environment")) {
+        auth.signInWithRedirect(provider);
+      }
+    });
+  }
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+  function init() {
+    render();
+    if (!configured) return;
+    var base = "https://www.gstatic.com/firebasejs/10.12.2/";
+    loadScript(base + "firebase-app-compat.js")
+      .then(function () { return loadScript(base + "firebase-auth-compat.js"); })
+      .then(function () { return loadScript(base + "firebase-firestore-compat.js"); })
+      .then(function () {
+        firebase.initializeApp(cfg);
+        auth = firebase.auth();
+        db = firebase.firestore();
+        auth.getRedirectResult().catch(function () {});
+        auth.onAuthStateChanged(function (u) {
+          user = u;
+          render();
+          if (u) {
+            sync();
+            clearInterval(syncTimer);
+            syncTimer = setInterval(sync, 30000);
+          } else {
+            clearInterval(syncTimer);
+          }
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) sync();
+        });
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest ? e.target.closest('a[href*="wa.me/918590409367"]') : null;
+          if (a) logEnquiry("whatsapp");
+          setTimeout(sync, 800);
+        }, true);
+      })
+      .catch(function () { /* CDN blocked/offline: app keeps working */ });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else { init(); }
+})();

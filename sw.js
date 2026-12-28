@@ -1,6 +1,6 @@
 /* Academia service worker — offline app shell, always-fresh data */
-const CACHE = "academia-v46";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg"];
+const CACHE = "academia-v47";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg", "./auth-config.js", "./auth.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
