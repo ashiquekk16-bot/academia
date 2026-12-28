@@ -1274,7 +1274,13 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 .feed-switch button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px 8px;font:inherit;font-weight:800;font-size:15px;color:#4a6076;cursor:pointer;transition:background .25s,color .25s,transform .15s;min-height:46px}
 .feed-switch button.on{background:linear-gradient(120deg,#162A43,#14607A);color:#fff;box-shadow:0 4px 12px rgba(22,42,67,.25)}
 .feed-switch button:active{transform:scale(.97)}
-.feed-hint{text-align:center;color:#7a8b9c;font-size:12px;margin:-8px 0 14px}
+
+/* Header fix 2026-12-28: no squeezed subtitle column */
+.head-row{flex-wrap:wrap;align-items:center;gap:10px 14px}
+.head-row .page-head{flex:1 1 220px;min-width:min(220px,100%)}
+.head-row .page-head p{white-space:normal}
+#view-jobs .head-row .btn{flex:0 0 auto}
+@media(max-width:560px){.head-row .page-head{flex:1 1 100%}.head-row .btn{flex:0 0 auto}}
 .stands-for{margin:22px 0 6px}
 .stands-for h2{font-size:21px;color:#162A43;margin:0 0 12px}
 .stands-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1390,7 +1396,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 
       <!-- ===== PROGRAMMES ===== -->
       <section class="view" id="view-programmes">
-        <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="false" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="programmes">📅 Events</button></div><p class="feed-hint">Swipe sideways to switch Jobs ⇄ Events</p>
+        <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="false" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="programmes">📅 Events</button></div>
         <div class="head-row compact-head">
           <div class="page-head loop-head">
             <h1>Events <span class="count-chip" id="progCountChip"></span></h1>
@@ -1406,13 +1412,13 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 
       <!-- ===== JOBS ===== -->
       <section class="view" id="view-jobs">
-        <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="false" data-feed-stream="programmes">📅 Events</button></div><p class="feed-hint">Swipe sideways to switch Jobs ⇄ Events</p>
+        <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="false" data-feed-stream="programmes">📅 Events</button></div>
         <div class="head-row">
           <div class="page-head loop-head">
             <h1>Jobs</h1>
             <p id="jobsCountLine">Teaching · Administration · Online Arabic</p>
           </div>
-          <button class="btn ghost" data-post-job>+ Post a job</button><button class="btn primary" data-job-fresher-quick>Fresher jobs</button>
+          <button class="btn primary" data-job-fresher-quick>Fresher jobs</button>
         </div>
         <div id="jobDeckWrap"></div>
         <div class="cv-card">
@@ -3032,7 +3038,7 @@ function renderJobHubs(){
 function renderJobs(){
   var jv=$("#view-jobs"); if(jv) jv.classList.toggle("deck-mode", state.jobView==="deck");
   renderDeck();
-  var jc=$("#jobsCountLine"); if(jc) jc.textContent = openJobs().length+" verified jobs • Kerala + online • 500+ portal access";
+  var jc=$("#jobsCountLine"); if(jc) jc.textContent = openJobs().length+" verified · Kerala + online";
   syncJobControls();
   renderJobChips();
   renderJobHubs();
@@ -3208,23 +3214,10 @@ function openCreate(type){
       '<button class="req-send" type="submit">💬 Send to Academia for approval</button>'+
       '<p class="req-note">Opens WhatsApp. We verify and publish it for students — no fake listings.</p></form>';
   }
-  if(type === "job"){
-    form = '<form data-form="job-post">'+
-      '<div class="field"><label>Job title</label><input name="title" required placeholder="e.g. Arabic Teacher"></div>'+
-      '<div class="field-row"><div class="field"><label>Institution / company</label><input name="org" required placeholder="School / company name"></div>'+
-      '<div class="field"><label>Place</label><input name="place" required placeholder="e.g. Kozhikode / Online"></div></div>'+
-      '<div class="field-row"><div class="field"><label>Qualification</label><input name="qual" placeholder="e.g. BA Arabic, freshers ok"></div>'+
-      '<div class="field"><label>Last date</label><input name="lastdate" placeholder="e.g. 20 Jan 2027"></div></div>'+
-      '<div class="field"><label>How to apply</label><input name="apply" required placeholder="Email / WhatsApp / official link"></div>'+
-      '<div class="field"><label>Details (optional)</label><textarea name="desc" placeholder="Salary, timing, experience…"></textarea></div>'+
-      '<button class="req-send" type="submit">💬 Send to Academia for approval</button>'+
-      '<p class="req-note">Opens WhatsApp. We verify and publish it for students — never pay for a job.</p></form>';
-  }
   openModal(modalHead("Create", "Your post.") +
-    '<div class="modal-body"><div class="type-pick" style="grid-template-columns:1fr 1fr 1fr">'+
+    '<div class="modal-body"><div class="type-pick" style="grid-template-columns:1fr 1fr">'+
       '<button data-create-type="post" class="'+(type==="post"?"active":"")+'">'+icon("image")+"Post</button>"+
       '<button data-create-type="programme" class="'+(type==="programme"?"active":"")+'">'+icon("calendar")+"Programme</button>"+
-      '<button data-create-type="job" class="'+(type==="job"?"active":"")+'">'+icon("briefcase")+"Job</button>"+
     "</div>"+form+"</div>");
 }
 function openProgDetail(p){
@@ -3678,7 +3671,6 @@ document.addEventListener("click", function(e){
   if(hit("[data-notify]")){ go("alerts"); return; }
   if(hit("[data-create]")){ closeModal(); openCreate("post"); return; }
   if(hit("[data-post-programme]")){ openCreate("programme"); return; }
-  if(hit("[data-post-job]")){ openCreate("job"); return; }
   if(hit("[data-mark-all-read]")){ notifications.forEach(function(n){ n.unread=false; }); renderNotifs(); renderNav(); toast("All caught up ✓"); return; }
   if(hit("[data-create-type]")){ openCreate(el.getAttribute("data-create-type")); return; }
   if(hit("[data-close]")){ closeModal(); return; }
