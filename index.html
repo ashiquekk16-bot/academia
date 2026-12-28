@@ -419,7 +419,7 @@ a{color:var(--accent)}
 .job-side{flex-wrap:wrap}
 @media (max-width:860px){
   .job-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .job-facts{grid-template-columns:1fr}
+  .job-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .job-side .btn{flex:1}
   .job-icon-row{width:100%;justify-content:flex-start}
   .story{width:64px}
@@ -1132,7 +1132,7 @@ body{background:var(--bg)}
 .hero-count svg{width:15px;height:15px;flex:0 0 auto}
 .hero-actions button svg{width:20px;height:20px}
 .chip svg{width:15px;height:15px;flex:0 0 auto}
-.poster-card{position:relative;border-radius:28px;overflow:hidden;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;background:#162A43;box-shadow:0 20px 44px rgba(2,20,50,.20);isolation:isolate}
+.poster-card{position:relative;border-radius:28px;overflow:hidden;height:360px;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;background:#162A43;box-shadow:0 20px 44px rgba(2,20,50,.20);isolation:isolate}
 .poster-card .card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .poster-card .photo-scrim{background:linear-gradient(180deg,rgba(8,18,36,.28),transparent 32%,transparent 48%,rgba(8,18,36,.72) 78%,rgba(8,18,36,.92));z-index:1}
 .poster-top{position:absolute;top:16px;left:16px;right:16px;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -1141,20 +1141,20 @@ body{background:var(--bg)}
 .poster-save svg{width:20px;height:20px}
 .poster-save.on{background:#9CC63B;color:#162A43}
 .poster-save:active{transform:scale(.93)}
-.poster-body{position:relative;z-index:2;padding:20px 20px 18px;color:#fff}
-.poster-org{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}
-.poster-date{display:flex;align-items:center;gap:7px;color:#B7E26B;font-weight:800;font-size:14.5px;margin:0 0 7px}
+.poster-body{position:relative;z-index:2;padding:16px 18px 14px;color:#fff}
+.poster-org{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:7px}
+.poster-date{display:flex;align-items:center;gap:7px;color:#B7E26B;font-weight:800;font-size:14px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .poster-date svg{width:17px;height:17px;flex:0 0 17px}
-.poster-body h3{margin:0 0 6px;font-size:26px;line-height:1.16;letter-spacing:-.02em;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.poster-body h3{margin:0 0 4px;font-size:23px;line-height:1.18;letter-spacing:-.02em;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .poster-place{margin:0;color:rgba(255,255,255,.88);font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.poster-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.28)}
+.poster-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.28)}
 .poster-remind{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:8px 2px;min-height:44px;-webkit-tap-highlight-color:transparent}
 .poster-remind svg{width:20px;height:20px}
 .poster-remind.on{color:#B7E26B}
 .poster-view{border:0;background:#fff;color:#162A43;font:inherit;font-weight:900;font-size:15.5px;padding:12px 26px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 10px 24px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
 .poster-view:active{transform:scale(.96)}
 .job-list{gap:18px}
-@media(max-width:374px){.poster-card{min-height:400px}.poster-body h3{font-size:23px}.hero-card .card-photo{height:272px}.mag-card{min-height:172px}}
+@media(max-width:374px){.poster-card{height:340px;min-height:340px}.poster-body h3{font-size:21px}.hero-card .card-photo{height:272px}.mag-card{min-height:172px}}
 .count-badge{display:inline-flex;background:#fff1f0;color:#d92d20;font-weight:800;font-size:12px;padding:4px 9px;border-radius:999px;margin-left:7px;vertical-align:2px}
 @media(prefers-reduced-motion:reduce){.hero-dots span{transition:none}}
 
@@ -2355,30 +2355,6 @@ function feedItems(){
   return items;
 }
 var feedCats = ["All","Arabic & Islamic Studies","Closing soon","Jobs","Programmes","Fresher"];
-function feedCard(item){
-  var saved = item.type === "job" ? state.savedJobs[item.refId] : state.registered[item.refId];
-  var notified = state.notified[item.refId];
-  var media = '<div class="post-media" style="background:'+PROG_GRADS[item.grad % PROG_GRADS.length]+'">'+photoImg(item)+
-    '<span class="media-tag">'+esc(item.tags[0])+" • "+esc(item.place)+"</span></div>";
-  return '<article class="post alert-post">'+
-    '<div class="post-head">'+orgAvatar(item, item.grad)+
-      '<div class="who"><b>'+esc(item.org)+'</b><span>'+esc(item.place)+"</span></div>"+
-      '<span class="tag '+(item.type === "job" ? "rose" : "green")+'">'+(item.type === "job" ? "Job alert" : "Programme")+"</span>"+
-    "</div>"+media+
-    '<div class="post-body">'+
-      '<h3 class="feed-title">'+esc(item.title)+"</h3>"+
-      '<p class="deadline-line">'+icon("clock")+esc(item.deadline)+"</p>"+
-      '<p class="caption">'+esc(item.desc)+"</p>"+
-      '<div class="job-tags">'+item.tags.map(function(t){ return '<span class="tag blue">'+esc(t)+"</span>"; }).join("")+"</div>"+
-      '<div class="feed-actions">'+
-        '<a class="btn primary" href="'+item.url+'" target="_blank" rel="noopener">'+esc(item.cta)+" "+icon("external")+"</a>"+
-        '<button class="btn ghost" data-open-'+item.type+'="'+item.refId+'">Details</button>'+
-        '<button class="icon-btn'+(saved?" is-on":"")+'" data-save-feed="'+item.id+'" aria-label="Save alert" title="Save">'+icon("bookmark")+"</button>"+
-        '<button class="icon-btn'+(notified?" is-on":"")+'" data-notify-feed="'+item.id+'" aria-label="Remind me" title="Remind me">'+icon("bell")+"</button>"+
-        '<button class="icon-btn" data-share-feed="'+item.id+'" aria-label="Share alert" title="Share">'+icon("share")+"</button>"+
-      "</div>"+
-    "</div></article>";
-}
 function userPostCard(p){
   return '<article class="post alert-post"><div class="post-head">'+avatar("You",0)+
     '<div class="who"><b>You</b><span>Kerala • Your post</span></div><span class="tag green">'+esc(p.subject)+'</span></div>'+
