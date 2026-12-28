@@ -1268,6 +1268,24 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 .post-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .post-row .btn{flex:1;min-height:48px}
 .markall-row{display:flex;justify-content:flex-end;margin:0 2px 10px}
+
+/* Feed switch (Jobs ⇄ Events) + stands-for (2026-12-28) */
+.feed-switch{display:flex;gap:4px;background:#e8eff2;border:1px solid #d7e3e8;border-radius:999px;padding:4px;margin:2px 0 16px;position:sticky;top:74px;z-index:30;box-shadow:0 6px 18px rgba(22,42,67,.10)}
+.feed-switch button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px 8px;font:inherit;font-weight:800;font-size:15px;color:#4a6076;cursor:pointer;transition:background .25s,color .25s,transform .15s;min-height:46px}
+.feed-switch button.on{background:linear-gradient(120deg,#162A43,#14607A);color:#fff;box-shadow:0 4px 12px rgba(22,42,67,.25)}
+.feed-switch button:active{transform:scale(.97)}
+.feed-hint{text-align:center;color:#7a8b9c;font-size:12px;margin:-8px 0 14px}
+.stands-for{margin:22px 0 6px}
+.stands-for h2{font-size:21px;color:#162A43;margin:0 0 12px}
+.stands-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stand-card{background:#fff;border:1px solid #e2ebef;border-radius:16px;padding:14px}
+.stand-card b{color:#14607A;display:block;font-size:14px;margin-bottom:4px}
+.stand-card span{color:#41576d;font-size:13.5px;line-height:1.45}
+.live-feed-head{display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.live-feed-head h2{font-size:21px;color:#162A43;margin:0}
+.live-feed-head p{margin:0;color:#7a8b9c;font-size:13px;flex:1}
+.live-feed-head button{border:0;background:#9CC63B;color:#162A43;font:inherit;font-weight:800;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:42px}
+@media (prefers-reduced-motion:reduce){.feed-switch button{transition:none}}
 </style>
 </head>
 <body>
@@ -1315,8 +1333,18 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
                 <button type="button" class="acad-offer" data-diss-open data-diss-stage="Slides / poster"><span class="ic" aria-hidden="true">🎤</span><div><b>Present Your Research</b><ul><li>Slides &amp; poster from your work</li><li>Viva questions, practised</li></ul><span class="offer-cta">Start enquiry →</span></div></button>
                 <button type="button" class="acad-offer" data-cv-req><span class="ic" aria-hidden="true">💼</span><div><b>Career Documents</b><ul><li>ATS CV, made manually</li><li>Cover letter &amp; LinkedIn</li></ul><span class="offer-cta">Request CV →</span></div></button>
               </div>
-              <div class="acad-cta-row"><button type="button" class="acad-cta" data-diss-open>📚 Dissertation help</button><button type="button" class="acad-cta" data-cv-req>💼 ATS CV</button></div>
+              <div class="acad-cta-row"><button type="button" class="acad-cta" data-nav="feed">📰 Open Feed — Events &amp; Jobs</button><button type="button" class="acad-cta" data-cv-req>💼 Request ATS CV</button></div>
               <p class="acad-trust">Honest guidance. We guide <b>your</b> work — never write it for you. No guaranteed marks, just clear support.</p>
+            </section>
+
+                        <section class="stands-for" aria-label="What Academia stands for">
+              <h2>What Academia stands for</h2>
+              <div class="stands-grid">
+                <div class="stand-card"><b>🎯 Purpose</b><span>Research made clear &amp; manageable.</span></div>
+                <div class="stand-card"><b>🎓 Audience</b><span>UG students, fresh graduates, job seekers.</span></div>
+                <div class="stand-card"><b>🤝 Promise</b><span>Personal guidance at every stage.</span></div>
+                <div class="stand-card"><b>💬 Personality</b><span>Knowledgeable, approachable, honest.</span></div>
+              </div>
             </section>
 
             <div id="todayHome"></div>
@@ -1327,7 +1355,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
             </button>
             <div class="compact-links">
               <button data-arabic-jobs>Arabic &amp; Islamic jobs</button>
-              <button data-nav="programmes">Arabic programmes</button>
+              <button data-nav="feed">Events &amp; jobs feed</button>
               <button data-cv-open>Upload CV</button>
             </div>
           </div>
@@ -1362,9 +1390,10 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 
       <!-- ===== PROGRAMMES ===== -->
       <section class="view" id="view-programmes">
+        <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="false" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="programmes">📅 Events</button></div><p class="feed-hint">Swipe sideways to switch Jobs ⇄ Events</p>
         <div class="head-row compact-head">
           <div class="page-head loop-head">
-            <h1>Programmes <span class="count-chip" id="progCountChip"></span></h1>
+            <h1>Events <span class="count-chip" id="progCountChip"></span></h1>
           </div>
           <button class="btn primary post-pill" data-post-programme></button>
         </div>
@@ -1377,6 +1406,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 
       <!-- ===== JOBS ===== -->
       <section class="view" id="view-jobs">
+        <div class="feed-switch" role="tablist" aria-label="Feed stream"><button type="button" role="tab" aria-selected="true" class="on" data-feed-stream="jobs">💼 Jobs</button><button type="button" role="tab" aria-selected="false" data-feed-stream="programmes">📅 Events</button></div><p class="feed-hint">Swipe sideways to switch Jobs ⇄ Events</p>
         <div class="head-row">
           <div class="page-head loop-head">
             <h1>Jobs</h1>
@@ -2013,7 +2043,7 @@ function refreshAlerts(){
 }
 
 var state = {
-  view:"home", feedFilter:"All", searchFilter:"All", progFilter:"All", districtFilter:"All districts",
+  view:"home", feedStream:"jobs", feedFilter:"All", searchFilter:"All", progFilter:"All", districtFilter:"All districts",
   jobQuery:"", jobCategory:"All categories", jobDistrict:"All districts", jobQualification:"All qualifications",
   jobFresher:false, jobSort:"date-asc", jobQuick:"All jobs", jobLocation:"All",
   notified:{}, savedJobs:{}, applied:{}, registered:{}, savedFeed:{}, skippedJobs:{}, jobView:"deck", profileTab:"posts", cvProfile:null, cvDraft:null, myCV:null, myCVVersions:[], myCVActiveId:""
@@ -2075,23 +2105,23 @@ function toast(msg){
 /* ================= navigation ================= */
 var NAV = [
   {id:"home", label:"Home", icon:"home"},
-  {id:"programmes", label:"Programmes", icon:"calendar", dot:"12 live"},
-  {id:"jobs", label:"Jobs", icon:"briefcase", dot:"500+ access"},
+  {id:"feed", label:"Feed", icon:"compass"},
   {id:"search", label:"Search", icon:"search"},
   {id:"alerts", label:"Alerts", icon:"bell"},
   {id:"profile", label:"Profile", icon:"user"}
 ];
+function navActive(id){ return id==="feed" ? (state.view==="jobs"||state.view==="programmes") : state.view===id; }
 function renderNav(){
   var unread = notifications.filter(function(n){return n.unread;}).length;
   $("#sideNav").innerHTML =
     NAV.map(function(n){
       var badge = n.id==="alerts" && unread ? '<span class="dot">'+unread+'</span>' : (n.dot?'<span class="dot">'+esc(n.dot)+'</span>':"");
-      return '<button data-nav="'+n.id+'" class="'+(state.view===n.id?"active":"")+'">'+icon(n.icon)+esc(n.label)+badge+"</button>";
+      return '<button data-nav="'+n.id+'" class="'+(navActive(n.id)?"active":"")+'">'+icon(n.icon)+esc(n.label)+badge+"</button>";
     }).join("");
-  var mobile = NAV.slice(0,5); /* Home · Programmes · Jobs · Search · Alerts; Profile/You top-right only, no add button */
+  var mobile = NAV.slice(0,4); /* Home · Feed · Search · Alerts; Profile/You top-right only, no add button */
   $("#bottomNav").innerHTML = mobile.map(function(n){
     var badge = n.id==="alerts" && unread ? '<span class="nav-badge">'+unread+'</span>' : "";
-    return '<button data-nav="'+n.id+'" aria-label="'+esc(n.label)+'" title="'+esc(n.label)+'"'+(state.view===n.id?' aria-current="page"':"")+' class="'+(state.view===n.id?"active":"")+'">'+icon(n.icon)+'<span class="nav-label">'+esc(n.label)+"</span>"+badge+"</button>";
+    return '<button data-nav="'+n.id+'" aria-label="'+esc(n.label)+'" title="'+esc(n.label)+'"'+(navActive(n.id)?' aria-current="page"':"")+' class="'+(navActive(n.id)?"active":"")+'">'+icon(n.icon)+'<span class="nav-label">'+esc(n.label)+"</span>"+badge+"</button>";
   }).join("");
   $$("[data-create]").forEach(function(b){
     if(b.classList.contains("create-btn")) b.innerHTML = icon("plus") + "Create";
@@ -2104,6 +2134,8 @@ function renderNav(){
 var VIEW_ORDER = ["home","programmes","jobs","search","alerts","profile"];
 function go(view, fromBack){
   if(view === "explore") view = "search"; /* Explore removed 28 Dec 2026 — old links land on Search */
+  if(view === "feed") view = state.feedStream || "jobs"; /* Feed tab = Jobs/Events stream last opened */
+  if(view === "jobs" || view === "programmes") state.feedStream = view;
   var prevIdx = VIEW_ORDER.indexOf(state.view), nextIdx = VIEW_ORDER.indexOf(view);
   if(!fromBack && view !== state.view){
     try{ history.pushState({ilmView:view}, ""); }catch(e){}
@@ -2130,6 +2162,23 @@ window.addEventListener("popstate", function(){
   if(drawer && drawer.classList.contains("on")){ closeDrawer(); try{ history.pushState({ilmView:state.view}, ""); }catch(e){} return; }
   if(state.view !== "home"){ go("home", true); }
 });
+/* Feed: swipe sideways on Jobs/Events to switch stream (top switch does the same).
+   Skips deck cards, chip rails and inputs so their own gestures keep working. */
+(function(){
+  var sx=0, sy=0, tracking=false;
+  document.addEventListener("touchstart", function(e){
+    if(state.view!=="jobs" && state.view!=="programmes"){ tracking=false; return; }
+    if(e.target.closest && e.target.closest("#jobDeckWrap,.chip-row,.rail-scroll,.mag-grid,input,textarea,select,.bottomnav")){ tracking=false; return; }
+    var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; tracking=true;
+  }, {passive:true});
+  document.addEventListener("touchend", function(e){
+    if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)<80 || Math.abs(dx)<Math.abs(dy)*1.6) return;
+    if(state.view==="jobs" && dx<0) go("programmes");
+    else if(state.view==="programmes" && dx>0) go("jobs");
+  }, {passive:true});
+})();
 
 /* ================= date helpers ================= */
 function daysLeft(iso){
@@ -2479,7 +2528,7 @@ function magazineHTML(){
     return da < db ? -1 : (da > db ? 1 : 0);
   }).slice(0,5);
   if(!list.length) return "";
-  return '<div class="today-sec-head"><h2>📚 Latest Programmes</h2><button data-nav="programmes">View all</button></div>'+
+  return '<div class="today-sec-head"><h2>📅 Latest Events</h2><button data-nav="programmes">View all</button></div>'+
     '<div class="mag-grid">' + list.map(function(p,i){
       var w = progWhen(p), label = w ? w.label : "";
       return '<button class="mag-card'+(i===0?" wide":"")+'" data-open-programme="'+p.id+'">'+photoImg(p)+
@@ -2565,6 +2614,7 @@ function savedHTML(){
 function renderToday(){ renderDash();
   var box = $("#todayHome"); if(!box) return;
   box.innerHTML =
+    '<div class="live-feed-head"><h2>Live Feed</h2><p>Latest events &amp; jobs</p><button data-nav="feed">Open Feed →</button></div>' +
     '<div class="today-sec">' + magazineHTML() + '</div>' +
     '<div class="today-sec">' + latestJobsHTML() + '</div>' +
     '<div class="today-sec">' + forYouHTML() + '</div>' +
@@ -3623,6 +3673,7 @@ document.addEventListener("click", function(e){
     setTimeout(function(){ renderJobs(); if(state.view === "profile") renderProfile(); }, 50);
     return;
   }
+  if(hit("[data-feed-stream]")){ go(el.getAttribute("data-feed-stream")); return; }
   if(hit("[data-nav]")){ closeDrawer(); closeModal(); go(el.getAttribute("data-nav")); return; }
   if(hit("[data-notify]")){ go("alerts"); return; }
   if(hit("[data-create]")){ closeModal(); openCreate("post"); return; }
