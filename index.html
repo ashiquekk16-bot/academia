@@ -675,8 +675,6 @@ a.cv-option{display:block;text-decoration:none;color:inherit}
 .ats-cta:active{transform:scale(.98)}
 button.ats-cta{width:100%;border:0;cursor:pointer;font-family:inherit}
 .acad-offer{width:100%;text-align:left;border:0;cursor:pointer;font-family:inherit}
-.acad-cta-row{display:flex;gap:10px;flex-wrap:wrap;position:relative}
-.acad-cta-row .acad-cta{flex:1 1 150px}
 button.acad-cta{border:0;cursor:pointer;font-family:inherit}
 .req-form .field{margin:0 0 14px}
 .req-form label{display:block;font-weight:800;font-size:13px;margin:0 0 7px;color:#162A43}
@@ -1221,8 +1219,6 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
  .acad-offer .ic{flex:0 0 auto;margin-bottom:0}.acad-about h2{font-size:23px}}
 
 /* ===== Dashboard 4-8 (28 Dec 2026) ===== */
-.live-counts{display:inline-flex;gap:6px;align-items:center;margin:12px 0 0;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:700;position:relative}
-.live-counts .dot{width:8px;height:8px;border-radius:50%;background:#9CC63B}
 .acad-offer ul{margin:7px 0 0;padding:0;list-style:none}
 .acad-offer li{font-size:12px;line-height:1.5;color:#3c5268;padding-left:15px;position:relative}
 .acad-offer li:before{content:"\2713";position:absolute;left:0;color:#2FAE8F;font-weight:800}
@@ -1328,13 +1324,12 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
             <div id="todayDash"></div>
             <section class="acad-about" aria-label="About Academia">
               <p class="acad-eyebrow">Academia · Dissertation &amp; Research Support</p>
-              <p class="acad-sub">Research made clear — personal guidance for students & graduates.</p><span class="live-counts" id="liveCounts"><span class="dot"></span>Live programmes &amp; jobs</span>
+              <p class="acad-sub">Research made clear — personal guidance for students & graduates.</p>
               <div class="acad-offers">
                 <button type="button" class="acad-offer" data-diss-open><span class="ic" aria-hidden="true">📚</span><div><b>Dissertation &amp; Research</b><ul><li>Topic &amp; proposal, clear plan</li><li>Chapter guidance, step by step</li></ul><span class="offer-cta">Start enquiry →</span></div></button>
                 <button type="button" class="acad-offer" data-diss-open data-diss-stage="Slides / poster"><span class="ic" aria-hidden="true">🎤</span><div><b>Present Your Research</b><ul><li>Slides &amp; poster from your work</li><li>Viva questions, practised</li></ul><span class="offer-cta">Start enquiry →</span></div></button>
                 <button type="button" class="acad-offer" data-cv-req><span class="ic" aria-hidden="true">💼</span><div><b>Career Documents</b><ul><li>ATS CV, made manually</li><li>Cover letter &amp; LinkedIn</li></ul><span class="offer-cta">Request CV →</span></div></button>
               </div>
-              <div class="acad-cta-row"><button type="button" class="acad-cta" data-nav="feed">📰 Open Feed — Events &amp; Jobs</button><button type="button" class="acad-cta" data-cv-req>💼 Request ATS CV</button></div>
               <p class="acad-trust">Honest guidance. We guide <b>your</b> work — never write it for you. No guaranteed marks, just clear support.</p>
             </section>
 
@@ -2560,8 +2555,6 @@ function renderDash(){
     var days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     dateEl.textContent = days[now.getDay()] + " " + now.getDate() + " " + MONTHS_SHORT[now.getMonth()] + " · Programmes & jobs";
   }
-  var lc = $("#liveCounts");
-  if(lc) lc.innerHTML = '<span class="dot"></span>' + programmes.length + ' programmes · ' + openJobs().length + ' jobs · updated ' + esc(dataDateLabel().replace(/ \d{4}$/,""));
   box.innerHTML =
     '<div class="dash-tiles">' +
       '<button class="dash-tile blue" data-nav="jobs"><b>' + openJobs().length + '</b><span>Jobs</span></button>' +
