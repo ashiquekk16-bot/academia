@@ -1128,65 +1128,34 @@ body{background:var(--bg)}
 .progress-cell span{font-size:12.5px;color:#5b6b7f;font-weight:600}
 .compact-links{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 4px}
 .compact-links button{border:1px solid #d7e3f2;background:#fff;border-radius:999px;padding:10px 15px;font-weight:700;font-size:13.5px;cursor:pointer;color:#0b2a4a}
-/* Jobs deck */
-#view-jobs.deck-mode .cv-card,#view-jobs.deck-mode .cv-results,#view-jobs.deck-mode .pathway-card,
-#view-jobs.deck-mode .data-bar,#view-jobs.deck-mode .quick-chip-row,#view-jobs.deck-mode .location-row,
-#view-jobs.deck-mode .job-search,#view-jobs.deck-mode .job-filters,#view-jobs.deck-mode .job-summary,
-#view-jobs.deck-mode .job-list,#view-jobs.deck-mode .hubs{display:none!important}
-#jobDeckWrap{display:none}
-#view-jobs.deck-mode #jobDeckWrap{display:block}
-.deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
-.deck-filters{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}
-.deck-filters::-webkit-scrollbar{display:none}
-.view-toggle{display:flex;background:#e9eff7;border-radius:999px;padding:3px;flex:0 0 auto}
-.view-toggle button{border:0;background:transparent;padding:8px 15px;border-radius:999px;font-weight:800;font-size:13.5px;cursor:pointer;color:#40536b}
-.view-toggle button.on{background:#fff;color:#14607A;box-shadow:0 3px 10px rgba(2,20,50,.14)}
-.deck-progress{font-weight:800;color:#40536b;font-size:14px;margin:4px 2px 10px;display:flex;justify-content:space-between;align-items:center}
-.deck-progress button{border:0;background:none;color:#14607A;font-weight:800;cursor:pointer;font-size:14px;padding:6px}
-.deck-progress button:disabled{color:#b7c4d4}
-.deck-stage{position:relative;height:min(610px,calc(100dvh - 292px));min-height:480px}
-.deck-card{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 22px 48px rgba(2,20,50,.18);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;will-change:transform;display:flex;flex-direction:column}
-.deck-card:active{cursor:grabbing}
-.deck-photo{position:relative;flex:1 1 auto;min-height:215px;background:#dbe9fb}
-.deck-photo .card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.deck-stamp{position:absolute;top:20px;font-weight:900;font-size:22px;letter-spacing:.06em;padding:7px 14px;border:3px solid;border-radius:12px;opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
-.deck-stamp.save{left:18px;color:#14607A;border-color:#14607A;transform:rotate(-9deg)}
-.deck-stamp.skip{right:18px;color:#ff3b30;border-color:#ff3b30;transform:rotate(9deg)}
-.deck-match{position:absolute;right:16px;bottom:14px;background:#14607A;color:#fff;font-weight:900;padding:7px 12px;border-radius:999px;font-size:14px}
-.deck-body{padding:16px 19px 17px;flex:0 0 auto}
-.deck-org{display:flex;align-items:center;gap:9px;font-weight:700;color:#33475f;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.deck-body h3{margin:9px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.deck-meta{color:#5b6b7f;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 14px}
-.deck-meta span{display:inline-flex;align-items:center;gap:6px;min-width:0}
-.deck-meta svg{width:17px;height:17px;flex:0 0 17px;color:#8496ab}
-.deck-in-btn svg{width:19px;height:19px;flex:0 0 auto}
+/* Feed poster cards (Sinan 2026-12-28: full-image scrolling cards, no swipe deck) */
 .hero-count svg{width:15px;height:15px;flex:0 0 auto}
 .hero-actions button svg{width:20px;height:20px}
 .chip svg{width:15px;height:15px;flex:0 0 auto}
-.deck-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-/* Small controls INSIDE the card (Sinan 28 Dec: not big, not below the poster) */
-.deck-in-actions{display:flex;align-items:center;gap:10px;margin-top:15px}
-.deck-in-btn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;font-size:16px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
-.deck-in-btn:active{transform:scale(.92)}
-.deck-in-btn.skip{background:#f1f5fa;color:#ff3b30;font-weight:800}
-.deck-in-btn.save{background:#14607A;color:#fff;box-shadow:0 8px 18px rgba(20,96,122,.32)}
-.deck-in-btn.apply{flex:1 1 auto;width:auto;height:42px;border-radius:999px;background:#111827;color:#fff;font-size:15px;font-weight:800;letter-spacing:.01em}
-/* One-time swipe hint: card nudges right (Save) then left (Skip), edge labels inform */
-.deck-swipe-hint{position:absolute;top:46%;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:rgba(10,20,38,.55);color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em;pointer-events:none;opacity:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.deck-swipe-hint.left{left:14px}
-.deck-swipe-hint.right{right:14px}
-.deck-card.hinting{animation:deckHintNudge 2.3s ease-in-out .35s 1}
-.deck-card.hinting .deck-swipe-hint{animation:deckHintFade 2.3s ease-in-out .35s 1}
-.deck-card.hint-static .deck-swipe-hint{opacity:.92}
-@keyframes deckHintNudge{0%,100%{transform:translateX(0) rotate(0)}28%{transform:translateX(30px) rotate(2.2deg)}52%{transform:translateX(0) rotate(0)}76%{transform:translateX(-30px) rotate(-2.2deg)}}
-@keyframes deckHintFade{0%,100%{opacity:0}18%,82%{opacity:.95}}
-@media(prefers-reduced-motion:reduce){.deck-card.hinting,.deck-card.hinting .deck-swipe-hint{animation:none}.deck-card.hinting .deck-swipe-hint{opacity:.92}}
-.deck-end{background:#fff;border-radius:30px;padding:34px 22px;text-align:center;box-shadow:0 18px 40px rgba(2,20,50,.12)}
-.deck-end h3{margin:0 0 8px;font-size:24px}
-.deck-end p{color:#5b6b7f;margin:0 0 18px}
-.deck-end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.poster-card{position:relative;border-radius:28px;overflow:hidden;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;background:#162A43;box-shadow:0 20px 44px rgba(2,20,50,.20);isolation:isolate}
+.poster-card .card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.poster-card .photo-scrim{background:linear-gradient(180deg,rgba(8,18,36,.28),transparent 32%,transparent 48%,rgba(8,18,36,.72) 78%,rgba(8,18,36,.92));z-index:1}
+.poster-top{position:absolute;top:16px;left:16px;right:16px;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.poster-chip{background:rgba(10,22,42,.62);color:#fff;font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:8px 13px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster-save{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(10,22,42,.62);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+.poster-save svg{width:20px;height:20px}
+.poster-save.on{background:#9CC63B;color:#162A43}
+.poster-save:active{transform:scale(.93)}
+.poster-body{position:relative;z-index:2;padding:20px 20px 18px;color:#fff}
+.poster-org{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}
+.poster-date{display:flex;align-items:center;gap:7px;color:#B7E26B;font-weight:800;font-size:14.5px;margin:0 0 7px}
+.poster-date svg{width:17px;height:17px;flex:0 0 17px}
+.poster-body h3{margin:0 0 6px;font-size:26px;line-height:1.16;letter-spacing:-.02em;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.poster-place{margin:0;color:rgba(255,255,255,.88);font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.28)}
+.poster-remind{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:8px 2px;min-height:44px;-webkit-tap-highlight-color:transparent}
+.poster-remind svg{width:20px;height:20px}
+.poster-remind.on{color:#B7E26B}
+.poster-view{border:0;background:#fff;color:#162A43;font:inherit;font-weight:900;font-size:15.5px;padding:12px 26px;border-radius:999px;cursor:pointer;min-height:46px;box-shadow:0 10px 24px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.poster-view:active{transform:scale(.96)}
+.job-list{gap:18px}
+@media(max-width:374px){.poster-card{min-height:400px}.poster-body h3{font-size:23px}.hero-card .card-photo{height:272px}.mag-card{min-height:172px}}
 .count-badge{display:inline-flex;background:#fff1f0;color:#d92d20;font-weight:800;font-size:12px;padding:4px 9px;border-radius:999px;margin-left:7px;vertical-align:2px}
-@media(max-width:374px){.deck-stage{min-height:465px}.deck-photo{min-height:195px}.hero-card .card-photo{height:272px}.mag-card{min-height:172px}}
 @media(prefers-reduced-motion:reduce){.hero-dots span{transition:none}}
 
 
@@ -1420,7 +1389,6 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           </div>
           <button class="btn primary" data-job-fresher-quick>Fresher jobs</button>
         </div>
-        <div id="jobDeckWrap"></div>
         <div class="cv-card">
           <span class="cv-icon" data-icon="book"></span>
           <div class="cv-copy"><h2>Find your best job</h2>
@@ -2052,7 +2020,7 @@ var state = {
   view:"home", feedStream:"jobs", feedFilter:"All", searchFilter:"All", progFilter:"All", districtFilter:"All districts",
   jobQuery:"", jobCategory:"All categories", jobDistrict:"All districts", jobQualification:"All qualifications",
   jobFresher:false, jobSort:"date-asc", jobQuick:"All jobs", jobLocation:"All",
-  notified:{}, savedJobs:{}, applied:{}, registered:{}, savedFeed:{}, skippedJobs:{}, jobView:"deck", profileTab:"posts", cvProfile:null, cvDraft:null, myCV:null, myCVVersions:[], myCVActiveId:""
+  notified:{}, savedJobs:{}, applied:{}, registered:{}, savedFeed:{}, skippedJobs:{}, jobView:"list", profileTab:"posts", cvProfile:null, cvDraft:null, myCV:null, myCVVersions:[], myCVActiveId:""
 };
 
 /* ===== Permanent phone storage (localStorage) =====
@@ -2169,12 +2137,12 @@ window.addEventListener("popstate", function(){
   if(state.view !== "home"){ go("home", true); }
 });
 /* Feed: swipe sideways on Jobs/Events to switch stream (top switch does the same).
-   Skips deck cards, chip rails and inputs so their own gestures keep working. */
+   Skips chip rails and inputs so their own gestures keep working. */
 (function(){
   var sx=0, sy=0, tracking=false;
   document.addEventListener("touchstart", function(e){
     if(state.view!=="jobs" && state.view!=="programmes"){ tracking=false; return; }
-    if(e.target.closest && e.target.closest("#jobDeckWrap,.chip-row,.rail-scroll,.mag-grid,input,textarea,select,.bottomnav")){ tracking=false; return; }
+    if(e.target.closest && e.target.closest(".chip-row,.rail-scroll,.mag-grid,input,textarea,select,.bottomnav")){ tracking=false; return; }
     var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; tracking=true;
   }, {passive:true});
   document.addEventListener("touchend", function(e){
@@ -2638,144 +2606,6 @@ function renderToday(){ renderDash();
   }
 }
 
-/* ================= Jobs swipe deck (2026-12-28) =================
-   Swipe right = save, left = skip (persisted), tap = detail.
-   List view keeps the full existing list + filters. */
-var deckUndo = null;
-var deckHintStarted = false;
-function deckHintSeen(){ try{ return localStorage.getItem("ilm-deck-swipe-hint-v1") === "1"; }catch(e){ return deckHintStarted; } }
-function deckHintMarkSeen(){ deckHintStarted = true; try{ localStorage.setItem("ilm-deck-swipe-hint-v1","1"); }catch(e){} }
-function deckQueue(){
-  return filteredJobs().filter(function(j){ return !state.skippedJobs[j.id] && !state.savedJobs[j.id]; });
-}
-function deckCardHTML(j){
-  var match = state.cvProfile ? matchJob(j, state.cvProfile) : null;
-  var salary = /[₹$£]/.test(j.salary) ? j.salary : "";
-  var chips = [];
-  chips.push('<span class="tag '+(j.fresher?"gold":"blue")+'">'+esc(j.fresher ? "Fresher-friendly" : j.experience)+'</span>');
-  if(j.qualification) chips.push('<span class="tag blue">'+esc(j.qualification)+'</span>');
-  if(match && match.gaps.length) chips.push('<span class="tag rose">Check eligibility</span>');
-  var showHint = !deckHintStarted && !deckHintSeen();
-  return '<article class="deck-card" id="deckCard" data-deck-job="'+j.id+'" aria-label="'+esc(j.title)+'">'+
-    '<div class="deck-photo">'+photoImg(j)+
-      '<span class="deck-stamp save">SAVE</span><span class="deck-stamp skip">SKIP</span>'+
-      (showHint ? '<span class="deck-swipe-hint left">\u2190 Skip</span><span class="deck-swipe-hint right">Save \u2192</span>' : "")+
-      (match ? '<span class="deck-match">'+match.score+'% match</span>' : "")+
-    '</div>'+
-    '<div class="deck-body">'+
-      '<div class="deck-org">'+orgAvatar(j, j.grad, "sm")+esc(j.org)+'</div>'+
-      '<h3>'+esc(j.title)+'</h3>'+
-      '<div class="deck-meta"><span>'+icon("pin")+esc(j.place)+'</span>'+
-      (salary ? '<span>'+esc(salary)+'</span>' : "")+
-      '<span>'+icon("clock")+esc(j.lastDate ? j.lastDateLabel+" · "+deadlineText(j) : "No last date stated")+'</span></div>'+
-      '<div class="deck-chips">'+chips.join("")+'</div>'+
-      '<div class="deck-in-actions">'+
-        '<button class="deck-in-btn skip" data-deck-skip aria-label="Skip job">\u2715</button>'+
-        '<a class="deck-in-btn apply" href="'+j.links[0].url+'" target="_blank" rel="noopener" data-apply-link="'+j.id+'">Apply</a>'+
-        '<button class="deck-in-btn save" data-deck-save aria-label="Save job">'+icon("bookmark")+'</button>'+
-      '</div>'+
-    '</div></article>';
-}
-function renderDeck(){
-  var wrap = $("#jobDeckWrap"); if(!wrap) return;
-  var total = filteredJobs().length;
-  var queue = deckQueue();
-  var filters = [["All jobs","All"],["Teaching","Teaching"],["Administration","Administration"],["Fresher","Fresher"]];
-  var filterHTML = '<div class="deck-top"><div class="deck-filters">' + filters.map(function(f){
-      var on = f[0]==="Fresher" ? state.jobFresher : (state.jobQuick===f[0] && !state.jobFresher);
-      return '<button class="chip'+(on?" active":"")+'" data-deck-filter="'+f[0]+'">'+f[1]+'</button>';
-    }).join("") + '</div>' +
-    '<div class="view-toggle"><button class="'+(state.jobView==="deck"?"on":"")+'" data-job-view="deck">Swipe</button>'+
-    '<button class="'+(state.jobView==="list"?"on":"")+'" data-job-view="list">List</button></div></div>';
-  if(!queue.length){
-    var skippedHere = filteredJobs().filter(function(j){ return state.skippedJobs[j.id]; }).length;
-    wrap.innerHTML = filterHTML +
-      '<div class="deck-end"><h3>'+(total ? "You've seen all "+total+" jobs" : "No jobs match")+'</h3>'+
-      '<p>'+(total ? "Saved jobs are in your profile. Skipped jobs stay hidden until you restart them." : "Try another filter.")+'</p>'+
-      '<div class="row"><button class="btn primary" data-deck-review>Review saved</button>'+
-      (skippedHere ? '<button class="btn ghost" data-deck-restart>Restart skipped ('+skippedHere+')</button>' : "")+
-      '<button class="btn ghost" data-job-view="list">List view</button></div></div>';
-    return;
-  }
-  var j = queue[0];
-  var pos = total - queue.length + 1;
-  wrap.innerHTML = filterHTML +
-    '<div class="deck-progress"><span>'+pos+' of '+total+'</span>'+
-    '<button data-deck-undo '+(deckUndo?"":"disabled")+'>Undo</button></div>'+
-    '<div class="deck-stage">'+deckCardHTML(j)+'</div>';
-  bindDeckCard(j);
-}
-function deckAct(j, action){
-  deckHintMarkSeen();
-  deckUndo = {id:j.id, action:action};
-  if(action === "save"){ state.savedJobs[j.id] = true; toast("Saved — find it in your profile"); }
-  else { state.skippedJobs[j.id] = true; }
-  ilmSave(); renderJobs(); renderFeed();
-}
-function bindDeckCard(j){
-  var card = $("#deckCard"); if(!card) return;
-  var startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var hintTimer = null;
-  function stopHint(){
-    if(hintTimer){ clearTimeout(hintTimer); hintTimer = null; }
-    card.classList.remove("hinting"); card.classList.remove("hint-static");
-    var pills = card.querySelectorAll(".deck-swipe-hint");
-    for(var i=0;i<pills.length;i++) pills[i].remove();
-    deckHintMarkSeen();
-  }
-  if(card.querySelector(".deck-swipe-hint")){
-    deckHintStarted = true;
-    if(reduced){ card.classList.add("hint-static"); }
-    else {
-      card.classList.add("hinting");
-      hintTimer = setTimeout(stopHint, 2850);
-    }
-  }
-  card.addEventListener("pointerdown", function(e){
-    stopHint();
-    if(e.target.closest("button,a")) return;
-    dragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
-    try{ card.setPointerCapture(e.pointerId); }catch(err){}
-    card.style.transition = "none";
-  });
-  card.addEventListener("pointermove", function(e){
-    if(!dragging) return;
-    dx = e.clientX - startX;
-    var dy = e.clientY - startY;
-    if(Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) moved = true;
-    if(!moved) return;
-    if(e.cancelable) e.preventDefault();
-    var rot = reduced ? 0 : dx / 18;
-    card.style.transform = "translateX("+dx+"px) rotate("+rot+"deg)";
-    var save = card.querySelector(".deck-stamp.save"), skip = card.querySelector(".deck-stamp.skip");
-    if(save) save.style.opacity = Math.max(0, Math.min(1, dx / 90));
-    if(skip) skip.style.opacity = Math.max(0, Math.min(1, -dx / 90));
-  });
-  function finish(){
-    if(!dragging) return;
-    dragging = false;
-    if(moved && Math.abs(dx) > 90){
-      var dir = dx > 0 ? 1 : -1;
-      card.style.transition = reduced ? "none" : "transform .28s ease, opacity .28s ease";
-      card.style.transform = "translateX("+(dir*420)+"px) rotate("+(reduced?0:dir*14)+"deg)";
-      card.style.opacity = "0";
-      if(navigator.vibrate) navigator.vibrate(12);
-      setTimeout(function(){ deckAct(j, dir > 0 ? "save" : "skip"); }, reduced ? 0 : 240);
-    } else {
-      card.style.transition = reduced ? "none" : "transform .32s cubic-bezier(.2,1.4,.4,1)";
-      card.style.transform = "";
-      var save = card.querySelector(".deck-stamp.save"), skip = card.querySelector(".deck-stamp.skip");
-      if(save) save.style.opacity = 0;
-      if(skip) skip.style.opacity = 0;
-      if(!moved) openJobDetail(j);
-    }
-    dx = 0;
-  }
-  card.addEventListener("pointerup", finish);
-  card.addEventListener("pointercancel", finish);
-}
-
 function renderFeed(){ renderToday(); }
 function renderRail(){
   var urgent = openJobs().slice().sort(byLastDate).slice(0,5);
@@ -2873,25 +2703,19 @@ function progCard(p){
   var notified = state.notified[p.id];
   var saved = state.registered[p.id];
   var v = progVisual(p);
-  return '<article class="prog-card">'+
-    '<button class="prog-media" data-open-programme="'+p.id+'" aria-label="Open '+esc(p.title)+'">'+
-      '<span class="prog-visual" style="background:'+PROG_GRADS[v.grad]+';--px:'+v.px+';--py:'+v.py+'">'+photoImg(p)+
-        '<span class="prog-top"><span class="date-badge"><b>'+esc(p.dateD)+"</b><span>"+esc(p.dateM)+"</span></span>"+
-        '<span class="kind-badge tag '+p.tagClass+'">'+esc(p.kind)+"</span></span>"+
-        '<span class="prog-motif">'+icon(v.icon)+"</span></span></button>"+
-    '<div class="prog-body">'+
-      '<div class="prog-org-row">'+orgAvatar(p,v.grad,"sm")+'<span>'+esc(p.org)+"</span></div>"+
-      '<button class="prog-title-btn" data-open-programme="'+p.id+'"><h3>'+esc(p.title)+"</h3></button>"+
-      '<div class="prog-one-meta">'+icon("pin")+esc(shortPlace(p))+" • "+esc(p.dateD+" "+p.dateM)+"</div>"+
-      '<div class="prog-foot">'+
-        (p.live
-          ? '<a class="btn primary" href="'+p.url+'" target="_blank" rel="noopener">Register '+icon("external")+"</a>"
-          : '<button class="btn '+(saved?"done":"primary")+'" data-register-own="'+p.id+'">'+(saved?icon("check")+"Registered":"Register")+"</button>")+
-        '<button class="notify-btn'+(notified?" on":"")+'" data-notify-prog="'+p.id+'" aria-label="Notify me about '+esc(p.title)+'" title="Remind me">'+icon("bell")+"</button>"+
-        '<button class="notify-btn" data-share-prog="'+p.id+'" aria-label="Share '+esc(p.title)+'" title="Share">'+icon("share")+"</button>"+
-        '<button class="notify-btn'+(saved && p.live ? " on":"")+'" data-save-prog="'+p.id+'" aria-label="Save '+esc(p.title)+'" title="Save">'+icon("bookmark")+"</button>"+
-      "</div>"+
-    "</div></article>";
+  return '<article class="poster-card" style="background:'+PROG_GRADS[v.grad]+'">'+photoImg(p)+
+    '<div class="poster-top"><span class="poster-chip">'+esc(p.kind)+'</span>'+
+      '<button class="poster-save'+(saved?" on":"")+'" data-save-prog="'+p.id+'" aria-label="Save '+esc(p.title)+'" title="Save">'+icon("bookmark")+'</button></div>'+
+    '<div class="poster-body">'+
+      '<div class="poster-org">'+orgAvatar(p,v.grad,"sm")+'<span>'+esc(p.org)+'</span></div>'+
+      '<p class="poster-date">'+icon("clock")+esc(p.when)+'</p>'+
+      '<h3>'+esc(p.title)+'</h3>'+
+      '<p class="poster-place">'+esc(shortPlace(p))+'</p>'+
+      '<div class="poster-foot">'+
+        '<button class="poster-remind'+(notified?" on":"")+'" data-notify-prog="'+p.id+'" aria-label="Remind me about '+esc(p.title)+'">'+icon("bell")+(notified?"Reminder on":"Remind")+'</button>'+
+        '<button class="poster-view" data-open-programme="'+p.id+'">View</button>'+
+      '</div>'+
+    '</div></article>';
 }
 function renderProgrammes(){
   $("#progChips").innerHTML = progKinds.map(function(c){
@@ -2969,42 +2793,23 @@ function filteredJobs(){
   return shown;
 }
 function jobCard(j){
-  var saved = state.savedJobs[j.id], notified = state.notified[j.id], opened = state.applied[j.id];
-  var primary = j.links[0];
-  return '<article class="job-card">'+
-    '<div class="job-photo" style="background:'+PROG_GRADS[j.grad % PROG_GRADS.length]+'">'+photoImg(j)+
-      '<span class="job-photo-org">'+orgAvatar(j,j.grad,"sm")+'<span>'+esc(j.org)+"</span></span></div>"+
-    orgAvatar(j,j.grad)+
-    '<div class="job-main">'+
-      '<div class="job-title-row"><h3>'+esc(j.title)+'</h3><span class="tag '+urgencyClass(j)+'">'+esc(deadlineText(j))+"</span></div>"+
-      '<p class="job-org">'+esc(j.org)+"</p>"+
-      '<div class="job-tags">'+
-        j.categories.map(function(c){ return '<span class="tag green">'+esc(c)+"</span>"; }).join("")+
-        '<span class="tag '+(j.fresher?"gold":"blue")+'">'+esc(j.fresher ? "Fresher-friendly" : j.experience)+"</span>"+
-        j.tags.map(function(t){ return '<span class="tag blue">'+esc(t)+"</span>"; }).join("")+
-      "</div>"+
-      '<div class="job-meta"><span>'+icon("pin")+esc(j.place)+" • "+esc(j.districts.join(", "))+"</span></div>"+
-      '<dl class="job-facts">'+
-        "<div><dt>Qualification</dt><dd>"+esc(j.qualification)+"</dd></div>"+
-        "<div><dt>Salary / pay</dt><dd>"+esc(j.salary)+"</dd></div>"+
-        "<div><dt>Last date</dt><dd>"+esc(j.lastDateLabel)+" • "+esc(deadlineText(j))+"</dd></div>"+
-        "<div><dt>Application fee</dt><dd>"+esc(j.fee)+"</dd></div>"+
-      "</dl>"+
-      '<p class="job-desc">'+esc(j.desc)+"</p>"+
-      (j.warning ? '<p class="job-warning">'+icon("bell")+esc(j.warning)+"</p>" : "")+
-    "</div>"+
-    '<div class="job-side">'+
-      '<span class="posted">Data updated '+esc(dataDateLabel())+'</span>'+
-      '<a class="btn primary" href="'+primary.url+'" target="_blank" rel="noopener" data-apply-link="'+j.id+'">'+(opened ? "Apply again" : "Apply")+" "+icon("external")+"</a>"+
-      '<button class="btn ghost" data-open-job="'+j.id+'">Details</button>'+
-      '<div class="job-icon-row">'+
-        '<button class="save-job'+(saved?" on":"")+'" data-save-job="'+j.id+'" aria-label="Save job" title="Save">'+icon("bookmark")+"</button>"+
-        '<button class="save-job'+(notified?" on":"")+'" data-notify-job="'+j.id+'" aria-label="Remind me" title="Remind me">'+icon("bell")+"</button>"+
-        '<button class="save-job" data-share-job="'+j.id+'" aria-label="Share job" title="Share">'+icon("share")+"</button>"+
-      "</div>"+
-    "</div></article>";
+  var saved = state.savedJobs[j.id], notified = state.notified[j.id];
+  var chip = j.categories && j.categories[0] ? j.categories[0] : (j.fresher ? "Fresher-friendly" : "Job");
+  var dateLine = j.lastDate ? ("Last date "+j.lastDateLabel+" \u00b7 "+deadlineText(j)) : deadlineText(j);
+  return '<article class="poster-card" style="background:'+PROG_GRADS[j.grad % PROG_GRADS.length]+'">'+photoImg(j)+
+    '<div class="poster-top"><span class="poster-chip">'+esc(chip)+'</span>'+
+      '<button class="poster-save'+(saved?" on":"")+'" data-save-job="'+j.id+'" aria-label="Save job" title="Save">'+icon("bookmark")+'</button></div>'+
+    '<div class="poster-body">'+
+      '<div class="poster-org">'+orgAvatar(j,j.grad,"sm")+'<span>'+esc(j.org)+'</span></div>'+
+      '<p class="poster-date">'+icon("clock")+esc(dateLine)+'</p>'+
+      '<h3>'+esc(j.title)+'</h3>'+
+      '<p class="poster-place">'+esc(j.place)+'</p>'+
+      '<div class="poster-foot">'+
+        '<button class="poster-remind'+(notified?" on":"")+'" data-notify-job="'+j.id+'" aria-label="Remind me about '+esc(j.title)+'">'+icon("bell")+(notified?"Reminder on":"Remind")+'</button>'+
+        '<button class="poster-view" data-open-job="'+j.id+'">View</button>'+
+      '</div>'+
+    '</div></article>';
 }
-
 function renderJobChips(){
   var quick = ["All jobs","Arabic & Islamic Studies","Administration","Remote / Online","Teaching","Translation","PSC / Government"];
   $("#jobQuickChips").innerHTML = quick.map(function(c){
@@ -3036,8 +2841,6 @@ function renderJobHubs(){
     }).join("")+"</div>";
 }
 function renderJobs(){
-  var jv=$("#view-jobs"); if(jv) jv.classList.toggle("deck-mode", state.jobView==="deck");
-  renderDeck();
   var jc=$("#jobsCountLine"); if(jc) jc.textContent = openJobs().length+" verified · Kerala + online";
   syncJobControls();
   renderJobChips();
@@ -3691,30 +3494,6 @@ document.addEventListener("click", function(e){
     n.unread = false; closeDrawer(); renderNav(); go(n.go); return;
   }
   if(hit("[data-progress-go]")){ state.profileTab = el.getAttribute("data-progress-go"); go("profile"); return; }
-  if(hit("[data-job-view]")){ state.jobView = el.getAttribute("data-job-view"); renderJobs(); return; }
-  if(hit("[data-deck-filter]")){
-    var df = el.getAttribute("data-deck-filter");
-    if(df === "Fresher"){ state.jobFresher = true; state.jobQuick = "All jobs"; }
-    else { state.jobFresher = false; state.jobQuick = df; }
-    deckUndo = null; renderJobs(); return;
-  }
-  if(hit("[data-deck-save]")){ var dq = deckQueue(); if(dq.length) deckAct(dq[0], "save"); return; }
-  if(hit("[data-deck-skip]")){ var dq2 = deckQueue(); if(dq2.length) deckAct(dq2[0], "skip"); return; }
-  if(hit("[data-deck-undo]")){
-    if(deckUndo){
-      if(deckUndo.action === "save") delete state.savedJobs[deckUndo.id];
-      else delete state.skippedJobs[deckUndo.id];
-      deckUndo = null; ilmSave(); renderJobs(); renderFeed();
-    }
-    return;
-  }
-  if(hit("[data-deck-restart]")){
-    filteredJobs().forEach(function(j){ delete state.skippedJobs[j.id]; });
-    deckUndo = null; ilmSave(); renderJobs(); return;
-  }
-  if(hit("[data-deck-review]")){ state.profileTab = "saved"; go("profile"); return; }
-  if(hit("[data-feed-chip]")){ state.feedFilter = el.getAttribute("data-feed-chip"); renderFeed(); return; }
-  if(hit("[data-search-chip]")){ state.searchFilter = el.getAttribute("data-search-chip"); renderSearch(); return; }
   if(hit("[data-prog-chip]")){ state.progFilter = el.getAttribute("data-prog-chip"); renderProgrammes(); return; }
   if(hit("[data-district-chip]")){ state.districtFilter = el.getAttribute("data-district-chip"); renderProgrammes(); return; }
   if(hit("[data-refresh-data]")){ toast("Checking data/jobs.json…"); loadExternalData(true); return; }
