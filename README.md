@@ -1,7 +1,7 @@
-# ilm. — Kerala Academic Social App
+# Academia — Academic Dissertation & Research Support
 
-Instagram-style academic app for Kerala students, especially Arabic & Islamic studies:
-study feed, programmes with registration, jobs with Smart CV Match.
+Academic platform for Kerala students: programmes with registration, jobs with
+Smart CV Match, dissertation and research support.
 
 - `index.html` — the app (single file)
 - `data/jobs.json` — jobs data, updated separately

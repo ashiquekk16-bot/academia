@@ -1,19 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ilm.">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a1f44"/>
-      <stop offset=".55" stop-color="#007aff"/>
-      <stop offset="1" stop-color="#0057d9"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7dd3fc"/>
-      <stop offset="1" stop-color="#bae6fd"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#g)"/>
-  <circle cx="430" cy="72" r="150" fill="#ffffff" opacity=".07"/>
-  <circle cx="52" cy="468" r="170" fill="#7dd3fc" opacity=".14"/>
-  <path d="M96 356c52-26 104-26 160 0 56-26 108-26 160 0v44c-52-26-104-26-160 0-56-26-108-26-160 0z" fill="none" stroke="url(#gold)" stroke-width="17" stroke-linejoin="round"/>
-  <path d="M256 356v44" stroke="url(#gold)" stroke-width="17" stroke-linecap="round"/>
-  <text x="246" y="318" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="190" letter-spacing="-8" fill="#ffffff">ilm<tspan fill="#bae6fd">.</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Academia">
+  <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#2FAE8F"/><stop offset="1" stop-color="#14607A"/>
+  </linearGradient></defs>
+  <rect width="512" height="512" fill="#F4F7F9"/>
+  <path d="M256 62 L452 450 H362 L256 222 L150 450 H60 Z" fill="#162A43"/>
+  <path d="M100 450 L194 308 Q262 246 390 274 Q342 376 220 376 L166 450 Z" fill="url(#g)"/>
 </svg>
