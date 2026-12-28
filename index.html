@@ -648,6 +648,17 @@ img,video,canvas,svg{max-width:100%}
 .stories,.chip-row,.quick-chip-row{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .bottomnav{touch-action:none}
 
+/* ===== clean minimal text pass ===== */
+.safety-note{font-size:12px;font-weight:650;text-align:center;padding:8px 12px;border-radius:99px}
+.checked-line{font-size:12px;text-align:center}
+#view-programmes .head-row{flex-wrap:nowrap;gap:10px}
+#view-programmes .page-head{flex:1 1 auto;min-width:0}
+#view-programmes .page-head h1{white-space:nowrap}
+#view-programmes .post-pill{flex:0 0 auto;white-space:nowrap}
+@media (max-width:560px){
+  #view-programmes .page-head h1{font-size:23px}
+  #view-programmes .post-pill{padding:9px 13px;font-size:13.5px}
+}
 /* ===== ATS CV service (manual, via WhatsApp) ===== */
 .cv-options{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
 a.cv-option{display:block;text-decoration:none;color:inherit}
@@ -1251,14 +1262,14 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
             <section class="acad-about" aria-label="About Academia">
               <p class="acad-eyebrow">Academia · Dissertation &amp; Research Support</p>
               <h2>Stuck on your topic? <em>Let&rsquo;s work it out together.</em></h2>
-              <p class="acad-sub">We make research feel clear and manageable — personal guidance at every stage, for UG students, fresh graduates and job seekers.</p>
+              <p class="acad-sub">Research made clear — personal guidance for students & graduates.</p>
               <div class="acad-offers">
-                <div class="acad-offer"><span class="ic" aria-hidden="true">📚</span><div><b>Dissertation &amp; Research</b><span>Topic selection to finished work, step by step — with personal and voice guidance.</span></div></div>
+                <div class="acad-offer"><span class="ic" aria-hidden="true">📚</span><div><b>Dissertation &amp; Research</b><span>Topic to finished work, step by step.</span></div></div>
                 <div class="acad-offer"><span class="ic" aria-hidden="true">🎤</span><div><b>Present Your Research</b><span>Slides, viva preparation, posters and handouts that speak clearly.</span></div></div>
                 <div class="acad-offer"><span class="ic" aria-hidden="true">💼</span><div><b>Career Documents</b><span>CV, cover letter and LinkedIn profile that open doors.</span></div></div>
               </div>
-              <a class="acad-cta" href="https://wa.me/918590409367?text=Assalamu%20alaikum%2C%20I%20want%20to%20know%20more%20about%20Academia%20research%20support." target="_blank" rel="noopener">💬 Chat on WhatsApp — 8590409367</a>
-              <p class="acad-trust">Honest guidance at every stage — we guide <b>your</b> work, never write it for you. No guaranteed marks, just clear support.</p>
+              <a class="acad-cta" href="https://wa.me/918590409367?text=Assalamu%20alaikum%2C%20I%20want%20to%20know%20more%20about%20Academia%20research%20support." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+              <p class="acad-trust">Honest guidance. We guide your work — never write it for you.<b>your</b> work, never write it for you. No guaranteed marks, just clear support.</p>
             </section>
 
             <div id="todayHome"></div>
@@ -1337,8 +1348,8 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
         <section class="ats-card" aria-label="ATS-friendly CV service">
           <p class="ats-eyebrow">Academia · Career Documents</p>
           <h2>Want an <em>ATS-friendly CV?</em></h2>
-          <p>We create it manually for you and send it ready to apply — clean, professional, made for your job.</p>
-          <a class="ats-cta" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener">💬 Chat on WhatsApp — 8590409367</a>
+          <p>Made manually for you. Ready to apply.</p>
+          <a class="ats-cta" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
         </section>
         <section class="cv-results" id="cvResults" aria-live="polite"></section>
         <div class="pathway-card">
@@ -1348,7 +1359,6 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           <div class="pathway-actions"><button class="btn primary" data-arabic-jobs>Arabic &amp; Islamic jobs</button><a class="btn ghost" href="#jobHubs">500+ Job Access portals</a></div>
         </div>
         <div class="data-bar" id="dataBar" role="status"></div>
-        <div class="safety-note checked-note" style="margin:0 0 16px">Checked 27 Dec 2026 · Never pay for a job</div>
         <div class="quick-chip-row" id="jobQuickChips" aria-label="Quick job filters"></div>
         <div class="location-row" id="jobLocationChips" aria-label="Location filter"></div>
         <div class="search job-search"><span data-icon="search"></span><input id="jobSearch" type="search" placeholder="Search title, company, place or qualification…" aria-label="Search jobs by title, company, place or qualification"></div>
@@ -1589,8 +1599,7 @@ function fmtDate(iso){
 }
 function dataDateLabel(){ return fmtDate(DATA.updatedAt || CHECKED_DATE); }
 function checkedLabel(){
-  return "Real openings • Data updated " + dataDateLabel() +
-    " • Always confirm on official site • Never pay anyone for a job";
+  return "Real openings · Updated " + dataDateLabel().replace(/ \d{4}$/,"") + " · Never pay for a job";
 }
 function isExpired(j){
   if(!j || !j.lastDate) return false;
@@ -1612,6 +1621,38 @@ function regionFromType(t){
   if(t.indexOf("remote") > -1 || t.indexOf("online") > -1) return ["Remote / Online"];
   if(t.indexOf("india") > -1) return ["India"];
   return ["Kerala","India"];
+}
+function cleanLinkLabel(label, url){
+  var t = String(label || "Apply / official site");
+  if(/wa\.me|whatsapp/i.test(String(url||"")) || /whatsapp/i.test(t))
+    return /cv/i.test(t) ? "Send CV on WhatsApp" : "Apply on WhatsApp";
+  if(/^mailto:/i.test(String(url||""))) return /bio/i.test(t) ? "Email bio-data" : "Email CV";
+  t = t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\+?\d[\d\s-]{8,}\d/g,"")
+       .replace(/\s*[—–-]\s*$/,"").replace(/\s{2,}/g," ").trim();
+  return t || "Apply / official site";
+}
+function cleanDesc(t){
+  t = String(t || "");
+  t = t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"");
+  t = t.replace(/\+?\d[\d\s-]{8,}\d/g,"");
+  t = t.replace(/\s*\(WhatsApp only\)/gi,"");
+  t = t.replace(/Send (CV|bio-data) to\s+or WhatsApp/gi,"Send $1 on WhatsApp");
+  t = t.replace(/WhatsApp your CV to\s+or email/gi,"WhatsApp your CV");
+  t = t.replace(/\s+or email(?=\s*[.,])/gi,"");
+  t = t.replace(/WhatsApp your CV (?=[A-Z])/g,"WhatsApp your CV. ");
+  t = t.replace(/\s+(?:to|on|at|or)\s*(?=[.,])/gi,"");
+  t = t.replace(/\s{2,}/g," ").replace(/\s+([.,])/g,"$1").replace(/\.\./g,".").trim();
+  return t;
+}
+function cleanFee(t){
+  t = String(t || "");
+  if(/no fee stated|fee not stated/i.test(t)) return "Not stated · Never pay to apply";
+  return t;
+}
+function cleanLastDate(t){
+  t = String(t || "");
+  if(/no (last date|deadline)/i.test(t)) return "No last date · Apply early";
+  return t;
 }
 function normalizeJob(raw, i){
   if(!raw || typeof raw !== "object") return null;
@@ -1641,7 +1682,7 @@ function normalizeJob(raw, i){
   var links = [];
   if(Array.isArray(raw.links)){
     raw.links.forEach(function(l){
-      if(l && l.url) links.push({label:String(l.label || "Apply / official site"), url:safeUrl(l.url), primary:!!l.primary});
+      if(l && l.url) links.push({label:cleanLinkLabel(l.label, l.url), url:safeUrl(l.url), primary:!!l.primary});
     });
   }
   if(!links.length && (raw.apply_url || raw.applyUrl))
@@ -1661,10 +1702,10 @@ function normalizeJob(raw, i){
     qualification: String(raw.qualification || raw.eligibility || "Check official notice"),
     quals: asList(raw.quals), anyQual: raw.anyQual === true,
     salary: String(raw.salary || "Salary not stated"),
-    fee: String(raw.fee || "Application fee not stated — check official notice"),
+    fee: cleanFee(raw.fee || "Not stated"),
     lastDate: lastDate,
-    lastDateLabel: String(raw.lastDateLabel || (lastDate ? fmtDate(lastDate) : "No last date stated")),
-    desc: String(raw.description || raw.desc || ""),
+    lastDateLabel: cleanLastDate(raw.lastDateLabel || (lastDate ? fmtDate(lastDate) : "No last date")),
+    desc: cleanDesc(raw.description || raw.desc || ""),
     warning: String(raw.warning || (raw.eligibility && raw.qualification ? raw.eligibility : "")),
     tags: asList(raw.tags),
     grad: (typeof raw.grad === "number" ? raw.grad : i) % GRADS.length,
@@ -1778,13 +1819,13 @@ function dataSourceText(){
 function renderDataBar(){
   var bar = $("#dataBar");
   if(bar){
-    bar.innerHTML = '<span class="live-dot"></span><span><b>Data updated: ' + esc(dataDateLabel()) + '</b> • ' +
-      esc(dataSourceText()) + ' • ' + openJobs().length + ' open jobs</span><span class="spacer"></span>' +
-      '<button class="btn ghost small" data-refresh-data>Refresh data</button>' +
-      '<button class="btn ghost small" data-owner-panel>Owner / GitHub</button>';
+    bar.innerHTML = '<span class="live-dot"></span><span><b>Updated ' + esc(dataDateLabel().replace(/ \d{4}$/,"")) + '</b> · ' +
+      openJobs().length + ' open jobs</span><span class="spacer"></span>' +
+      '<button class="btn ghost small" data-refresh-data>Refresh</button>' +
+      '<button class="btn ghost small" data-owner-panel>Owner</button>';
   }
   $$(".checked-note").forEach(function(el){
-    el.textContent = checkedLabel() + ". If a detail is not shown, check the official notice.";
+    el.textContent = checkedLabel();
   });
   var st = $("#adminStatus");
   if(st){
@@ -2611,7 +2652,7 @@ function renderRail(){
       }).join("")+
     "</div>"+
     '<div class="rail-card safety-card"><h3>'+icon("check")+"Apply safely</h3>"+
-      "<p>"+esc(checkedLabel())+".</p></div>";
+      "<p>"+esc(checkedLabel())+"</p></div>";
 }
 
 /* ================= search ================= */
@@ -2844,7 +2885,7 @@ function renderJobHubs(){
   }
   $("#jobHubs").innerHTML =
     '<div class="hubs-head"><div style="flex:1;min-width:240px"><h2>500+ <em>Job Access</em></h2>'+
-    "<p>Verified cards above plus these live source hubs together give access to 500+ current listings. Counts are portal listings found Dec 2026; portals overlap and duplicates exist; always verify employer, last date and never pay for a job.</p></div></div>"+
+    "<p>More listings on trusted portals. Always verify before applying.</p></div></div>"+
     '<div class="hub-grid">'+hubs.map(function(hub){
       return '<article class="hub-card"><span class="hub-count">'+esc(hub.count)+'</span><h3>'+esc(hub.portal)+"</h3>"+
         "<p>"+esc(hub.scope)+" • "+esc(hub.region)+"</p>"+
@@ -3045,7 +3086,7 @@ function openProgDetail(p){
       '<button class="btn ghost" data-share-prog="'+p.id+'">'+icon("share")+"Share</button>"+
       '<button class="btn ghost" data-save-prog="'+p.id+'">'+icon("bookmark")+(state.registered[p.id]?"Saved":"Save")+"</button>"+
     "</div>"+
-    (p.live ? '<p style="color:var(--ink3);font-size:12px;margin:14px 0 0">Data updated ' + esc(dataDateLabel()) + ' • Register only through the official link above.</p>' : "")+
+    (p.live ? '<p style="color:var(--ink3);font-size:12px;margin:14px 0 0">Updated ' + esc(dataDateLabel().replace(/ \d{4}$/,"")) + ' · Official link only</p>' : "")+
   "</div>", true);
 }
 function openJobDetail(j){
@@ -3161,7 +3202,7 @@ function openCV(){
       '<button class="cv-option" data-cv-mode="upload"><b>Upload CV</b><span>PDF, DOCX or TXT from your phone or computer.</span></button>'+
       '<button class="cv-option" data-cv-mode="paste"><b>Paste CV text</b><span>Copy your CV text and paste it here.</span></button>'+
       '<button class="cv-option" data-cv-mode="build"><b>No CV? Build profile</b><span>Answer with chips in about 1 minute.</span></button>'+
-      '<a class="cv-option" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener"><b>Want an ATS-friendly CV?</b><span>We create it manually for you and send it ready to apply. Chat on WhatsApp.</span></a>'+
+      '<a class="cv-option" href="https://wa.me/918590409367?text=Hi%20Academia%2C%20I%20want%20an%20ATS-friendly%20CV.%20Please%20create%20it%20for%20me." target="_blank" rel="noopener"><b>Want an ATS-friendly CV?</b><span>Made manually for you. Chat on WhatsApp.</span></a>'+
     "</div>"+
     '<div id="cvStep"></div>'+
     (state.cvProfile ? '<button class="btn ghost" data-cv-clear>Clear CV / Profile</button>' : "")+
