@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Academia">
-  <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
-    <stop offset="0" stop-color="#2FAE8F"/><stop offset="1" stop-color="#14607A"/>
-  </linearGradient></defs>
+  <defs>
+    <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2FAE8F"/>
+      <stop offset="0.55" stop-color="#1E8A7A"/>
+      <stop offset="1" stop-color="#14607A"/>
+    </linearGradient>
+  </defs>
   <rect width="512" height="512" fill="#F4F7F9"/>
-  <path d="M256 62 L452 450 H362 L256 222 L150 450 H60 Z" fill="#162A43"/>
-  <path d="M100 450 L194 308 Q262 246 390 274 Q342 376 220 376 L166 450 Z" fill="url(#g)"/>
+  <path d="M256 78 L428 434 H336 L256 218 L176 434 H84 Z" fill="#162A43"/>
+  <path d="M148 434 L216 326 Q232 300 272 298 L374 296 Q360 384 268 384 L214 384 Q196 384 188 434 Z" fill="url(#swoosh)"/>
 </svg>
