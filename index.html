@@ -1523,6 +1523,16 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
             </div>
           </div>
         </div>
+        <section aria-label="Share Academia" style="background:linear-gradient(135deg,#162A43,#14607A 60%,#2FAE8F);border-radius:20px;padding:18px;margin:0 0 16px;color:#fff;box-shadow:0 10px 28px rgba(22,42,67,.18)">
+          <h2 style="margin:0 0 4px;font-size:18px">🔗 Share Academia</h2>
+          <p style="margin:0 0 14px;font-size:14px;opacity:.92">Invite friends — jobs, events, ATS CV &amp; dissertation support.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" data-share-app="whatsapp" style="min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:#25D366;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer">WhatsApp</button>
+            <button type="button" data-share-app="telegram" style="min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:#229ED9;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer">Telegram</button>
+            <button type="button" data-share-app="copy" style="min-height:44px;padding:10px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer">Copy link</button>
+            <button type="button" data-share-app="native" style="min-height:44px;padding:10px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer">More…</button>
+          </div>
+        </section>
         <div id="profileCV"></div>
         <section class="admin-panel" id="adminPanel" data-admin-only style="display:none" aria-label="Owner data and GitHub auto-update panel">
           <h2>Owner • Data &amp; GitHub Auto-Update</h2>
@@ -3010,6 +3020,23 @@ document.addEventListener("click", function(e){
     }
   }
   closeModal();
+});
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-share-app]");
+  if(!b) return;
+  var appUrl = "https://academia-kerala.vercel.app";
+  var invite = "🎓 Academia — jobs, events, ATS CV & dissertation support for Kerala students.\nJoin here: " + appUrl;
+  var via = b.getAttribute("data-share-app");
+  if(via === "whatsapp"){ window.open("https://wa.me/?text=" + encodeURIComponent(invite), "_blank"); }
+  else if(via === "telegram"){ window.open("https://t.me/share/url?url=" + encodeURIComponent(appUrl) + "&text=" + encodeURIComponent("🎓 Academia — jobs, events, ATS CV & dissertation support for Kerala students."), "_blank"); }
+  else if(via === "copy"){
+    if(navigator.clipboard){ navigator.clipboard.writeText(invite).then(function(){ toast("Link copied — paste anywhere to share"); }, function(){ toast("Copy failed — long-press to copy"); }); }
+    else toast("Copy not supported on this browser");
+  }
+  else if(via === "native"){
+    if(navigator.share){ navigator.share({title:"Academia", text:invite, url:appUrl}).catch(function(){}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(invite).then(function(){ toast("Link copied — paste anywhere to share"); }); }
+  }
 });
 function openCreate(type){
   type = type || "post";
