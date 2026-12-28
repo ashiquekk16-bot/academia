@@ -1,5 +1,5 @@
 /* Academia service worker — offline app shell, always-fresh data */
-const CACHE = "academia-v50";
+const CACHE = "academia-v52";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg", "./auth-config.js", "./auth.js"];
 
 self.addEventListener("install", (event) => {
@@ -24,6 +24,20 @@ self.addEventListener("fetch", (event) => {
 
   // Jobs/programmes data: network first so daily updates arrive immediately.
   if (url.pathname.includes("/data/") && url.pathname.endsWith(".json")) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(url.pathname, copy));
+          return res;
+        })
+        .catch(() => caches.match(url.pathname, { ignoreSearch: true }))
+    );
+    return;
+  }
+
+  // Auth scripts: network first so a stale cached config can never hide sign-in.
+  if (url.pathname.endsWith("/auth.js") || url.pathname.endsWith("/auth-config.js")) {
     event.respondWith(
       fetch(request)
         .then((res) => {

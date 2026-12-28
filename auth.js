@@ -9,7 +9,7 @@
     return String(e).toLowerCase();
   });
   var configured = !!(cfg && cfg.apiKey && cfg.projectId && cfg.authDomain);
-  var auth = null, db = null, user = null, lastSnap = "", syncTimer = null;
+  var auth = null, db = null, user = null, lastSnap = "", syncTimer = null, authResolved = false;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -34,7 +34,39 @@
     }
     return el;
   }
+
+  /* ---------- Sign-in gate: no entry until signed in ---------- */
+  function gate() {
+    var g = document.getElementById("academiaGate");
+    if (!g) return;
+    var loading = document.getElementById("academiaGateLoading");
+    var content = document.getElementById("academiaGateContent");
+    if (user) {
+      g.style.display = "none";
+      document.body.style.overflow = "";
+    } else {
+      g.style.display = "flex";
+      document.body.style.overflow = "hidden";
+      if (authResolved) {
+        if (loading) loading.style.display = "none";
+        if (content) content.style.display = "block";
+      }
+    }
+  }
+  function renderStrip() {
+    var strip = document.getElementById("academiaSignInStrip");
+    var top = document.getElementById("academiaTopSignIn");
+    if (user) {
+      if (strip) strip.style.display = "none";
+      if (top) top.style.display = "none";
+    } else {
+      if (strip) strip.style.display = "flex";
+      if (top) top.style.display = "";
+    }
+  }
   function render() {
+    gate();
+    renderStrip();
     var el = card();
     if (!el) return;
     if (!configured) {
@@ -47,7 +79,7 @@
       el.innerHTML =
         '<h2 style="margin:0 0 6px;color:#162A43;font-size:19px">Sign in to Academia</h2>' +
         '<p style="margin:0 0 14px;color:#5b6b7a;font-size:14px">Your saved jobs &amp; events follow you on any phone.</p>' +
-        '<button id="academiaSignIn" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid #d7e2e8;border-radius:999px;background:#fff;color:#162A43;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer">' +
+        '<button id="academiaSignIn" data-academia-signin style="display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid #d7e2e8;border-radius:999px;background:#fff;color:#162A43;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer">' +
         '<span style="font-weight:800;color:#14607A">G</span> Continue with Google</button>' +
         '<p style="margin:12px 0 0;color:#8496a5;font-size:12px">We save your name, email and saved items so Academia can help you. Only Academia can see them.</p>';
       var b = document.getElementById("academiaSignIn");
@@ -155,12 +187,19 @@
 
   /* ---------- Sign in ---------- */
   function signIn() {
-    if (!auth) return;
+    if (!configured) { alert("Sign-in is loading. Check internet and tap again."); return; }
+    if (!auth) { alert("Sign-in is still loading. Wait a few seconds and tap again."); return; }
     var provider = new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(provider).catch(function (err) {
-      if (err && (err.code === "auth/popup-blocked" ||
-                  err.code === "auth/operation-not-supported-in-this-environment")) {
-        auth.signInWithRedirect(provider);
+      var code = err && err.code ? err.code : "";
+      if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user" ||
+          code === "auth/cancelled-popup-request" ||
+          code === "auth/operation-not-supported-in-this-environment") {
+        auth.signInWithRedirect(provider).catch(function (e2) {
+          alert("Sign-in could not open. Please try again. (" + (e2 && e2.code ? e2.code : "error") + ")");
+        });
+      } else if (code !== "auth/user-cancelled") {
+        alert("Sign-in failed. Please try again. (" + code + ")");
       }
     });
   }
@@ -172,8 +211,18 @@
     });
   }
   function init() {
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-academia-signin]") : null;
+      if (b) { e.preventDefault(); signIn(); }
+    });
     render();
-    if (!configured) return;
+    if (!configured) {
+      authResolved = true;
+      gate();
+      var ge2 = document.getElementById("academiaGateError");
+      if (ge2) { ge2.style.display = "block"; ge2.textContent = "Sign-in is being set up. Please try again soon."; }
+      return;
+    }
     var base = "https://www.gstatic.com/firebasejs/10.12.2/";
     loadScript(base + "firebase-app-compat.js")
       .then(function () { return loadScript(base + "firebase-auth-compat.js"); })
@@ -184,6 +233,7 @@
         db = firebase.firestore();
         auth.getRedirectResult().catch(function () {});
         auth.onAuthStateChanged(function (u) {
+          authResolved = true;
           user = u;
           render();
           if (u) {
@@ -203,7 +253,19 @@
           setTimeout(sync, 800);
         }, true);
       })
-      .catch(function () { /* CDN blocked/offline: app keeps working */ });
+      .catch(function () {
+        authResolved = true;
+        gate();
+        var ge = document.getElementById("academiaGateError");
+        if (ge) { ge.style.display = "block"; ge.textContent = "Sign-in could not load. Check internet, then reopen the app."; }
+        var el = card();
+        if (el && !user) {
+          var p = document.createElement("p");
+          p.style.cssText = "margin:12px 0 0;color:#b3261e;font-size:13px";
+          p.textContent = "Sign-in could not load. Check internet, then reopen the app.";
+          el.appendChild(p);
+        }
+      });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
