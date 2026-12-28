@@ -1147,6 +1147,27 @@ body{background:var(--bg)}
 @media(max-width:374px){.deck-stage{min-height:500px}.deck-photo{height:238px}.hero-card .card-photo{height:272px}.mag-card{min-height:172px}}
 @media(prefers-reduced-motion:reduce){.hero-dots span{transition:none}}
 
+
+/* ===== Today Dashboard (28 Dec 2026) ===== */
+.dash-tiles{display:flex;gap:10px;margin:4px 0 2px}
+.dash-tile{flex:1;border:0;cursor:pointer;border-radius:18px;padding:14px 8px 12px;text-align:center;
+  display:flex;flex-direction:column;gap:1px;transition:transform .15s cubic-bezier(.32,.72,.24,1)}
+.dash-tile:active{transform:scale(.97)}
+.dash-tile b{font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.dash-tile span{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.dash-tile.blue{background:#007aff;color:#fff;box-shadow:0 12px 24px -12px rgba(0,122,255,.7)}
+.dash-tile.gold{background:#f5c518;color:#1c1c1e}
+.dash-tile.rose{background:#ff3b30;color:#fff;box-shadow:0 12px 24px -12px rgba(255,59,48,.65)}
+.dash-rows{display:flex;flex-direction:column;gap:8px}
+.dash-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 13px;
+  transition:transform .15s cubic-bezier(.32,.72,.24,1)}
+.dash-row:active{transform:scale(.985)}
+.dash-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dash-row-main b{font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-row-main small{font-size:12px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-when{flex:0 0 auto;font-size:11px;font-weight:800;color:#ff3b30;background:rgba(255,59,48,.1);
+  border-radius:99px;padding:4px 9px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1180,22 +1201,11 @@ body{background:var(--bg)}
       <section class="view" id="view-home">
         <div class="home-grid">
           <div class="feed-col">
-            <div class="muse-peek muse-pill" id="musePeek">
-              <button class="peek-muse pill-btn" id="peekMuse" type="button" aria-label="Programmes are hiding inside Muse. Touch and hold, swipe without lifting your finger, then stop to open a programme.">
-                <span class="pill-face" aria-hidden="true">
-                  <span class="peek-spark">✦</span>
-                  <span class="peek-eye"></span><span class="peek-eye"></span>
-                  <span class="peek-cheek left"></span><span class="peek-cheek right"></span>
-                  <span class="peek-smile"></span>
-                </span>
-                <span class="pill-text"><b>Touch Muse</b><small>hold · swipe · stop to open a programme</small></span>
-                <span class="pill-count" id="pillCount">15</span>
-              </button>
-            </div>
             <div class="feed-head loop-head">
               <h1>Today</h1>
-              <p>Programmes &amp; jobs · Arabic first</p>
+              <p id="todayDate">Programmes &amp; jobs · Arabic first</p>
             </div>
+            <div id="todayDash"></div>
             <div id="todayHome"></div>
             <button class="composer" data-create style="margin-top:20px">
               <span class="avatar sm" style="background:linear-gradient(135deg,#007aff,#0057d9)">You</span>
@@ -2332,20 +2342,42 @@ function progressHTML(){
     '<button class="progress-cell" data-progress-go="programmes"><b>'+reg+'</b><span>Programmes</span></button>'+
     '</div>';
 }
-function renderToday(){
-  var box = $("#todayHome"); if(!box) return;
-  var urgent = urgentItems();
-  var hero = urgent.slice(0,5);
-  var closing = urgent.slice(0,10);
+
+function dashClosingCount(){
+  var n = 0;
+  openJobs().forEach(function(j){ var d = daysLeft(j.lastDate); if(d !== null && d >= 0 && d <= 7) n++; });
+  programmes.forEach(function(p){ var iso = progDeadline(p); var d = iso ? daysLeft(iso) : null; if(d !== null && d >= 0 && d <= 7) n++; });
+  return n;
+}
+function renderDash(){
+  var box = $("#todayDash"); if(!box) return;
+  var dateEl = $("#todayDate");
+  if(dateEl){
+    var now = new Date();
+    var days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    dateEl.textContent = days[now.getDay()] + " " + now.getDate() + " " + MONTHS_SHORT[now.getMonth()] + " · Programmes & jobs";
+  }
+  var urgent = urgentItems().slice(0,3);
   box.innerHTML =
-    (hero.length ?
-      '<div class="today-sec" style="margin-top:6px"><div class="today-sec-head"><h2>Closing first</h2><button data-nav="alerts">Alerts</button></div>'+
-      '<div class="hero-row" id="heroRow">' + hero.map(heroCard).join("") + '</div>'+
-      '<div class="hero-dots" id="heroDots">' + hero.map(function(_,i){ return '<span class="'+(i===0?"on":"")+'"></span>'; }).join("") + '</div></div>'
-      : "") +
-    (closing.length > 1 ?
-      '<div class="today-sec"><div class="today-sec-head"><h2>Closing soon</h2></div>'+
-      '<div class="close-row">' + closing.map(closeCard).join("") + '</div></div>' : "") +
+    '<div class="dash-tiles">' +
+      '<button class="dash-tile blue" data-nav="jobs"><b>' + openJobs().length + '</b><span>Jobs</span></button>' +
+      '<button class="dash-tile gold" data-nav="programmes"><b>' + programmes.length + '</b><span>Programmes</span></button>' +
+      '<button class="dash-tile rose" data-dash-closing><b>' + dashClosingCount() + '</b><span>Closing · 7 days</span></button>' +
+    '</div>' +
+    (urgent.length ?
+      '<div class="today-sec"><div class="today-sec-head"><h2>Closing soon</h2><button data-nav="alerts">Alerts</button></div>' +
+      '<div class="dash-rows">' + urgent.map(function(it){
+        var o = it.obj;
+        var openAttr = it.type === "job" ? 'data-open-job="' + it.id + '"' : 'data-open-programme="' + it.id + '"';
+        var meta = it.type === "job" && o.salary && !/not stated/i.test(o.salary) ? o.salary : it.place;
+        return '<button class="dash-row" ' + openAttr + '>' + orgAvatar(o, o.grad || 0, "sm") +
+          '<span class="dash-row-main"><b>' + esc(it.title) + '</b><small>' + esc(meta) + '</small></span>' +
+          '<span class="dash-when">' + esc(it.label) + '</span></button>';
+      }).join("") + '</div></div>' : "");
+}
+function renderToday(){ renderDash();
+  var box = $("#todayHome"); if(!box) return;
+  box.innerHTML =
     '<div class="today-sec">' + forYouHTML() + '</div>' +
     '<div class="today-sec">' + magazineHTML() + '</div>' +
     '<div class="today-sec">' + progressHTML() + '</div>' +
@@ -4192,5 +4224,13 @@ loadExternalData(false);
 <script>try{var pc=document.getElementById("pillCount");if(pc&&typeof programmes!=="undefined")pc.textContent=programmes.length;}catch(e){}</script>
 
 
+<script>
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-dash-closing]") : null;
+  if(!t) return;
+  if(typeof openJobsWith === "function") openJobsWith({jobSort:"date-asc"});
+  else if(typeof go === "function") go("jobs");
+});
+</script>
 </body>
 </html>
