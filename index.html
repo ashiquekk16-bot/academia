@@ -2097,7 +2097,7 @@ function refreshAlerts(){
 }
 
 var state = {
-  view:"home", feedStream:"jobs", feedFilter:"All", searchFilter:"All", progFilter:"All", districtFilter:"All districts",
+  view:"jobs", feedStream:"jobs", feedFilter:"All", searchFilter:"All", progFilter:"All", districtFilter:"All districts",
   jobQuery:"", jobCategory:"All categories", jobDistrict:"All districts", jobQualification:"All qualifications",
   jobFresher:false, jobSort:"date-asc", jobQuick:"All jobs", jobLocation:"All",
   notified:{}, savedJobs:{}, applied:{}, registered:{}, savedFeed:{}, skippedJobs:{}, jobView:"list", profileTab:"posts", cvProfile:null, cvDraft:null, myCV:null, myCVVersions:[], myCVActiveId:""
@@ -2210,13 +2210,13 @@ function go(view, fromBack){
   if(view === "alerts") renderNotifs();
 }
 
-/* Back button: Jobs/any section -> Home first; Back again on Home exits.
-   Open modal/drawer closes first. */
+/* Back button: Feed (Jobs) is the start screen now. Any other section
+   -> Feed first; Back again on Feed exits. Modal/drawer closes first. */
 window.addEventListener("popstate", function(){
   var modal = $("#modalWrap"), drawer = $("#drawer");
   if(modal && modal.classList.contains("on")){ closeModal(); try{ history.pushState({ilmView:state.view}, ""); }catch(e){} return; }
   if(drawer && drawer.classList.contains("on")){ closeDrawer(); try{ history.pushState({ilmView:state.view}, ""); }catch(e){} return; }
-  if(state.view !== "home"){ go("home", true); }
+  if(state.view !== "jobs"){ go("jobs", true); }
 });
 /* Feed: swipe sideways on Jobs/Events to switch stream (top switch does the same).
    Skips chip rails and inputs so their own gestures keep working. */
@@ -3865,7 +3865,7 @@ renderATSCheck();
 renderCVResults();
 renderProfile();
 renderDataBar();
-go("home");
+go("jobs"); /* Feed first on open — Home is one tap in the bottom bar */
 loadExternalData(false);
 
 </script>
@@ -4220,7 +4220,7 @@ document.addEventListener("click", function(e){
   else if(typeof go === "function") go("jobs");
 });
 </script>
-<script src="auth-config.js?v=69"></script>
-<script src="auth.js?v=69"></script>
+<script src="auth-config.js?v=70"></script>
+<script src="auth.js?v=70"></script>
 </body>
 </html>

@@ -266,8 +266,8 @@
     var el = document.getElementById("academiaTour");
     if (el) el.remove();
     document.body.style.overflow = "";
-    var home = document.querySelector('[data-nav="home"]');
-    if (home) home.click();
+    var feed = document.querySelector('#bottomNav [data-nav="feed"]') || document.querySelector('[data-nav="feed"]');
+    if (feed) feed.click();
   }
   function renderTourStep() {
     var el = document.getElementById("academiaTour");
