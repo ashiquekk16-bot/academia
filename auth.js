@@ -434,7 +434,7 @@
     var snap = JSON.stringify(payload);
     var ref = db.collection("students").doc(user.uid);
     var FV = firebase.firestore.FieldValue;
-    ref.get().then(function (doc) {
+    return ref.get().then(function (doc) {
       var write = Object.assign({}, payload, { lastActive: FV.serverTimestamp() });
       if (!doc.exists) write.joinedAt = FV.serverTimestamp();
       if (snap === lastSnap && doc.exists) {
@@ -453,6 +453,7 @@
       return false;
     });
   }
+  window.AcademiaLogEnquiry = function (kind, detail) { logEnquiry(kind, detail); };
   function logEnquiry(kind, detail) {
     if (!user || !db) return;
     db.collection("enquiries").add({
