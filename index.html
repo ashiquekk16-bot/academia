@@ -1281,6 +1281,8 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 .infeed-ats p{margin:0 0 14px;font-size:14px;color:#dcebf0}
 .infeed-ats button{border:0;border-radius:999px;background:#9CC63B;color:#162A43;font:inherit;font-weight:800;padding:13px 20px;min-height:48px;cursor:pointer}
 .infeed-ats button:active{transform:scale(.97)}
+/* Contrast fix 2026-12-29: global navy h1/h2/h3 must not sit on dark gradient cards */
+.infeed-ats h3,.cv-prompt h3,.cv-results-head h2,.hero-body h3,.hero-text h2,.sv-caption h3,#academiaGate h1{color:#fff}
 </style>
 </head>
 <body>
@@ -1524,7 +1526,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
           </div>
         </div>
         <section aria-label="Share Academia" style="background:linear-gradient(135deg,#162A43,#14607A 60%,#2FAE8F);border-radius:20px;padding:18px;margin:0 0 16px;color:#fff;box-shadow:0 10px 28px rgba(22,42,67,.18)">
-          <h2 style="margin:0 0 4px;font-size:18px">🔗 Share Academia</h2>
+          <h2 style="margin:0 0 4px;font-size:18px;color:#fff">🔗 Share Academia</h2>
           <p style="margin:0 0 14px;font-size:14px;opacity:.92">Invite friends — jobs, events, ATS CV &amp; dissertation support.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <button type="button" data-share-app="whatsapp" style="min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:#25D366;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer">WhatsApp</button>
