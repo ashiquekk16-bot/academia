@@ -158,6 +158,8 @@
     if (so) so.addEventListener("click", function () { auth.signOut(); });
     updateIdentity();
     renderSuggestionCard();
+            renderTourReplay();
+            setTimeout(function () { showTour(false); }, 600);
   }
   function updateAvatars() {
     if (!user) return;
@@ -246,6 +248,84 @@
       return d ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) +
         " " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) : "—";
     } catch (e) { return "—"; }
+  }
+
+
+  /* ---------- First-time welcome tour (once per student) ---------- */
+  var tourStep = 0;
+  function tourKey() { return "academia-tour-done-" + (user ? user.uid : "guest"); }
+  function tourDone() { try { return localStorage.getItem(tourKey()) === "1"; } catch (e) { return false; } }
+  function markTourDone() { try { localStorage.setItem(tourKey(), "1"); } catch (e) {} }
+  var TOUR = [
+    { icon: "💼", title: "Find jobs", line: "Kerala teaching, admin & online jobs. Fresher-friendly, with deadline alerts." },
+    { icon: "📅", title: "Join events", line: "Programmes, workshops & scholarships. Tap View to register." },
+    { icon: "🎓", title: "CV & dissertation help", line: "ATS CV made for you, dissertation & presentation support on WhatsApp." }
+  ];
+  function closeTour() {
+    markTourDone();
+    var el = document.getElementById("academiaTour");
+    if (el) el.remove();
+    document.body.style.overflow = "";
+    var home = document.querySelector('[data-nav="home"]');
+    if (home) home.click();
+  }
+  function renderTourStep() {
+    var el = document.getElementById("academiaTour");
+    if (!el) return;
+    var t = TOUR[tourStep];
+    var dots = TOUR.map(function (_, i) {
+      return '<span style="width:' + (i === tourStep ? "26px" : "9px") + ';height:9px;border-radius:999px;background:' + (i === tourStep ? "#9CC63B" : "rgba(255,255,255,.35)") + ';display:inline-block;transition:all .25s"></span>';
+    }).join("");
+    el.innerHTML =
+      '<div style="max-width:420px;width:100%;text-align:center;color:#fff">' +
+      '<div style="font-size:13px;font-weight:800;letter-spacing:.14em;opacity:.85">WELCOME TO ACADEMIA</div>' +
+      '<div style="font-size:84px;margin:34px 0 10px;line-height:1">' + t.icon + "</div>" +
+      '<h2 style="color:#fff;font:800 30px Montserrat,system-ui,sans-serif;margin:0 0 12px">' + t.title + "</h2>" +
+      '<p style="font-size:16px;line-height:1.55;opacity:.94;margin:0 auto 34px;max-width:340px">' + t.line + "</p>" +
+      '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:30px">' + dots + "</div>" +
+      '<button type="button" data-tour-next style="width:100%;min-height:56px;border:0;border-radius:999px;background:#9CC63B;color:#162A43;font:800 16px Montserrat,system-ui,sans-serif;cursor:pointer">' +
+      (tourStep === TOUR.length - 1 ? "Start exploring →" : "Next →") + "</button>" +
+      '<button type="button" data-tour-skip style="margin-top:14px;min-height:44px;border:0;background:none;color:#cdeffd;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer">Skip</button>' +
+      "</div>";
+    el.querySelector("[data-tour-next]").addEventListener("click", function () {
+      if (tourStep < TOUR.length - 1) { tourStep++; renderTourStep(); } else closeTour();
+    });
+    el.querySelector("[data-tour-skip]").addEventListener("click", closeTour);
+  }
+  function showTour(force) {
+    if (!user || (!force && tourDone()) || document.getElementById("academiaTour")) return;
+    tourStep = 0;
+    var el = document.createElement("div");
+    el.id = "academiaTour";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "Welcome to Academia");
+    el.style.cssText = "position:fixed;inset:0;z-index:9998;background:linear-gradient(160deg,#162A43 0%,#14607A 62%,#2FAE8F 130%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto";
+    var startX = null;
+    el.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX; startX = null;
+      if (dx < -50 && tourStep < TOUR.length - 1) { tourStep++; renderTourStep(); }
+      else if (dx > 50 && tourStep > 0) { tourStep--; renderTourStep(); }
+    }, { passive: true });
+    document.body.appendChild(el);
+    document.body.style.overflow = "hidden";
+    renderTourStep();
+  }
+  function renderTourReplay() {
+    var host = document.getElementById("view-profile");
+    if (!host || !user) return;
+    var el = document.getElementById("academiaTourReplay");
+    if (!el) {
+      el = document.createElement("section");
+      el.id = "academiaTourReplay";
+      el.style.cssText = "background:#fff;border:1px solid #e3ebef;border-radius:20px;padding:16px 18px;margin:0 0 16px;box-shadow:0 8px 24px rgba(22,42,67,.06);display:flex;align-items:center;justify-content:space-between;gap:12px";
+      var sug = document.getElementById("academiaSuggestions");
+      if (sug && sug.nextSibling) host.insertBefore(el, sug.nextSibling); else host.appendChild(el);
+    }
+    el.innerHTML = '<div><b style="color:#162A43">👋 Welcome tour</b><div style="color:#5b6b7a;font-size:13px">Jobs · Events · CV &amp; dissertation help</div></div>' +
+      '<button type="button" data-tour-replay style="min-height:46px;border:0;border-radius:999px;background:#14607A;color:#fff;padding:11px 18px;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer;white-space:nowrap">See welcome tour</button>';
+    el.querySelector("[data-tour-replay]").addEventListener("click", function () { showTour(true); });
   }
 
   /* ---------- Suggestions: students -> admin panel ---------- */
@@ -344,6 +424,8 @@
     }).then(function () {
       suggestRating = 0;
       renderSuggestionCard();
+            renderTourReplay();
+            setTimeout(function () { showTour(false); }, 600);
       if (typeof window.toast === "function") window.toast("Suggestion sent ✓ Thank you!");
       if (isAdmin()) loadDashboard();
     }).catch(function (err) {
@@ -667,6 +749,8 @@
         var mv = keepMsg ? keepMsg.value : "", cv = keepCat ? keepCat.value : "";
         suggestRating = parseInt(sr.getAttribute("data-suggest-rating"), 10) || 0;
         renderSuggestionCard();
+            renderTourReplay();
+            setTimeout(function () { showTour(false); }, 600);
         var m2 = document.getElementById("academiaSuggestMessage");
         var c2 = document.getElementById("academiaSuggestCategory");
         if (m2) m2.value = mv;
@@ -733,6 +817,8 @@
             loadApproved();
             renderMySubs();
             renderSuggestionCard();
+            renderTourReplay();
+            setTimeout(function () { showTour(false); }, 600);
             sync().then(function () { if (isAdmin()) loadDashboard(); });
             clearInterval(syncTimer);
             syncTimer = setInterval(sync, 30000);
