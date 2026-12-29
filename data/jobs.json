@@ -1,7 +1,255 @@
 {
- "updated_at": "2026-12-28",
- "source_note": "Academia jobs checked 28 Dec 2026 night — Kerala Arabic/Islamic/English teaching, online Qur’an/Arabic, education coordination and Kerala administration. Official sites, Kerala PSC, college Instagram and trusted portals checked; expired/unverifiable removed, gaps marked honestly.",
+ "updated_at": "2026-12-29",
+ "source_note": "Academia jobs checked 29 Dec 2026 — Kerala Arabic/Islamic/English teaching, online Qur'an/Arabic, education coordination and Kerala administration. Official sites, Kerala PSC, college/school Instagram and trusted portals checked; expired/unverifiable removed, gaps marked honestly.",
  "jobs": [
+  {
+   "id": "heavens-arabic-poovar",
+   "title": "Arabic Teacher — Preschool",
+   "org": "Heavens Preschool",
+   "place": "Poovar, Thiruvananthapuram",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies",
+    "Schools"
+   ],
+   "fresher": true,
+   "experience": "No experience bar stated in the post",
+   "qualification": "Degree in Arabic or Afzal Ul Ulama preferable; good communication and classroom management; passion for early childhood education. No B.Ed stated",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "anyQual": false,
+   "arabic": true,
+   "salary": "Salary not stated",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Posted 28 Dec 2026 — no deadline stated",
+   "warning": "Preschool level, far south Kerala — confirm salary and relocation before accepting.",
+   "tags": [
+    "Arabic",
+    "Preschool",
+    "Fresher-friendly"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "desc": "Arabic teacher for preschool children at Heavens Preschool, Poovar. Send CV on WhatsApp +91 96332 43029.",
+   "links": [
+    {
+     "label": "WhatsApp CV — +91 96332 43029",
+     "url": "https://wa.me/919633243029",
+     "primary": true
+    },
+    {
+     "label": "School post",
+     "url": "https://www.instagram.com/p/DhgDFyvvMp3/",
+     "primary": false
+    }
+   ],
+   "grad": 1
+  },
+  {
+   "id": "alkhair-english-teacher-online",
+   "title": "English Language Teacher (Online)",
+   "org": "Al Khair Educational Foundation",
+   "place": "Online — teach from anywhere",
+   "districts": [
+    "Remote / Online"
+   ],
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching"
+   ],
+   "fresher": true,
+   "experience": "Teaching qualification or experience; ESL/EFL preferred",
+   "qualification": "Excellent spoken English with a teaching qualification or teaching experience; ESL/EFL background preferred",
+   "quals": [
+    "English"
+   ],
+   "anyQual": false,
+   "arabic": false,
+   "salary": "Salary not stated",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Hiring now — checked 29 Dec 2026, no deadline stated",
+   "warning": "Qualified freshers can apply; spoken English must be genuinely strong.",
+   "tags": [
+    "Remote / Online",
+    "Hiring now",
+    "English"
+   ],
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "desc": "Teach English online. Employer careers page says hiring now and replies within 3 working days.",
+   "links": [
+    {
+     "label": "Apply — employer careers page",
+     "url": "https://alkhairedu.com/careers",
+     "primary": true
+    }
+   ],
+   "grad": 3
+  },
+  {
+   "id": "cet-clerk-data-entry-trivandrum",
+   "title": "Clerk-cum-Data Entry Operator",
+   "org": "College of Engineering Trivandrum (CET)",
+   "place": "Sreekaryam, Thiruvananthapuram",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "fresher": true,
+   "experience": "No experience prescribed in the official notice",
+   "qualification": "Plus Two / PDC with computer knowledge and Data Entry & Word Processing certificate (as per official notice)",
+   "quals": [
+    "Plus Two"
+   ],
+   "anyQual": false,
+   "arabic": false,
+   "salary": "₹840/day, max ₹22,680/month (stated) — 13 anticipated vacancies, daily wage",
+   "fee": "Application fee ₹100 — verify payment route in the official notice before paying",
+   "lastDate": "2027-01-06",
+   "lastDateLabel": "Apply online by 6 Jan 2027",
+   "warning": "Temporary unsanctioned daily-wage post paid from non-government funds — not a permanent government post. Apply only via cet.ac.in.",
+   "tags": [
+    "Data entry",
+    "Daily wage",
+    "Fresher-friendly"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "desc": "Clerk-cum-Data Entry Operator at CET, Sreekaryam (notice CET/1384/2026-B4 dated 27 Dec 2026). Online application only through the college website.",
+   "links": [
+    {
+     "label": "Official notification (PDF)",
+     "url": "https://www.cet.ac.in/wp-content/uploads/2026/12/clerkcumdatentrynot28122026.pdf",
+     "primary": true
+    },
+    {
+     "label": "College website",
+     "url": "https://www.cet.ac.in",
+     "primary": false
+    }
+   ],
+   "grad": 0
+  },
+  {
+   "id": "k11-front-office-admin-kochi",
+   "title": "Front Office & Admin Executive",
+   "org": "K11 Fitness Academy",
+   "place": "Palarivattom, Kochi, Ernakulam",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Experience level not clearly stated (listed Mid-Senior) — not marked fresher-eligible",
+   "qualification": "Good communication and MS Office skills; degree/years not stated in the listing",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": true,
+   "arabic": false,
+   "salary": "₹20,000–₹25,000 CTC/month (stated), full-time, 6 days/week",
+   "fee": "No fee stated — never pay a registration fee without verifying the employer",
+   "lastDate": null,
+   "lastDateLabel": "Found 28 Dec 2026 — no deadline stated, confirm still open",
+   "warning": "Confirm role, salary and experience expectation directly with the academy before travelling.",
+   "tags": [
+    "Front office",
+    "Full-time"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "desc": "Front office and administration at K11 Fitness Academy, Palarivattom. Send CV to cv@keleven.com or call +91 93261 93104 / +91 91677 51454.",
+   "links": [
+    {
+     "label": "Apply on LinkedIn",
+     "url": "https://www.linkedin.com/jobs/view/front-office-admin-executive-at-k11-fitness-academy-4504702203",
+     "primary": true
+    }
+   ],
+   "grad": 2
+  },
+  {
+   "id": "simet-confidential-assistant-kannur",
+   "title": "Confidential Assistant to Principal — SI-MET Colleges (Kannur)",
+   "org": "State Institute of Medical Education and Technology (SI-MET)",
+   "place": "Dharmadam & Taliparamba, Kannur",
+   "districts": [
+    "Kannur"
+   ],
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "fresher": false,
+   "experience": "Experience not stated, but KGTE typewriting/shorthand certificates are required",
+   "qualification": "Any degree with KGTE typewriting and shorthand certificates (as per official notice)",
+   "quals": [
+    "Degree"
+   ],
+   "anyQual": true,
+   "arabic": false,
+   "salary": "₹24,590/month consolidated (stated) — 2 posts, 1-year contract",
+   "fee": "Application fee as per official notice — check the PDF before paying",
+   "lastDate": "2027-01-08",
+   "lastDateLabel": "Apply by 8 Jan 2027, before 5:00 PM",
+   "warning": "Apply only via the official form and fee route in the notice (www.simet.in).",
+   "tags": [
+    "Government",
+    "Contract"
+   ],
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "desc": "Confidential Assistant to the Principal at SI-MET colleges in Dharmadam and Taliparamba, Kannur district, 1-year contract.",
+   "links": [
+    {
+     "label": "Official notification (PDF)",
+     "url": "https://simet.in/storage/2026/12/IKERPSU0000548338_1798111883438-1.pdf",
+     "primary": true
+    }
+   ],
+   "grad": 1
+  },
   {
    "fresher": false,
    "experience": "Qualification-based",
@@ -87,7 +335,7 @@
     "Thiruvananthapuram"
    ],
    "arabic": true,
-   "desc": "Primary Arabic teacher vacancy posted by the school on 24 Dec 2026. Send CV to brightschool76282@gmail.com before 29 Dec 2026.",
+   "desc": "Primary Arabic teacher vacancy posted by the school on 23 Dec 2026. Send CV to brightschool76282@gmail.com before 29 Dec 2026 — last day today.",
    "links": [
     {
      "label": "Email CV — brightschool76282@gmail.com",
@@ -3088,7 +3336,7 @@
   {
    "fee": "Application fee ₹500 General / ₹250 SC-ST (official notice)",
    "lastDate": "2027-01-08",
-   "warning": "Confirm the full notice and application form on simet.in before applying.",
+   "warning": "Apply only via the official form and fee route in the notice (www.simet.in).",
    "regions": [
     "Kerala",
     "India"
@@ -3100,7 +3348,7 @@
    "id": "simet-confidential-assistant-thiruvananthapuram",
    "title": "Confidential Assistant to Principal — SI-MET Colleges",
    "org": "State Institute of Medical Education and Technology (SI-MET)",
-   "place": "Thiruvananthapuram district",
+   "place": "Neyyattinkara / Muttathara / Varkala, Thiruvananthapuram",
    "districts": [
     "Thiruvananthapuram"
    ],
@@ -3124,11 +3372,11 @@
     "KGTE required",
     "Contract"
    ],
-   "desc": "Confidential Assistant to the Principal in SI-MET colleges in Thiruvananthapuram district, 1-year contract.",
+   "desc": "Confidential Assistant to the Principal in SI-MET colleges at Neyyattinkara, Muttathara and Varkala (3 posts), 1-year contract. Apply by 8 Jan 2027 before 5:00 PM as per the official notice.",
    "links": [
     {
-     "label": "Notification summary — confirm on simet.in",
-     "url": "https://jobdikhao.com/jobs/government/state-institute-of-medical-education-and-technology-si-met-kerala/confidential-assistant-ca-to-principal-d64a016a",
+     "label": "Official notification (PDF)",
+     "url": "https://simet.in/storage/2026/12/IKERPSU0000548236_1798112030121-1.pdf",
      "primary": true
     }
    ]
