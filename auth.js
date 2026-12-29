@@ -157,6 +157,7 @@
     var so = document.getElementById("academiaSignOut");
     if (so) so.addEventListener("click", function () { auth.signOut(); });
     updateIdentity();
+    renderSuggestionCard();
   }
   function updateAvatars() {
     if (!user) return;
@@ -246,11 +247,153 @@
         " " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) : "—";
     } catch (e) { return "—"; }
   }
+
+  /* ---------- Suggestions: students -> admin panel ---------- */
+  var suggestRating = 0;
+  function suggestionSection() {
+    var host = document.getElementById("view-profile");
+    if (!host) return null;
+    var el = document.getElementById("academiaSuggestions");
+    if (!el) {
+      el = document.createElement("section");
+      el.id = "academiaSuggestions";
+      el.setAttribute("aria-label", "Send a suggestion");
+      el.style.cssText = "background:#fff;border:1px solid #e3ebef;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 8px 24px rgba(22,42,67,.06)";
+      var authCard = document.getElementById("academiaAuthCard");
+      if (authCard && authCard.nextSibling) host.insertBefore(el, authCard.nextSibling);
+      else host.appendChild(el);
+    }
+    return el;
+  }
+  function renderSuggestionCard() {
+    var el = suggestionSection();
+    if (!el) return;
+    if (!user) { el.style.display = "none"; return; }
+    el.style.display = "";
+    var cats = ["App improvement", "Jobs", "Events", "CV / Dissertation", "Other"];
+    var stars = "";
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button type="button" data-suggest-rating="' + i + '" aria-label="' + i + ' stars" ' +
+        'style="min-width:44px;min-height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:' +
+        (i <= suggestRating ? "#9CC63B" : "#c7d5dd") + '">★</button>';
+    }
+    el.innerHTML =
+      '<h2 style="margin:0 0 4px;color:#162A43;font-size:19px">💡 Send suggestion</h2>' +
+      '<p style="margin:0 0 14px;color:#5b6b7a;font-size:14px">Tell us what to improve. It goes straight to the Academia admin panel.</p>' +
+      '<label style="display:block;font-size:13px;font-weight:700;color:#14607A;margin-bottom:6px">Category</label>' +
+      '<select id="academiaSuggestCategory" style="width:100%;min-height:48px;padding:10px 14px;border:1px solid #d7e2e8;border-radius:14px;font:600 14px Montserrat,system-ui,sans-serif;color:#162A43;background:#fff;margin-bottom:12px">' +
+      cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("") + "</select>" +
+      '<label style="display:block;font-size:13px;font-weight:700;color:#14607A;margin-bottom:6px">Your suggestion *</label>' +
+      '<textarea id="academiaSuggestMessage" rows="4" maxlength="1000" placeholder="Example: Add more Arabic teacher jobs in Malappuram…" ' +
+      'style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #d7e2e8;border-radius:14px;font:400 15px Montserrat,system-ui,sans-serif;color:#162A43;resize:vertical"></textarea>' +
+      '<div style="display:flex;align-items:center;gap:2px;margin:8px 0 4px"><span style="font-size:13px;font-weight:700;color:#14607A;margin-right:6px">Rating (optional)</span>' + stars + "</div>" +
+      '<p id="academiaSuggestError" style="display:none;color:#b3261e;font-size:13px;font-weight:600;margin:8px 0"></p>' +
+      '<button type="button" data-suggest-submit style="width:100%;min-height:50px;border:0;border-radius:999px;background:linear-gradient(120deg,#14607A,#2FAE8F);color:#fff;font:700 15px Montserrat,system-ui,sans-serif;cursor:pointer">💡 Send suggestion</button>' +
+      '<div id="academiaMySuggestions" style="margin-top:18px"></div>';
+    renderMySuggestions();
+  }
+  function suggestionStatusChip(status) {
+    var c = status === "done" ? "#2FAE8F" : (status === "read" ? "#14607A" : "#b7791f");
+    var label = status === "done" ? "DONE ✓" : (status === "read" ? "READ" : "NEW");
+    return '<span style="color:' + c + ';font-size:12px;font-weight:800">' + label + "</span>";
+  }
+  function renderMySuggestions() {
+    var host = document.getElementById("academiaMySuggestions");
+    if (!host || !db || !user) return;
+    host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My suggestions</h3><p style="color:#5b6b7a;font-size:13px">Loading…</p>';
+    db.collection("suggestions").where("uid", "==", user.uid).limit(50).get()
+      .then(function (snap) {
+        var docs = [];
+        snap.forEach(function (doc) { docs.push(doc); });
+        docs.sort(function (a, b) { return tsMs(b.data().createdAt) - tsMs(a.data().createdAt); });
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My suggestions (' + docs.length + ")</h3>" +
+          (docs.length ? docs.map(function (doc) {
+            var d = doc.data() || {};
+            return '<div style="padding:10px 0;border-top:1px solid #eef3f6">' +
+              '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+              '<span style="background:#F4F7F9;border:1px solid #e3ebef;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;color:#14607A">' + esc(d.category || "Other") + "</span>" +
+              suggestionStatusChip(d.status || "new") +
+              (d.rating ? '<span style="color:#9CC63B;font-size:13px">' + "★".repeat(d.rating) + "</span>" : "") + "</div>" +
+              '<p style="color:#162A43;font-size:14px;margin:6px 0 2px;white-space:pre-wrap">' + esc(d.message || "") + "</p>" +
+              '<div style="color:#8496a5;font-size:12px">' + fmtDate(d.createdAt) + "</div></div>";
+          }).join("")
+          : '<p style="color:#5b6b7a;font-size:13px">No suggestions yet. Your ideas help Academia improve.</p>');
+      })
+      .catch(function (err) {
+        host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My suggestions</h3>' +
+          '<p style="color:#b3261e;font-size:13px">Could not load (' + esc(err && err.code ? err.code : "error") +
+          "). Admin may need to republish Firestore rules.</p>";
+      });
+  }
+  function submitSuggestion() {
+    var msgEl = document.getElementById("academiaSuggestMessage");
+    var catEl = document.getElementById("academiaSuggestCategory");
+    var errEl = document.getElementById("academiaSuggestError");
+    var message = msgEl ? msgEl.value.trim() : "";
+    function showErr(t) { if (errEl) { errEl.textContent = t; errEl.style.display = "block"; } }
+    if (!message) { showErr("Please write your suggestion first."); if (msgEl) msgEl.focus(); return; }
+    if (!db || !user) { showErr("Sign in first, then send your suggestion."); return; }
+    if (errEl) errEl.style.display = "none";
+    db.collection("suggestions").add({
+      uid: user.uid, name: user.displayName || "", email: user.email || "",
+      category: catEl ? catEl.value : "Other",
+      message: message.slice(0, 1000),
+      rating: suggestRating || 0,
+      status: "new",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function () {
+      suggestRating = 0;
+      renderSuggestionCard();
+      if (typeof window.toast === "function") window.toast("Suggestion sent ✓ Thank you!");
+      if (isAdmin()) loadDashboard();
+    }).catch(function (err) {
+      var code = err && err.code ? err.code : "error";
+      showErr("Could not send (" + code + ")." +
+        (code.indexOf("permission") > -1 ? " Admin must republish updated Firestore rules, then try again." : " Check internet and try again."));
+    });
+  }
+  function suggestionAdminRow(doc) {
+    var d = doc.data() || {}, status = d.status || "new";
+    return '<div style="padding:12px 0;border-top:1px solid #eef3f6">' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      '<span style="background:#14607A;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700">💡 ' + esc(d.category || "Other") + "</span>" +
+      suggestionStatusChip(status) +
+      (d.rating ? '<span style="color:#9CC63B;font-size:13px">' + "★".repeat(d.rating) + "</span>" : "") + "</div>" +
+      '<p style="color:#162A43;font-size:14px;margin:6px 0 2px;white-space:pre-wrap">' + esc(d.message || "") + "</p>" +
+      '<div style="color:#8496a5;font-size:12px">By ' + esc(d.name || "Student") + " · " + esc(d.email || "") + " · " + fmtDate(d.createdAt) + "</div>" +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
+      (status === "new" ? '<button data-suggestion-status="' + doc.id + ':read" style="flex:1;min-height:44px;border:1px solid #d7e2e8;border-radius:999px;background:#F4F7F9;color:#162A43;font:700 13px Montserrat,system-ui,sans-serif;cursor:pointer">Mark read</button>' : "") +
+      (status !== "done" ? '<button data-suggestion-status="' + doc.id + ':done" style="flex:1;min-height:44px;border:0;border-radius:999px;background:#2FAE8F;color:#fff;font:700 13px Montserrat,system-ui,sans-serif;cursor:pointer">✓ Done</button>' : "") +
+      '<button data-suggestion-delete="' + doc.id + '" style="min-height:44px;padding:10px 16px;border:1px solid #e3b7b3;border-radius:999px;background:#fff;color:#b3261e;font:700 13px Montserrat,system-ui,sans-serif;cursor:pointer">Delete</button></div></div>';
+  }
+  function updateSuggestion(id, status) {
+    if (!db || !isAdmin()) return;
+    db.collection("suggestions").doc(id).update({
+      status: status,
+      reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      reviewedBy: user.email || ""
+    }).then(function () {
+      loadDashboard(); renderMySuggestions();
+      if (typeof window.toast === "function") window.toast(status === "done" ? "Suggestion marked done ✓" : "Marked read");
+    }).catch(function (err) {
+      alert("Could not update (" + (err && err.code ? err.code : "error") + "). Republish updated Firestore rules.");
+    });
+  }
+  function deleteSuggestion(id) {
+    if (!db || !isAdmin()) return;
+    db.collection("suggestions").doc(id).delete().then(function () {
+      loadDashboard(); renderMySuggestions();
+      if (typeof window.toast === "function") window.toast("Suggestion deleted");
+    }).catch(function (err) {
+      alert("Could not delete (" + (err && err.code ? err.code : "error") + "). Republish updated Firestore rules.");
+    });
+  }
+
   /* ---------- Admin dashboard (Sinan only: ashiquekk16@gmail.com) ----------
      All process in one place: how many students entered, post requests
      waiting for approval + history, CV/dissertation enquiries.
      Enforced by Firestore rules; students/signed-out never see this. */
-  var dash = { students: null, posts: null, enquiries: null, errors: {}, query: "", sort: "joined", loading: false };
+  var dash = { students: null, posts: null, enquiries: null, suggestions: null, errors: {}, query: "", sort: "joined", loading: false };
   function tsMs(ts) { return ts && ts.toMillis ? ts.toMillis() : 0; }
   function startOfDay(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
   function rulesError(err) {
@@ -318,8 +461,10 @@
              Math.max(tsMs(a.data().reviewedAt), tsMs(a.data().createdAt));
     }).slice(0, 30);
     pending.sort(function (a, b) { return tsMs(a.data().createdAt) - tsMs(b.data().createdAt); });
+    var sugg = (dash.suggestions || []).slice().sort(function (a, b) { return tsMs(b.data().createdAt) - tsMs(a.data().createdAt); });
+    var suggNew = sugg.filter(function (d) { return (d.data().status || "new") === "new"; }).length;
     var enqSorted = enq.slice().sort(function (a, b) { return tsMs(b.at) - tsMs(a.at); }).slice(0, 50);
-    var anyError = dash.errors.students || dash.errors.posts || dash.errors.enquiries;
+    var anyError = dash.errors.students || dash.errors.posts || dash.errors.enquiries || dash.errors.suggestions;
     host.innerHTML =
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
       '<h3 style="margin:0;color:#162A43;font-size:19px;flex:1">📊 Admin Dashboard</h3>' +
@@ -335,6 +480,7 @@
       statCard("⏳ Post requests", dash.posts ? pending.length : "—", "waiting approval") +
       statCard("Approved / Rejected", dash.posts ? approved.length + " / " + rejected.length : "—", "post history") +
       statCard("Enquiries", dash.enquiries ? enq.length : "—", "CV · dissertation · WhatsApp") +
+      statCard("💡 New suggestions", dash.suggestions ? suggNew : "—", (dash.suggestions ? sugg.length : "—") + " total from students") +
       "</div>" +
       '<h3 style="margin:22px 0 4px;color:#162A43">⏳ Post requests waiting (' + pending.length + ")</h3>" +
       (dash.errors.posts ? rulesError(dash.errors.posts)
@@ -350,6 +496,10 @@
           '<option value="active"' + (dash.sort === "active" ? " selected" : "") + '>Recently active</option>' +
           '<option value="name"' + (dash.sort === "name" ? " selected" : "") + '>Name A–Z</option></select></div>' +
           '<div id="academiaDashStudents"></div>') +
+      '<h3 style="margin:22px 0 4px;color:#162A43">💡 Suggestions (' + (dash.suggestions ? sugg.length : "—") + (suggNew ? " · " + suggNew + " new" : "") + ")</h3>" +
+      (dash.errors.suggestions ? rulesError(dash.errors.suggestions)
+        : sugg.length ? sugg.slice(0, 50).map(suggestionAdminRow).join("")
+        : '<p style="color:#5b6b7a;font-size:13px">No suggestions yet. Student suggestions appear here.</p>') +
       '<h3 style="margin:22px 0 4px;color:#162A43">💬 Enquiries (' + (dash.enquiries ? enq.length : "—") + ")</h3>" +
       (dash.errors.enquiries ? rulesError(dash.errors.enquiries)
         : enqSorted.length ? enqSorted.map(enquiryRow).join("")
@@ -368,8 +518,8 @@
     var host = document.getElementById("academiaDashboard");
     if (!host || !db || !isAdmin() || dash.loading) return Promise.resolve();
     dash.loading = true;
-    if (!dash.students && !dash.posts && !dash.enquiries)
-      host.innerHTML = '<h3 style="margin:0;color:#162A43">📊 Admin Dashboard</h3><p style="color:#5b6b7a;font-size:13px">Loading students, post requests &amp; enquiries…</p>';
+    if (!dash.students && !dash.posts && !dash.enquiries && !dash.suggestions)
+      host.innerHTML = '<h3 style="margin:0;color:#162A43">📊 Admin Dashboard</h3><p style="color:#5b6b7a;font-size:13px">Loading students, post requests, suggestions &amp; enquiries…</p>';
     function grab(name, query, map) {
       return query.get().then(function (snap) {
         var list = []; snap.forEach(function (doc) { list.push(map(doc)); });
@@ -379,7 +529,8 @@
     return Promise.all([
       grab("students", db.collection("students").limit(500), function (doc) { return doc.data() || {}; }),
       grab("posts", db.collection("pendingPosts").limit(200), function (doc) { return doc; }),
-      grab("enquiries", db.collection("enquiries").limit(200), function (doc) { return doc.data() || {}; })
+      grab("enquiries", db.collection("enquiries").limit(200), function (doc) { return doc.data() || {}; }),
+      grab("suggestions", db.collection("suggestions").limit(200), function (doc) { return doc; })
     ]).then(function () { dash.loading = false; renderDashboard(); });
   }
   function renderPending() { loadDashboard(); }
@@ -498,6 +649,44 @@
       if (b) { e.preventDefault(); signIn(); return; }
       var rf = e.target.closest ? e.target.closest("[data-dash-refresh]") : null;
       if (rf) { loadDashboard(); return; }
+      var so2 = e.target.closest ? e.target.closest("[data-suggest-open]") : null;
+      if (so2) {
+        if (typeof window.go === "function") window.go("profile");
+        setTimeout(function () {
+          var sec = document.getElementById("academiaSuggestions");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          var ta = document.getElementById("academiaSuggestMessage");
+          if (ta) ta.focus();
+        }, 350);
+        return;
+      }
+      var sr = e.target.closest ? e.target.closest("[data-suggest-rating]") : null;
+      if (sr) {
+        var keepMsg = document.getElementById("academiaSuggestMessage");
+        var keepCat = document.getElementById("academiaSuggestCategory");
+        var mv = keepMsg ? keepMsg.value : "", cv = keepCat ? keepCat.value : "";
+        suggestRating = parseInt(sr.getAttribute("data-suggest-rating"), 10) || 0;
+        renderSuggestionCard();
+        var m2 = document.getElementById("academiaSuggestMessage");
+        var c2 = document.getElementById("academiaSuggestCategory");
+        if (m2) m2.value = mv;
+        if (c2 && cv) c2.value = cv;
+        return;
+      }
+      var ss = e.target.closest ? e.target.closest("[data-suggest-submit]") : null;
+      if (ss) { submitSuggestion(); return; }
+      var su = e.target.closest ? e.target.closest("[data-suggestion-status]") : null;
+      if (su) {
+        var parts = su.getAttribute("data-suggestion-status").split(":");
+        updateSuggestion(parts[0], parts[1]);
+        return;
+      }
+      var sd = e.target.closest ? e.target.closest("[data-suggestion-delete]") : null;
+      if (sd) {
+        if (window.confirm("Delete this suggestion?"))
+          deleteSuggestion(sd.getAttribute("data-suggestion-delete"));
+        return;
+      }
       var ap = e.target.closest ? e.target.closest("[data-approve-post]") : null;
       if (ap) { reviewPost(ap.getAttribute("data-approve-post"), "approved"); return; }
       var rj = e.target.closest ? e.target.closest("[data-reject-post]") : null;
@@ -543,6 +732,7 @@
           if (u) {
             loadApproved();
             renderMySubs();
+            renderSuggestionCard();
             sync().then(function () { if (isAdmin()) loadDashboard(); });
             clearInterval(syncTimer);
             syncTimer = setInterval(sync, 30000);

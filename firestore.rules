@@ -4,6 +4,8 @@ rules_version = '2';
 // Students read/write ONLY their own student doc. Job/event submissions go to
 // pendingPosts as "pending" (invisible); only admin can approve/reject.
 // Signed-in students can read approved posts + their own submissions.
+// Student suggestions go to suggestions as "new"; only admin reads all,
+// marks read/done and deletes. Students read only their own suggestions.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -34,6 +36,22 @@ service cloud.firestore {
       // Only admin approves/rejects. Students cannot edit after submitting.
       allow update: if isAdmin()
         && request.resource.data.status in ['pending', 'approved', 'rejected'];
+      allow delete: if isAdmin();
+    }
+    match /suggestions/{id} {
+      // Student sends own suggestion, always starting as new.
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000;
+      // Student reads own suggestions (status); admin reads all.
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      // Only admin marks read/done.
+      allow update: if isAdmin()
+        && request.resource.data.status in ['new', 'read', 'done'];
       allow delete: if isAdmin();
     }
     match /{document=**} {
