@@ -1078,6 +1078,20 @@ body{background:var(--bg)}
   .view.on[data-dir="fwd"],.view.on[data-dir="back"]{animation:none}
 }
 
+/* ===== Bottom bar tap accuracy + compact active (29 Dec 2026) =====
+   Active tab only modestly wider than inactive (was flex:1 vs 48px circles,
+   stretching to ~half the bar and shifting icons away from tap mapping).
+   All tabs share the pill: inactive ~72px, active ~108px on a 390px phone. */
+.bottomnav button[data-nav]{flex:1 1 0}
+.bottomnav button[data-nav].active,.bottomnav button[data-nav].drag-over{flex:1.5 1 0}
+.bottomnav button[data-nav].active .nav-label,.bottomnav button[data-nav].drag-over .nav-label{max-width:64px}
+.bottomnav.no-active button[data-nav]{flex:1 1 0}
+.bottomnav .nav-badge{top:4px;right:calc(50% - 25px)}
+@media(max-width:374px){
+  .bottomnav button[data-nav].active,.bottomnav button[data-nav].drag-over{flex-grow:1.4}
+  .bottomnav button[data-nav].active .nav-label,.bottomnav button[data-nav].drag-over .nav-label{max-width:56px}
+}
+
 /* ===== Today Home + swipe Jobs (2026-12-28) ===== */
 .today-sec{margin:22px 0 0}
 .today-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 12px}
@@ -3962,24 +3976,30 @@ loadExternalData(false);
     if(!tip){tip=document.createElement("span");tip.className="nav-tip";tip.setAttribute("aria-hidden","true");nav.appendChild(tip);}
     return tip;
   }
-  /* float index of finger across equal slots */
+  /* float index of finger by ACTUAL button centres (tabs are not equal
+     width when one is expanded — equal-slot math made Search open Alerts) */
   function floatIndex(clientX){
     var bs=buttons();if(!bs.length)return 0;
-    var nr=nav.getBoundingClientRect();
-    var pad=7,slot=(nr.width-pad*2)/bs.length;
-    var f=(clientX-nr.left-pad)/slot-0.5;
-    return Math.max(0,Math.min(bs.length-1,f));
+    var centres=bs.map(function(b){var r=b.getBoundingClientRect();return r.left+r.width/2;});
+    if(clientX<=centres[0])return 0;
+    if(clientX>=centres[centres.length-1])return bs.length-1;
+    for(var i=0;i<centres.length-1;i++){
+      if(clientX<centres[i+1]){
+        return i+(clientX-centres[i])/(centres[i+1]-centres[i]);
+      }
+    }
+    return bs.length-1;
   }
   function applyMorph(f){
     var bs=buttons();
     bs.forEach(function(b,i){
       var w=reduced?(Math.round(f)===i?1:0):Math.max(0,1-Math.abs(i-f));
       w=w*w*(3-2*w); /* smoothstep */
-      b.style.flexGrow=w.toFixed(3);
+      b.style.flexGrow=(1+0.5*w).toFixed(3);
       b.style.background=w>0.02?("rgba(20,96,122,"+(0.13*w).toFixed(3)+")"):"transparent";
       b.style.color=w>0.5?"#14607A":"";
       var lab=b.querySelector(".nav-label");
-      if(lab){lab.style.maxWidth=(118*w).toFixed(1)+"px";lab.style.opacity=w.toFixed(3);
+      if(lab){lab.style.maxWidth=(64*w).toFixed(1)+"px";lab.style.opacity=w.toFixed(3);
         lab.style.marginLeft=(7*w).toFixed(1)+"px";lab.style.transform="translateX("+(-4*(1-w)).toFixed(1)+"px)";}
       var svg=b.querySelector("svg");
       if(svg)svg.style.transform="scale("+(1+0.14*w).toFixed(3)+")";
@@ -4018,7 +4038,14 @@ loadExternalData(false);
     dragging=true;moved=false;startX=e.clientX;currentView=null;
     try{nav.setPointerCapture(e.pointerId);}catch(err){}
     nav.classList.add("dragging");
-    onMove(e.clientX);
+    var btn=e.target&&e.target.closest?e.target.closest("button[data-nav]"):null;
+    if(btn&&nav.contains(btn)){
+      var btnIdx=buttons().indexOf(btn);
+      activate(btn.getAttribute("data-nav"));
+      applyMorph(btnIdx);
+    }else{
+      onMove(e.clientX);
+    }
     e.preventDefault();
   });
   nav.addEventListener("pointermove",function(e){
@@ -4234,7 +4261,7 @@ document.addEventListener("click", function(e){
   else if(typeof go === "function") go("jobs");
 });
 </script>
-<script src="auth-config.js?v=70"></script>
-<script src="auth.js?v=70"></script>
+<script src="auth-config.js?v=72"></script>
+<script src="auth.js?v=72"></script>
 </body>
 </html>
