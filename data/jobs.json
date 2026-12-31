@@ -1,7 +1,1664 @@
 {
- "updated_at": "2026-12-30",
- "source_note": "Academia jobs checked 30 Dec 2026 — Kerala Arabic/Islamic/English teaching, online Qur'an/Arabic, education coordination and Kerala administration. Official sites, Kerala PSC, college/school Instagram and trusted portals checked; expired/unverifiable listings removed. Kerala PSC LDC not notified yet (expected 31 Dec).",
+ "updated_at": "2026-12-31",
+ "source_note": "Academia jobs checked 31 Dec 2026 — Kerala + Out of State + NGO + Remote. Naukri, LinkedIn, Apna, Shine, NGO Box, DevNetJobs, official sites and school Instagram checked; expired listings removed. Kerala PSC LDC not notified yet on official site this morning (expected 31 Dec).",
  "jobs": [
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-20",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "nlsiu-academic-admin-exec-bengaluru",
+   "title": "Executive – Academic Administration (2 posts)",
+   "org": "National Law School of India University (NLSIU)",
+   "place": "Bengaluru, Karnataka",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "0–3 years; recent graduates encouraged",
+   "qualification": "Graduate any discipline with 55%; PG desirable. No B.Ed needed",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 20 Jan 2027, 5 PM",
+   "tags": [
+    "Out of State",
+    "Fresher-friendly",
+    "Government",
+    "Contract"
+   ],
+   "desc": "Course/LMS/ERP administration, timetables, attendance, exams and helpdesk at NLSIU Bengaluru. Contract 1 year, extendable. Apply via Google form on official page with CV, SOP and 2 references.",
+   "links": [
+    {
+     "label": "Official NLSIU page",
+     "url": "https://www.nls.ac.in/news-events/call-for-applications-executive-academic-administration-02-vacancies/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 2,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "mahindra-university-program-coordinator-hyderabad",
+   "title": "Academic Program Coordinator",
+   "org": "Mahindra University — Centre for Life Sciences",
+   "place": "Hyderabad, Telangana",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "0–3 years; fresh graduates may apply",
+   "qualification": "Good organisational, communication and coordination skills",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted Dec 2026 on LinkedIn — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Fresher-friendly",
+    "Coordinator"
+   ],
+   "desc": "Coordinate academic, research, administrative and operational activities, events, records and reports. Email CV with subject Program Coordinator.",
+   "links": [
+    {
+     "label": "Email CV",
+     "url": "mailto:Balaji.narayanan@mahindrauniversity.edu.in",
+     "primary": true
+    },
+    {
+     "label": "Source listing (LinkedIn)",
+     "url": "https://www.linkedin.com/jobs/view/academic-program-coordinator-at-mahindra-university-4504208496",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 3,
+   "salary": "₹30,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "orchids-bed-freshers-teacher-india",
+   "title": "Teacher — B.Ed Freshers (English / Maths / Science)",
+   "org": "ORCHIDS The International School",
+   "place": "Bengaluru, Hyderabad, Chennai, Mumbai, Pune, Kolkata, Coimbatore, Dindigul",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "0–1 year; freshers welcome",
+   "qualification": "B.Ed any specialisation required",
+   "quals": [
+    "BEd"
+   ],
+   "lastDateLabel": "Posted 3 Dec 2026 on Naukri — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Fresher-friendly",
+    "B.Ed"
+   ],
+   "desc": "Full-time teaching opportunities for B.Ed freshers across ORCHIDS campuses in 8 cities. Apply on Naukri.",
+   "links": [
+    {
+     "label": "Apply on Naukri",
+     "url": "https://www.naukri.com/job-listings-B-Ed-Freshers-Full-Time-Teaching-Opportunities-Kolkata-Pune-Mumbai-All-Areas-ORCHIDS-The-International-School-0-0-to-1-0-years-031226024910",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 4,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "edify-medchal-admission-counsellor",
+   "title": "Admission Counsellor",
+   "org": "Edify School, Medchal (MDN Edify Education)",
+   "place": "Medchal, Hyderabad, Telangana",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "0–5 years; freshers can apply",
+   "qualification": "Communication and convincing skills; qualification not stated in listing",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 19 Dec 2026 on Naukri — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Fresher-friendly",
+    "Admissions"
+   ],
+   "desc": "School admissions counselling at Edify School Medchal. Apply on Naukri.",
+   "links": [
+    {
+     "label": "Apply on Naukri",
+     "url": "https://www.naukri.com/job-listings-Admission-Counsellor-Warangal-Hyderabad-Medchal-Mdn-Edify-Education-0-0-to-5-0-years-191226014684",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 5,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "dot-design-admission-counsellor-chennai",
+   "title": "Admission Counsellor — Junior & Senior",
+   "org": "DOT School of Design",
+   "place": "Ambattur, Chennai, Tamil Nadu",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "Junior 0–2 years; Senior 3+ years",
+   "qualification": "Any degree; Marketing/Business Administration preferred",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 23 Dec 2026 on Naukri — walk-in listing, no deadline stated",
+   "tags": [
+    "Out of State",
+    "Fresher-friendly",
+    "Admissions"
+   ],
+   "desc": "Admissions counselling at a design institution in Chennai. Junior role is fresher-possible. Apply on Naukri.",
+   "links": [
+    {
+     "label": "Apply on Naukri",
+     "url": "https://www.naukri.com/job-listings-Walk-in-Admission-Counsellor-Chennai-DOT-School-Of-Design-0-0-to-4-0-years-231226022537",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-01",
+   "warning": "Eligibility text in listing is unclear — confirm qualification/experience before applying.",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 0,
+   "salary": "₹15,000–₹20,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "shiksha-niketan-admin-exec-bengaluru",
+   "title": "Admin Executive (Female candidates)",
+   "org": "Shiksha Niketan School",
+   "place": "Nandini Layout, Bengaluru, Karnataka",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "Experience not clearly stated — confirm on Apna",
+   "qualification": "Female candidates only, as stated in listing",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 1 Jan 2027",
+   "tags": [
+    "Out of State",
+    "Urgent",
+    "Female only"
+   ],
+   "desc": "School admin executive role in Nandini Layout, Bengaluru. Apply on Apna before 1 Jan 2027.",
+   "links": [
+    {
+     "label": "Apply on Apna",
+     "url": "https://apna.co/job/bengaluru-bangalore/admin-executive-609888214",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-01",
+   "warning": "Verify walk-in is still running on Apna before travelling.",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 1,
+   "salary": "₹12,000–₹30,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "hyder-garden-teachers-front-office-chennai",
+   "title": "Teachers + Front Office Executive",
+   "org": "Hyder Garden Matriculation School (Wadi E Hikmath Educational Trust)",
+   "place": "Jamalia, Chennai, Tamil Nadu",
+   "fields": [
+    "Teaching",
+    "Administration"
+   ],
+   "categories": [
+    "Teaching",
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Not stated in listing — confirm at walk-in",
+   "qualification": "Not stated in listing — carry certificates",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Walk-in to 1 Jan 2027",
+   "tags": [
+    "Out of State",
+    "Urgent",
+    "Walk-in"
+   ],
+   "desc": "Teaching and front-office roles at an Islamic trust school in Chennai. Walk-in to 1 Jan 2027; check Apna listing first.",
+   "links": [
+    {
+     "label": "Listing on Apna",
+     "url": "https://apna.co/job/chennai/teachers-and-front-office-executive-390692595",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 2,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "sujatha-school-admissions-hyderabad",
+   "title": "Admissions Counselor",
+   "org": "Sujatha School (ICSE & ISC), Moinabad",
+   "place": "Moinabad, Hyderabad, Telangana",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "1–3 years school admissions/front-office preferred — not fresher-eligible",
+   "qualification": "Graduate any discipline; fluent English + Telugu + Hindi",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 25 Dec 2026 on Naukri — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Admissions",
+    "Experience required"
+   ],
+   "desc": "Admissions counselling, parent enquiries and front-office support. Apply on Naukri.",
+   "links": [
+    {
+     "label": "Apply on Naukri",
+     "url": "https://www.naukri.com/job-listings-Admissions-Counselor-Hyderabad-Sujatha-Arts-And-Science-Academies-1-0-to-3-0-years-251226012081",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 3,
+   "salary": "₹6,00,000–₹7,00,000/year (employer-provided range)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "cambridge-noida-admissions-counselor",
+   "title": "Admission Counselor",
+   "org": "Cambridge School Noida (CBSE)",
+   "place": "Sector 27, Noida, Delhi NCR",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Mandatory 2–4 years K-12 admissions/front-office — not fresher-eligible",
+   "qualification": "Bachelor's any discipline; Master's/diploma an advantage",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted Dec 2026 on LinkedIn — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Admissions",
+    "Experience required"
+   ],
+   "desc": "School admissions counselling in Noida. Apply on LinkedIn.",
+   "links": [
+    {
+     "label": "Apply on LinkedIn",
+     "url": "https://www.linkedin.com/jobs/view/admissions-counselor-at-the-cambridge-schools-4504423703",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 4,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "kunskapsskolan-admissions-front-office-gurugram",
+   "title": "Admissions & Front Office",
+   "org": "Kunskapsskolan India Schools",
+   "place": "DLF Phase 1 & Sector 70A, Gurugram, Delhi NCR",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "2–5 years front office/admissions/parent relations — not fresher-eligible",
+   "qualification": "School experience preferred",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted Dec 2026 on LinkedIn — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Front office",
+    "Experience required"
+   ],
+   "desc": "Admissions and front-office role across two Gurugram campuses. Apply on LinkedIn.",
+   "links": [
+    {
+     "label": "Apply on LinkedIn",
+     "url": "https://www.linkedin.com/jobs/view/admissions-front-office-at-kunskapsskolan-india-schools-4500727204",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 5,
+   "salary": "₹20,000–₹40,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "birla-open-minds-admin-exec-bengaluru",
+   "title": "School Accountant & Administration Executive",
+   "org": "Birla Open Minds International School, Magadi Road",
+   "place": "Kadabagere, Bengaluru, Karnataka",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Minimum 3 years accounting/bookkeeping — not fresher-eligible",
+   "qualification": "B.Com or equivalent; TallyPrime and Excel",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Published 23 Dec 2026 — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Accounts",
+    "Experience required"
+   ],
+   "desc": "School accounts and administration. Apply via SchoolNaukri with CV, notice period and joining date.",
+   "links": [
+    {
+     "label": "Apply on SchoolNaukri",
+     "url": "https://schoolnaukri.com/jobs/detail/22453",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 0,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "amity-airoli-admission-counsellor",
+   "title": "Admission Counsellor",
+   "org": "Amity International School, Airoli",
+   "place": "Airoli, Navi Mumbai, Maharashtra",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Minimum 5 years admissions/counselling in school/institution — not fresher-eligible",
+   "qualification": "Admissions counselling experience required",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 17 Dec 2026 on Naukri — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Admissions",
+    "Experience required"
+   ],
+   "desc": "Manage school admission process and enrolments. Email CV with subject Application for Admission Counsellor Amity International School, Airoli.",
+   "links": [
+    {
+     "label": "Email CV",
+     "url": "mailto:asharma36@amity.edu",
+     "primary": true
+    },
+    {
+     "label": "Source listing (Naukri)",
+     "url": "https://www.naukri.com/job-listings-admission-counsellor-amity-university-navi-mumbai-5-to-6-years-171226013476",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "From ₹25,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "indira-priyadarshini-admission-frontdesk-bengaluru",
+   "title": "Admission Counsellor & Front Desk Executive",
+   "org": "Indira Priyadarshini School, J.P. Nagar",
+   "place": "J.P. Nagar, Bengaluru, Karnataka",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "2–5 years front office/administration/hospitality/sales — not fresher-eligible",
+   "qualification": "Bachelor's required",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 14 Dec 2026 — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Front office",
+    "Experience required"
+   ],
+   "desc": "Front-office operations and end-to-end admissions, Mon–Fri 8:30–4:30, Sat 9–1:30. Apply via listing.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://www.kitjob.in/job/360660303/admission-counsellor-front-desk-executive-bengaluru",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 2,
+   "salary": "From ₹25,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "jm-international-front-office-greater-noida",
+   "title": "Front Office Executive cum Admission Counselor",
+   "org": "J M International School, Greater Noida West",
+   "place": "Greater Noida, Uttar Pradesh",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "1–3 years school administration/front office/admissions — not fresher-eligible",
+   "qualification": "Relevant front-office/admissions experience",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 19 Dec 2026 — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Front office",
+    "Experience required"
+   ],
+   "desc": "Front desk, parent admission counselling, curriculum/fee/facility guidance. Apply via listing.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://www.kitjob.in/job/361984457/foe-cum-admission-counselor-greater-noida",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 3,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "arete-centre-coordinator-bengaluru",
+   "title": "Centre Coordinator — School Administration",
+   "org": "Arete International School",
+   "place": "Bengaluru, Karnataka",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "School-admin/front-office experience an advantage; organised freshers may apply",
+   "qualification": "Graduate any subject",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Official careers page, Dec 2026 — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Fresher-friendly",
+    "Coordinator"
+   ],
+   "desc": "Centre coordination and school administration at Arete International School. Apply on official careers page.",
+   "links": [
+    {
+     "label": "Official careers page",
+     "url": "https://arisl.in/careers/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": true,
+   "anyQual": false,
+   "grad": 4,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "arete-arabic-teacher-bengaluru",
+   "title": "Arabic Teacher (Aalima / Hafizah)",
+   "org": "Arete International School",
+   "place": "Bengaluru, Karnataka",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "Freshers welcome",
+   "qualification": "BA Islamic Studies or equivalent; correct Tajweed. Page describes a women-educators team — likely female-oriented, confirm",
+   "quals": [
+    "Arabic / Islamic Studies"
+   ],
+   "lastDateLabel": "Official careers page, Dec 2026 — no deadline stated",
+   "tags": [
+    "Out of State",
+    "Fresher-friendly",
+    "Arabic"
+   ],
+   "desc": "Arabic teaching with Tajweed at Arete International School, Bengaluru. Apply on official careers page.",
+   "links": [
+    {
+     "label": "Official careers page",
+     "url": "https://arisl.in/careers/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-04",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 5,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "shrewsbury-india-teaching-leadership-2027",
+   "title": "Teaching, Academic Leadership & Pastoral Roles 2027–28",
+   "org": "Shrewsbury International School India",
+   "place": "Bhopal, Madhya Pradesh",
+   "fields": [
+    "Teaching",
+    "Administration"
+   ],
+   "categories": [
+    "Teaching",
+    "Administration",
+    "Schools",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Suitably qualified and experienced professionals — not fresher-eligible",
+   "qualification": "Relevant teaching/leadership qualification and experience",
+   "quals": [
+    "Degree",
+    "BEd"
+   ],
+   "lastDateLabel": "Apply by 4 Jan 2027",
+   "tags": [
+    "Out of State",
+    "2027–28",
+    "Experience required"
+   ],
+   "desc": "Applications open across teaching, academic leadership and pastoral/boarding roles for 2027–28. Email application and CV.",
+   "links": [
+    {
+     "label": "Email CV",
+     "url": "mailto:hr@shrewsburyindia.in",
+     "primary": true
+    },
+    {
+     "label": "Official careers page",
+     "url": "https://www.shrewsburyindia.in/careers",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 0,
+   "salary": "₹30,000–₹80,000/month / ₹200–500 per class (stated, depends on hours)",
+   "districts": [
+    "Remote / Online"
+   ],
+   "id": "codingal-online-cs-teacher-remote",
+   "title": "Online Computer Science Teacher (UK students)",
+   "org": "Codingal",
+   "place": "Remote — work from home",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Prior EdTech/tutoring/classroom experience mentioned; minimum 50 hrs/month",
+   "qualification": "Graduate CS/IT/Computer Applications (B.Tech/BCA/MCA/M.Tech etc.)",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted Dec 2026 on LinkedIn — part-time, no deadline stated",
+   "tags": [
+    "Remote",
+    "Part-time"
+   ],
+   "desc": "Part-time online computer science classes for UK students. Earnings depend on hours and region. Apply on LinkedIn.",
+   "links": [
+    {
+     "label": "Apply on LinkedIn",
+     "url": "https://in.linkedin.com/jobs/view/online-computer-science-teacher-work-from-home-teach-uk-students-at-codingal-4501682924",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-12",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "room-to-read-admin-associate-maharashtra",
+   "title": "Associate, Administration — NGO",
+   "org": "Room to Read",
+   "place": "Maharashtra (state office)",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Minimum 4 years professional experience — not fresher-eligible",
+   "qualification": "Graduate any discipline; travel within state",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 12 Jan 2027 (estimated deadline in listing)",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Experience required"
+   ],
+   "desc": "Education NGO administration: logistics, procurement, inventory, travel, office operations. Apply via listing.",
+   "links": [
+    {
+     "label": "Source listing (INGO Jobs)",
+     "url": "https://ingojobs.com/job/associate-administration/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-08",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 2,
+   "salary": "₹15,000–₹16,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "smb-foundation-primary-teacher-delhi",
+   "title": "Primary Teacher — NGO",
+   "org": "Stift Mein Beitrag (SMB) Foundation",
+   "place": "Rohini, New Delhi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "Experience not stated in listing — confirm on Apna",
+   "qualification": "D.El.Ed / B.Ed / B.El.Ed preferred",
+   "quals": [
+    "BEd",
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 8 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State"
+   ],
+   "desc": "Teach underprivileged children at an education NGO learning centre in Rohini. Apply on Apna.",
+   "links": [
+    {
+     "label": "Apply on Apna",
+     "url": "https://apna.co/job/new-delhi/primary-teacher-87872157",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 3,
+   "salary": "₹1.8–3.2 LPA (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "young-tinker-field-teacher-stem",
+   "title": "Field Teacher, STEM Education — NGO",
+   "org": "Young Tinker Foundation",
+   "place": "Chennai, Bengaluru, Hyderabad, Wardha, Koraput",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "0–6 years range — freshers can apply",
+   "qualification": "Bachelor's in any discipline",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 4 Dec 2026 — no deadline stated",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Fresher-friendly"
+   ],
+   "desc": "Hands-on STEM teaching in schools across 5 cities. Apply via listing.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://cutshort.io/job/Field-Teacher-STEM-Education-Young-Tinker-Foundation-Chennai-Bengaluru-Bangalore-Hyderabad-WARDHA-MAHARSHTRA-Koraput-Young-Tinker-Foundation-LFUTIqe1?applicationsource=freehire-feed",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 4,
+   "salary": "₹17,000–₹18,000 gross/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "seva-sahayog-teacher-coordinator-pune",
+   "title": "Teacher + Coordinator, Knowledge on Wheels — NGO",
+   "org": "Seva Sahayog",
+   "place": "Pune, Maharashtra (school visits)",
+   "fields": [
+    "Teaching",
+    "Administration"
+   ],
+   "categories": [
+    "Teaching",
+    "Administration",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "1+ year teaching preferred",
+   "qualification": "Science graduate/PG",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "lastDateLabel": "Posted 13 Dec 2026 — open",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Coordinator"
+   ],
+   "desc": "Mobile science lab teaching and coordination in Pune schools. Email CV.",
+   "links": [
+    {
+     "label": "Email CV",
+     "url": "mailto:pune.hr@sevasahyog.org",
+     "primary": true
+    },
+    {
+     "label": "Source listing",
+     "url": "https://developmentwala.org/jobs/teacher-coordinator-seva-sahayog",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 5,
+   "salary": "₹15,000/month (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "vidya-india-center-coordinator-mumbai",
+   "title": "Center Coordinator, Abhyudaya — NGO",
+   "org": "VIDYA India",
+   "place": "Parel, Mumbai, Maharashtra",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "1–3 years education/NGO — not fresher-eligible",
+   "qualification": "MSW / BSW / any graduate / B.Ed",
+   "quals": [
+    "Degree",
+    "BEd"
+   ],
+   "lastDateLabel": "Published 10 Dec 2026 — no deadline stated",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Coordinator",
+    "Experience required"
+   ],
+   "desc": "Coordinate an education centre at Mumbai Public School, Parel. Apply via listing.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://globalsocialworkjobs.com/jobs/center-coordinator-abhyudaya-mumbai-public-school-vidya-india-parel-mumbai",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-17",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 0,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "pratham-community-instructor-shirur",
+   "title": "Community Instructor Mobilizer — NGO",
+   "org": "Pratham Education Foundation",
+   "place": "Shirur, Maharashtra",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "B.Ed + teaching experience preferred",
+   "qualification": "Graduate/PG any discipline",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "lastDateLabel": "Apply by 17 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State"
+   ],
+   "desc": "Community learning instruction and mobilisation with Pratham. Apply via NGO Box listing.",
+   "links": [
+    {
+     "label": "Source listing (NGO Box)",
+     "url": "http://www.ngobox.org/job-detail_Community-Instructor-Mobilizer-Pratham-_110741",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-15",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "magic-bus-life-skills-educator-wb",
+   "title": "Life Skills Educator — NGO",
+   "org": "Magic Bus India Foundation",
+   "place": "Thakurpukur, Maheshtala, South 24 Parganas, West Bengal",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "Experience not stated in listing — confirm on page",
+   "qualification": "Graduation any stream; BSW/MSW preferable",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 15 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State"
+   ],
+   "desc": "Life-skills education for children/youth with Magic Bus. Apply via DevNetJobs listing/form.",
+   "links": [
+    {
+     "label": "Source listing (DevNetJobs)",
+     "url": "https://devnetjobsindia.org/jobdescription.aspx?job_id=311593",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-07",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 2,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "aarunyaa-trainer-delhi",
+   "title": "Trainer — Life Skills / Spoken English (Female) — NGO",
+   "org": "Aarunyaa Foundation",
+   "place": "Jahangirpuri, North Delhi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": true,
+   "experience": "Freshers can also apply; female candidates only",
+   "qualification": "Bachelor's or higher",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 7 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Fresher-friendly",
+    "Female only"
+   ],
+   "desc": "Life-skills and spoken-English training, project 8–12 months. Apply via DevNetJobs listing.",
+   "links": [
+    {
+     "label": "Source listing (DevNetJobs)",
+     "url": "https://devnetjobsindia.org/jobdescription.aspx?job_id=309198",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-23",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 3,
+   "salary": "₹15,000/month + TA on actuals (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "birati-learning-centre-coordinator-wb",
+   "title": "Learning Centre Coordinator — NGO",
+   "org": "Birati Globe Vision Society",
+   "place": "North 24 Parganas, Purba Bardhaman, Purulia, Coochbehar — West Bengal",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Experience not stated in snippet — verify on page",
+   "qualification": "Bachelor's/Master's in Social Work (BSW/MSW)",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "lastDateLabel": "Apply by 23 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Coordinator"
+   ],
+   "desc": "Coordinate NGO learning centres across West Bengal districts. Apply via DevNetJobs listing.",
+   "links": [
+    {
+     "label": "Source listing (DevNetJobs)",
+     "url": "https://devnetjobsindia.org/jobdescription.aspx?job_id=311997",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-22",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 4,
+   "salary": "₹4.5–6.0 LPA (stated)",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "bharatcares-engagement-trainer-up",
+   "title": "Engagement Associate cum Trainer, FutureTech — NGO",
+   "org": "BharatCares (SMEC Trust)",
+   "place": "Varanasi / Meerut, Uttar Pradesh",
+   "fields": [
+    "Teaching",
+    "Administration"
+   ],
+   "categories": [
+    "Teaching",
+    "Administration",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Full criteria on listing page — verify before applying",
+   "qualification": "Graduate-level role; training coordination + student facilitation",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 22 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Trainer"
+   ],
+   "desc": "FutureTech training engagement and student facilitation in UP. Apply via NGO Box listing/form.",
+   "links": [
+    {
+     "label": "Source listing (NGO Box)",
+     "url": "https://ngobox.org/job-detail_Engagement-Associate-cum-Trainer-–-FutureTech-Programs-BharatCares_110686",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-22",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 5,
+   "salary": "Salary not stated",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "sampark-program-coordinator-india",
+   "title": "Program Coordinator — NGO",
+   "org": "Sampark Foundation",
+   "place": "Maharashtra, Haryana, Himachal, Uttarakhand, Jharkhand, UP, Chhattisgarh, Rajasthan",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Postgraduate expected — not fresher-eligible",
+   "qualification": "Postgraduate any field, preferably Social Work",
+   "quals": [
+    "PG"
+   ],
+   "lastDateLabel": "Applications close 22 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Coordinator"
+   ],
+   "desc": "Education programme coordination across 8 states. Apply via listing.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://in.jobsrack.com/jobs/program-coordinator-sampark-foundation-india/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-14",
+   "warning": "",
+   "regions": [
+    "India",
+    "Out of State"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 0,
+   "salary": "₹18,000–₹38,000/month (stated) + ESI/EPF",
+   "districts": [
+    "Out of State"
+   ],
+   "id": "taxashila-special-teachers-bengaluru",
+   "title": "Special Education Teachers (Learning Disability) — NGO",
+   "org": "Taxashila Samajika Hagu Mahila Abhivruddhi Sansthe (R)",
+   "place": "Rajajinagar, Bengaluru, Karnataka",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "NGO",
+    "Out of State"
+   ],
+   "fresher": false,
+   "experience": "Specialisation in Learning Disability required",
+   "qualification": "RCI-recognised 2-year course in Special Education (Learning Disability)",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 14 Jan 2027",
+   "tags": [
+    "NGO",
+    "Out of State",
+    "Special Education"
+   ],
+   "desc": "Special education teaching (LD) in Bengaluru; male and female candidates can apply. Apply via original posting linked in listing.",
+   "links": [
+    {
+     "label": "Source listing",
+     "url": "https://humanitairejobs.org/en/job/devnet-311633-special-teachers/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-05",
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": true,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Malappuram"
+   ],
+   "id": "ansar-padinharangadi-teachers-2027",
+   "title": "Teachers 2027–28 — English, Arabic, Moral Studies",
+   "org": "Ansar School, Padinharangadi",
+   "place": "Padinharangadi, Malappuram",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Arabic & Islamic Studies",
+    "Schools"
+   ],
+   "fresher": false,
+   "experience": "Experience preferred",
+   "qualification": "PG/Degree in subject; B.Ed mandatory; English proficiency",
+   "quals": [
+    "Degree",
+    "PG",
+    "BEd",
+    "Arabic / Islamic Studies",
+    "English"
+   ],
+   "lastDateLabel": "Apply by 5 Jan 2027",
+   "tags": [
+    "Kerala",
+    "2027–28",
+    "B.Ed"
+   ],
+   "desc": "Teacher recruitment 2027–28 including English, Arabic and Moral Studies. Email CV.",
+   "links": [
+    {
+     "label": "Email CV",
+     "url": "mailto:director_hr@ansarschoolpdi.in",
+     "primary": true
+    },
+    {
+     "label": "Official Instagram post",
+     "url": "https://www.instagram.com/p/DhPd6Q8pB8G/",
+     "primary": false
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 2,
+   "salary": "Salary not stated",
+   "districts": [
+    "Kollam"
+   ],
+   "id": "delta-central-admin-officer-kollam",
+   "title": "Administrative Officer — School Administration",
+   "org": "Delta Central School, Yeroor",
+   "place": "Yeroor, Kollam",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Schools"
+   ],
+   "fresher": false,
+   "experience": "Experience not stated in post — confirm with school",
+   "qualification": "Graduate/Postgraduate any discipline; administration, communication, coordination, computer applications",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "lastDateLabel": "Posted 15 Dec 2026 on official Instagram — no deadline stated",
+   "tags": [
+    "Kerala",
+    "School Administration"
+   ],
+   "desc": "School administrative officer role in Kollam. See official Instagram post for apply details.",
+   "links": [
+    {
+     "label": "Official Instagram post",
+     "url": "https://www.instagram.com/p/Dg9nZ_JIsY1/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 3,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "vedhik-academic-coordinator-mentor-kochi",
+   "title": "Academic Coordinator cum Mentor",
+   "org": "Vedhik IAS Academy",
+   "place": "Kochi, Ernakulam",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "fresher": false,
+   "experience": "Experience in Civil Services/competitive-exam preparation",
+   "qualification": "Graduate/Postgraduate; mentoring and coordination skills",
+   "quals": [
+    "Degree",
+    "PG"
+   ],
+   "lastDateLabel": "Posted 15 Dec 2026 on official Instagram — no deadline stated",
+   "tags": [
+    "Kerala",
+    "Coordinator"
+   ],
+   "desc": "Academic coordination and mentoring for civil-services aspirants in Kochi. See official Instagram post.",
+   "links": [
+    {
+     "label": "Official Instagram post",
+     "url": "https://www.instagram.com/p/Dg9-petvf4x/",
+     "primary": true
+    }
+   ]
+  },
   {
    "fee": "Application fee not stated — check official notice",
    "lastDate": null,
@@ -646,53 +2303,6 @@
     }
    ],
    "grad": 1
-  },
-  {
-   "fresher": false,
-   "experience": "Qualification-based",
-   "qualification": "SC only; Master’s Arabic + NET/PhD",
-   "quals": [
-    "Arabic / Islamic Studies"
-   ],
-   "anyQual": false,
-   "salary": "UGC Scale",
-   "fee": "No application fee",
-   "lastDate": "2026-12-30",
-   "lastDateLabel": "URGENT — apply by 30 Dec 2026 midnight",
-   "warning": "SC-only NCA post. Completed Master’s + NET required — PG students not eligible.",
-   "tags": [
-    "Govt",
-    "PSC",
-    "SC only"
-   ],
-   "regions": [
-    "Kerala",
-    "India"
-   ],
-   "remote": false,
-   "fields": [
-    "Teaching"
-   ],
-   "categories": [
-    "Colleges & Institutions",
-    "Teaching",
-    "Arabic & Islamic Studies"
-   ],
-   "id": "psc-arabic-ap-202-2026",
-   "title": "Assistant Professor in Arabic — Cat. 202/2026 (SC only)",
-   "org": "Kerala PSC — Collegiate Education",
-   "place": "Kerala (statewide)",
-   "districts": [],
-   "arabic": true,
-   "desc": "2 vacancies, SC candidates only. Master’s in Arabic 50%+ and NET (PhD exempt), age 22–50. Apply via Thulasi One Time Registration, Cat. 202/2026.",
-   "links": [
-    {
-     "label": "Apply — Kerala PSC",
-     "url": "https://www.keralapsc.gov.in",
-     "primary": true
-    }
-   ],
-   "grad": 0
   },
   {
    "fresher": true,

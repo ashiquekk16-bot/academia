@@ -2709,7 +2709,7 @@ function progDateChip(p){
   if(!p.dateD || p.dateD==="—") return "";
   return '<span class="tile-date">'+esc(p.dateD)+"<small>"+esc(p.dateM||"")+"</small></span>";
 }
-var searchCats = ["All","Arabic & Islamic Studies","Programmes","Jobs","Fresher","Closing soon"];
+var searchCats = ["All","Kerala","Out of State","NGO","Remote","Arabic & Islamic Studies","Programmes","Jobs","Fresher","Closing soon"];
 function renderSearch(){
   $("#searchChips").innerHTML = searchCats.map(function(c){
     return '<button class="chip'+(state.searchFilter===c?" active":"")+'" data-search-chip="'+esc(c)+'" aria-pressed="'+(state.searchFilter===c)+'">'+esc(c)+"</button>";
@@ -2724,11 +2724,15 @@ function renderSearch(){
   });
   openJobs().forEach(function(j){
     var cats = ["Jobs"]; if(j.arabic) cats.push("Arabic & Islamic Studies");
+    if(j.regions.indexOf("Kerala") > -1) cats.push("Kerala");
+    if(j.regions.indexOf("Out of State") > -1) cats.push("Out of State");
+    if(j.categories.indexOf("NGO") > -1 || j.tags.indexOf("NGO") > -1) cats.push("NGO");
+    if(j.remote) cats.push("Remote");
     if(j.fresher) cats.push("Fresher");
     if(daysLeft(j.lastDate) !== null && daysLeft(j.lastDate) <= 10) cats.push("Closing soon");
     tiles.push({id:j.id, title:j.title, org:j.org, logo:j.logo, photo:j.photo, categories:j.categories, fields:j.fields, remote:j.remote, arabic:j.arabic, meta:(j.lastDate?deadlineText(j):j.org), metaIcon:(j.lastDate?"clock":"pin"), icon:"briefcase",
       grad:j.grad, px:"-44px", py:"-58px", dateChip:"", cats:cats, kind:"Job",
-      search:j.title+" "+j.org+" "+j.place, action:'data-open-job="'+j.id+'"'});
+      search:j.title+" "+j.org+" "+j.place+" "+j.regions.join(" ")+" "+j.categories.join(" ")+" "+j.tags.join(" "), action:'data-open-job="'+j.id+'"'});
   });
   var shown = tiles.filter(function(t){
     var okCat = state.searchFilter==="All" || t.cats.indexOf(state.searchFilter) > -1;
@@ -2736,7 +2740,7 @@ function renderSearch(){
     return okCat && okQ;
   });
   var countLine=$("#searchCountLine");
-  if(countLine) countLine.textContent = programmes.length+" programmes • "+openJobs().length+" jobs • Kerala + online";
+  if(countLine) countLine.textContent = programmes.length+" programmes • "+openJobs().length+" jobs • Kerala + Out of State + NGO + Remote";
   $("#searchGrid").innerHTML = shown.length ? shown.map(function(t, i){
     return '<button class="tile'+(i===0?" wide":"")+'" '+t.action+' aria-label="'+esc(t.kind+": "+t.title)+'" style="animation-delay:'+Math.min(i,10)*45+'ms">'+
       '<span class="tile-media" style="background:'+PROG_GRADS[t.grad % PROG_GRADS.length]+';--px:'+t.px+';--py:'+t.py+'">'+photoImg(t)+
@@ -2811,7 +2815,8 @@ function filteredJobs(){
     if(state.jobQuick === "Translation" && j.fields.indexOf("Translation") === -1) return false;
     if(state.jobQuick === "Administration" && j.fields.indexOf("Administration") === -1 && j.categories.indexOf("Administration") === -1) return false;
     if(state.jobQuick === "PSC / Government" && j.categories.indexOf("Government / PSC") === -1) return false;
-    if(state.jobLocation !== "All" && j.regions.indexOf(state.jobLocation) === -1) return false;
+    if(state.jobLocation === "NGO" && j.categories.indexOf("NGO") === -1 && j.tags.indexOf("NGO") === -1) return false;
+    if(state.jobLocation !== "All" && state.jobLocation !== "NGO" && j.regions.indexOf(state.jobLocation) === -1) return false;
     if(state.jobFresher && !j.fresher) return false;
     if(state.jobCategory !== "All categories" && j.categories.indexOf(state.jobCategory) === -1) return false;
     if(state.jobDistrict !== "All districts" && j.districts.indexOf(state.jobDistrict) === -1) return false;
@@ -2866,10 +2871,10 @@ function renderJobChips(){
     var active = state.jobQuick === c;
     return '<button class="chip'+(c==="Arabic & Islamic Studies"?" arabic-chip":"")+(active?" active":"")+'" data-job-quick="'+esc(c)+'" aria-pressed="'+active+'">'+esc(c)+"</button>";
   }).join("");
-  var locations = ["All","Kerala","Remote / Online","Gulf","India"];
+  var locations = ["All","Kerala","Out of State","NGO","Remote / Online"];
   $("#jobLocationChips").innerHTML = "<b>Location</b>" + locations.map(function(c){
     var active = state.jobLocation === c;
-    var label = c === "All" ? "All — Kerala + Remote + Gulf" : c;
+    var label = c === "Remote / Online" ? "Remote" : c;
     return '<button class="chip'+(active?" active":"")+'" data-job-location="'+esc(c)+'" aria-pressed="'+active+'">'+esc(label)+"</button>";
   }).join("");
 }
