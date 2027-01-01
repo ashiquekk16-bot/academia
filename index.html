@@ -1815,6 +1815,8 @@ function normalizeJob(raw, i){
   if(raw.source_url && safeUrl(raw.source_url) !== (links[0] && links[0].url))
     links.push({label:"Source notice", url:safeUrl(raw.source_url)});
   if(!links.length) links.push({label:"Check official notice", url:"#", primary:true});
+  var seenUrls = {};
+  links = links.filter(function(l){ if(seenUrls[l.url]) return false; seenUrls[l.url] = true; return true; });
   if(!links.some(function(l){ return l.primary; })) links[0].primary = true;
   return {
     id: String(raw.id || ("job-" + (i+1))),
@@ -3150,6 +3152,7 @@ function openJobDetail(j){
     '<p style="color:var(--ink2);margin:0 0 14px">'+esc(j.desc)+"</p>"+
     (j.warning ? '<p class="job-warning">'+icon("bell")+esc(j.warning)+"</p>" : "")+
     '<p class="checked-line">'+esc(checkedLabel())+"</p>"+
+    (j.links.some(function(l){ return /\.pdf(\?|$)/i.test(l.url); }) ? '<p class="checked-line">Official PDF opens from the institution website — if it loads slowly, wait a few seconds or try again.</p>' : "")+
     '<div class="detail-actions">'+
       j.links.map(function(link){
         return '<a class="btn '+(link.primary?"primary":"ghost")+'" href="'+link.url+'" target="_blank" rel="noopener" data-apply-link="'+j.id+'">'+esc(link.label)+" "+icon("external")+"</a>";

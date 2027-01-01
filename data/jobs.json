@@ -1,7 +1,1237 @@
 {
- "updated_at": "2026-12-31",
- "source_note": "Academia jobs checked 31 Dec 2026 — Kerala + Out of State + NGO + Remote. Naukri, LinkedIn, Apna, Shine, NGO Box, DevNetJobs, official sites and school Instagram checked; expired listings removed. Kerala PSC LDC not notified yet on official site this morning (expected 31 Dec).",
+ "updated_at": "2027-01-01",
+ "source_note": "Academia jobs checked 1 Jan 2027 — Kerala + Out of State + NGO + Remote. Official sites, Naukri, LinkedIn, Apna, Shine, NGO Box, DevNetJobs and school listings checked; expired listings removed. Kerala PSC LDC was reported in secondary sources but was not yet on the official keralapsc.gov.in notifications page this morning (latest official gazette 30 Dec 2026, Cat. 255–302/2026), so it is not listed as open yet.",
  "jobs": [
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": null,
+   "warning": "Combined listing for several roles — confirm the exact role, qualification and salary with the school before applying. Never pay anyone for a job.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 0,
+   "salary": "Salary not stated",
+   "districts": [
+    "Malappuram"
+   ],
+   "id": "ikids-puthanathani-admin-office-2027",
+   "title": "School Administrative Officer / Office Assistant (+ Teachers, Coordinators)",
+   "org": "iKIDS International School",
+   "place": "Puthanathani, Malappuram",
+   "fields": [
+    "Teaching",
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Teaching",
+    "Schools"
+   ],
+   "fresher": true,
+   "experience": "Fresher / 0–1 years (stated)",
+   "qualification": "Qualification not stated in listing; B.Ed not mentioned — confirm with school",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 30 Dec 2026 for academic year 2027–28 — no deadline stated",
+   "tags": [
+    "Freshers welcome",
+    "School office",
+    "2027–28"
+   ],
+   "desc": "Combined hiring listing: Teachers & Teacher Coordinators, School Administrative Officers & Office Assistants, Social Media Managers & Content Creators for 2027–28. Apply through the listing and confirm which role is open.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.jobsshala.com/jobs/teachers-teacher-coordinators-school-administrative-officers-office-assistants-social-media-managers-content-creators/ikids-international-school-ikidsinternational/ld_98ab824901f3384b5c4db5c9",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "No application fee stated in notification",
+   "lastDate": "2027-01-04",
+   "warning": "Restricted: only women of Kollam district who are Kudumbashree members or from a Kudumbashree member's family. Temporary, daily-wage post.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated (daily-wage basis)",
+   "districts": [
+    "Kollam"
+   ],
+   "id": "kudumbashree-kollam-nrlm-office-2027",
+   "title": "NRLM Office Secretarial Staff (Walk-in)",
+   "org": "Kudumbashree District Mission Office, Kollam",
+   "place": "Kollam",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ],
+   "fresher": true,
+   "experience": "No experience stated",
+   "qualification": "Degree from a recognised university; B.Com + computer knowledge desirable. Age 18–36",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Walk-in interview 4 Jan 2027, 10:30 AM (Advt. KSKLM/10/2025-K1, 30 Dec 2026)",
+   "tags": [
+    "Walk-in",
+    "Government",
+    "Women only — Kollam Kudumbashree"
+   ],
+   "desc": "Temporary daily-wage office secretarial post. Bring application on white paper, biodata, attested qualification copies and Kudumbashree membership/family proof to the District Mission Office, Kollam on 4 Jan 2027 at 10:30 AM. Read the official notification first.",
+   "links": [
+    {
+     "label": "Official notification (PDF)",
+     "url": "https://www.kudumbashree.org/storage//files/pdjc7_vacancy-notification-nrlm-oss-kudumbashree-kollam-district-mission.pdf",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Statewide"
+   ],
+   "id": "al-azhar-ap-aiml-thodupuzha",
+   "title": "Assistant Professor — AI & Machine Learning",
+   "org": "Al-Azhar College of Engineering and Technology",
+   "place": "Thodupuzha, Kerala",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Colleges & Institutions"
+   ],
+   "fresher": false,
+   "experience": "Experience not stated",
+   "qualification": "M.Tech or Ph.D. in relevant discipline; Kerala candidates only. No B.Ed stated",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 30 Dec 2026 — apply immediately",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Apply immediately"
+   ],
+   "desc": "AI & ML faculty post (other engineering departments also listed). Apply via FacultyPlus institution notification.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.facultyplus.com/academic-recruitment-2027-at-al-azhar-college-of-engineering-and-technology-thodupuzha/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Based on qualification & experience — no figure stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "ilahia-ap-aids-muvattupuzha",
+   "title": "Assistant Professor — AI & Data Science",
+   "org": "Ilahia College of Engineering and Technology",
+   "place": "Muvattupuzha, Ernakulam",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Colleges & Institutions"
+   ],
+   "fresher": false,
+   "experience": "As per AICTE norms",
+   "qualification": "B.Tech + M.Tech CSE/IT/AI & Data Science/Cyber Security; AICTE norms",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 29 Dec 2026 — apply immediately",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Apply immediately"
+   ],
+   "desc": "AI & Data Science faculty post. Apply via FacultyPlus institution notification.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.facultyplus.com/assistant-professor-recruitment-2027-at-ilahia-college-of-engineering-and-technology-ernakulam/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Statewide"
+   ],
+   "id": "eminent-ai-trainer-kerala",
+   "title": "Data Science / AI Trainer",
+   "org": "Eminent Edu Skills",
+   "place": "Kerala (city not stated)",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": true,
+   "experience": "0–1 year trainer experience; freshers welcome",
+   "qualification": "Python, Data Science, NLP, AI/ML, Django; degree not stated",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 27 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Fresher-friendly"
+   ],
+   "desc": "Create and deliver AI/Data Science training, help students in practical sessions. Confirm city before applying.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.shine.com/jobs/data-science-ai-trainer/eminent-edu-skills/20475334?jobtype=cr&position_in_results=20",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Statewide"
+   ],
+   "id": "obsqura-aiml-trainer-kerala",
+   "title": "AI/ML Trainer",
+   "org": "Obsqura Zone",
+   "place": "Thiruvananthapuram / Kochi / Kozhikode",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Not stated",
+   "qualification": "Qualification/experience not stated in poster",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 26 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala"
+   ],
+   "desc": "AI/ML Trainer hiring announced on official Instagram. Confirm qualification and centre before applying.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.instagram.com/p/DhZf3nynSpr/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "₹15,000–₹25,000/month (stated)",
+   "districts": [
+    "Kozhikode"
+   ],
+   "id": "route-data-ai-trainer-kozhikode",
+   "title": "Data Analytics & AI Trainer",
+   "org": "Route Upskill Academy",
+   "place": "HiLITE Business Park, Kozhikode",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Minimum 2 years teaching Data Analytics/Data Science/related",
+   "qualification": "Excel, Power BI, SQL, Python, ML/GenAI/Agentic AI; degree not explicitly stated",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 23 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Experience required"
+   ],
+   "desc": "Teach data analytics, ML, Generative AI and Agentic AI with practical sessions.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.kitjob.in/job/362703764/data-analytics-ai-trainer-kozhikode",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Thrissur"
+   ],
+   "id": "galtech-ai-trainer-thrissur",
+   "title": "AI, Data Science & Full Stack Trainer",
+   "org": "GALTech School of Technology",
+   "place": "Koratty, Thrissur",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Minimum 1+ year; immediate joiners preferred",
+   "qualification": "Degree not stated; AI/Data Science/Full Stack skills",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 23 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala"
+   ],
+   "desc": "Trainer cum Developer role. Apply via official LinkedIn post.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.linkedin.com/posts/galtech-school_hiring-galtechschool-aitrainer-activity-7541460331345330176-7P5J",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated by employer",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "quest-ai-mentor-kochi",
+   "title": "AI Engineer / AI Mentor",
+   "org": "Quest Innovative Solutions (QIS Academy)",
+   "place": "Kadavathra, Kochi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": true,
+   "experience": "0–2 years",
+   "qualification": "B.Tech/B.E. CSE/ECE/IT/AI&DS/AI&ML or MCA/M.Tech/M.Sc.; Malayalam fluency mandatory",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 21 Dec 2026 on Naukri — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Fresher-friendly",
+    "Malayalam"
+   ],
+   "desc": "Train and mentor students in GenAI, LLMs, Agentic AI, RAG and AI projects; curriculum and materials.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.naukri.com/job-listings-AI-Engineer-and-AI-Mentor-Kochi-Quest-Innovative-Solutions-0-0-to-2-0-years-211226013969",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "₹15,000–₹25,000/month (stated)",
+   "districts": [
+    "Thrissur"
+   ],
+   "id": "industrial-robotics-ai-trainer-thrissur",
+   "title": "Robotics & AI Trainer",
+   "org": "Industrial Robotics Institute",
+   "place": "Thrissur, Kerala",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Schools"
+   ],
+   "fresher": true,
+   "experience": "Freshers can apply",
+   "qualification": "Diploma/B.Tech EEE/ECE/CSE/Mech/Mechatronics or BCA/MCA/B.Sc. Electronics/AI",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 20 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Fresher-friendly",
+    "Schools"
+   ],
+   "desc": "Teach school students robotics, programming, Python, electronics and AI fundamentals; guide projects.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.kitjob.in/job/362181120/robotics-ai-trainer-freshers-can-apply-thrissur",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "As per industry standards — no figure stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "smec-aiml-trainer-kochi",
+   "title": "AI/ML Trainer",
+   "org": "SMEC Technologies",
+   "place": "Kaloor, Kochi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "2+ years AI/ML/Data Science/Python or 2+ years AI/ML training",
+   "qualification": "Bachelor’s/Master’s CS/Data Science/Engineering/Mathematics or related",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 19 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Experience required"
+   ],
+   "desc": "Deliver Data Science and AI/ML programmes including GenAI, LLM/RAG and prompt engineering.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.kitjob.in/job/361864579/ai-ml-trainer-kaloor",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "₹10,000–₹20,000/month (stated)",
+   "districts": [
+    "Thrissur"
+   ],
+   "id": "inker-ai-facilitator-thrissur",
+   "title": "AI Facilitator",
+   "org": "Inker Robotics",
+   "place": "Thrissur, Kerala",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": true,
+   "experience": "Freshers and experienced welcome",
+   "qualification": "Preferred Diploma/B.Tech/M.Tech CS/AI/Data Science/IT/Electronics or related",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 19 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Fresher-friendly"
+   ],
+   "desc": "AI sessions for schools, colleges, universities, FDPs and professional training.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.kitjob.in/job/362005082/ai-facilitator-thrissur",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Statewide"
+   ],
+   "id": "ictak-knowledge-officer-ai",
+   "title": "Knowledge Officer — AI/ML & Data Science",
+   "org": "ICT Academy of Kerala (ICTAK)",
+   "place": "Thiruvananthapuram / Koratty / Kozhikode",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Colleges & Institutions"
+   ],
+   "fresher": false,
+   "experience": "3+ years industry OR 5+ years training",
+   "qualification": "M.Tech/M.E./MCA/M.Sc. relevant fields; Python, ML/DL, GenAI, prompt engineering",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Official poster 16 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Government-linked",
+    "Experience required"
+   ],
+   "desc": "Hands-on AI/ML training, mentoring and curriculum/content. Apply via ICTAK careers as directed in poster.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.instagram.com/p/Dg_7ndoPWzr/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Kozhikode"
+   ],
+   "id": "ipcs-ai-data-trainer-calicut",
+   "title": "AI & Data Science Trainer",
+   "org": "IPCS Global",
+   "place": "Calicut / Kozhikode",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": true,
+   "experience": "Freshers with strong fundamentals/projects OR experienced minimum 2 years",
+   "qualification": "Degree/PG CS/IT/Data Science/AI/related; GenAI/LLM/RAG/AI Agents; Malayalam & English",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted Dec 2026 — joining January 2027, no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Fresher-friendly"
+   ],
+   "desc": "AI & Data Science trainer role in Calicut. Strong fresher projects can help.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.linkedin.com/jobs/view/ai-data-science-trainer-at-ipcs-global-4498711650",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-15",
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "kristhujyothy-stem-ai-educator",
+   "title": "Primary STEM, AI & Robotics Educator",
+   "org": "Kristhujyothy International School",
+   "place": "Kothamangalam, Ernakulam",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Schools"
+   ],
+   "fresher": false,
+   "experience": "1–3 years hands-on robotics/coding kits",
+   "qualification": "B.Tech / B.Sc. Computer Science/IT / BCA; B.Ed not listed",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Apply by 15 Jan 2027",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Schools"
+   ],
+   "desc": "Primary STEM, AI and robotics teaching in school. Official careers page.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.kristhujyothy.com/careers.php",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "daiviksoft-ai-academy-instructor-kochi",
+   "title": "Technical Trainer / AI Academy Instructor",
+   "org": "Daiviksoft Technologies",
+   "place": "Kochi, Kerala",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "2–3 years in technical training institutes",
+   "qualification": "Bachelor’s/Master’s CS/AI/Data Science/IT",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "LinkedIn listing checked Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Experience required"
+   ],
+   "desc": "Deliver AI, ML and Generative AI training programmes.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.linkedin.com/jobs/view/technical-trainer-at-daiviksoft-technologies-4504981676",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "finprov-ai-trainer-kochi",
+   "title": "AI Trainer / AI Mentor",
+   "org": "Finprov Learning",
+   "place": "Kochi, Kerala",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "3–6 years AI/automation/training/consulting",
+   "qualification": "Bachelor’s/Master’s CS/AI/IT/Engineering preferred; GenAI tools, prompt engineering, AI agents",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 7 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Experience required"
+   ],
+   "desc": "Classroom and online AI training, workshops, student project mentoring and curriculum.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.shine.com/jobs/ai-trainer-ai-mentor/finprov-learning/20199597",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "opscloud-genai-prompt-trainer-kochi",
+   "title": "Generative AI & Prompt Engineering Trainer",
+   "org": "OpsCloud Technologies",
+   "place": "Infopark, Kochi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Not stated; full-time / part-time / contract",
+   "qualification": "Qualification/experience not stated in post",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 7 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "GenAI",
+    "Prompt Engineering"
+   ],
+   "desc": "Practical Generative AI and prompt engineering training. Confirm eligibility before applying.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.linkedin.com/posts/opscloud-technologies_hiring-generativeai-promptengineering-activity-7535667421404221440-C2vv",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": "2027-01-02",
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "id": "edulayne-ai-trainer-kochi",
+   "title": "AI Trainer",
+   "org": "Edulayne Info Solutions Pvt. Ltd.",
+   "place": "Unnichira Junction, Kochi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Minimum 1 year experience",
+   "qualification": "Qualification not stated in flyer",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Walk-in 2 Jan 2027; posted 23 Dec 2026",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Walk-in"
+   ],
+   "desc": "AI Trainer walk-in. Check official Instagram post for venue/time before going.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.instagram.com/p/DhSUWjTiyc4/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Kerala"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Pathanamthitta"
+   ],
+   "id": "musaliar-ap-aiml-pathanamthitta",
+   "title": "Assistant / Associate Professor — AI & ML",
+   "org": "Musaliar College of Engineering and Technology",
+   "place": "Pathanamthitta, Kerala",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Colleges & Institutions"
+   ],
+   "fresher": false,
+   "experience": "Not stated; immediate joining",
+   "qualification": "AI & ML: B.Tech, M.Tech, Ph.D. listed; Kerala candidates preferred",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 12 Dec 2026 — apply immediately",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Kerala",
+    "Apply immediately"
+   ],
+   "desc": "CSE (AI & ML) faculty post. Apply via FacultyPlus institution notification.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.facultyplus.com/teaching-jobs-2026-at-musaliar-college-of-engineering-and-technology-pathanamthitta-2/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Verify employer in writing before paying anything — genuine employers do not charge registration/training fees.",
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Not disclosed — listing says attractive remuneration",
+   "districts": [
+    "Remote / Online"
+   ],
+   "id": "hike-online-tutor-ai-kerala",
+   "title": "Online Tutor — AI Integrated Training",
+   "org": "HIKE Learning Platform",
+   "place": "Work from home — Kerala only",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Schools"
+   ],
+   "fresher": true,
+   "experience": "No teaching experience needed",
+   "qualification": "Freshers, homemakers and students; KG–Plus Two incl. Arabic/English/Malayalam; training stated",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 11 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Remote / Online",
+    "Kerala",
+    "Fresher-friendly"
+   ],
+   "desc": "Online AI-integrated tutoring, flexible hours, Kerala only. Verify in writing; never pay registration/training fee.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.instagram.com/reel/DgzuWvGIaNf/",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Official page says candidates still studying are not allowed — honest gap for current students.",
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated on official page",
+   "districts": [
+    "Remote / Online"
+   ],
+   "id": "brightchamps-genai-educator-remote",
+   "title": "Generative AI Educator",
+   "org": "BrightCHAMPS",
+   "place": "Remote — India (contract)",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Experience varies by programme; minimum 4 hrs/day, 6-day week stated",
+   "qualification": "Teach ages 6–16 online; technical + mock + HR rounds; page says candidates still studying or teaching at another edtech are not allowed",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Official careers page checked 31 Dec 2026 — confirm vacancy still accepting",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Remote / Online",
+    "GenAI"
+   ],
+   "desc": "Generative AI educator for children, online from home. Confirm current opening on official page before applying.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://brightchamps.com/en-in/careers-teacher",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Remote / Online"
+   ],
+   "id": "upwing-genai-tutor-remote",
+   "title": "GenAI & Agentic AI Tutor",
+   "org": "UpWing",
+   "place": "Fully remote",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": false,
+   "experience": "Minimum 2 years relevant industry experience",
+   "qualification": "GenAI, LLMs, prompt engineering, AI agents/automation; teaching/content experience good to have",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 29 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Teacher",
+    "Remote / Online",
+    "GenAI",
+    "Experience required"
+   ],
+   "desc": "Live online and recorded GenAI/Agentic AI tutoring, full-time/part-time.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.linkedin.com/jobs/view/generative-ai-agentic-ai-tutor-at-upwing-4505581154",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Verify employer identity in writing; never pay registration/training fees.",
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "Salary not stated",
+   "districts": [
+    "Remote / Online"
+   ],
+   "id": "wecleanaccounts-ai-trainer-remote",
+   "title": "AI Trainer — Remote (Freshers Welcome)",
+   "org": "WeCleanAccounts",
+   "place": "100% remote — India listing",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": true,
+   "experience": "Entry level / no experience required",
+   "qualification": "Recent graduates/current students; high-school diploma or equivalent; no technical degree or prior AI experience; strong written English",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 26 Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Project",
+    "Remote / Online",
+    "Fresher-friendly"
+   ],
+   "desc": "AI project role: review AI content, evaluate responses and give structured feedback. Verify employer; never pay any fee.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.linkedin.com/jobs/view/ai-trainer-at-wecleanaccounts-4504701155",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check official notice",
+   "lastDate": null,
+   "warning": "Hourly contract project role, not a teaching post. Verify terms before sharing documents; never pay fees.",
+   "regions": [
+    "India",
+    "Remote / Online"
+   ],
+   "remote": true,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 1,
+   "salary": "$40–$120/hr base pay range stated by Alignerr",
+   "districts": [
+    "Remote / Online"
+   ],
+   "id": "alignerr-ai-training-specialist-remote",
+   "title": "AI Training Specialist (Project)",
+   "org": "Alignerr",
+   "place": "Fully remote — hourly contract",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Companies"
+   ],
+   "fresher": true,
+   "experience": "Entry level; 10–40 hrs/week",
+   "qualification": "No prior AI/technical/data experience; clear written English, attention to detail",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Posted Dec 2026 — no deadline stated",
+   "tags": [
+    "AI",
+    "AI Project",
+    "Remote / Online",
+    "Fresher-friendly",
+    "Contract"
+   ],
+   "desc": "AI project tasks: labelling, rating and evaluating AI-generated text/image/audio content.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.linkedin.com/jobs/view/ai-training-specialist-at-alignerr-4503405972",
+     "primary": true
+    }
+   ]
+  },
   {
    "fee": "Application fee not stated — check official notice",
    "lastDate": "2027-01-20",
@@ -5466,9 +6696,19 @@
    "desc": "228 ST (1), 229 SC (1), 230 SC (1). Master’s in Arabic 50%+ and NET (PhD exempt), age 22–50. Apply via Thulasi, keralapsc.gov.in.",
    "links": [
     {
+     "label": "Official notification (Cat. 228 PDF)",
+     "url": "https://www.keralapsc.gov.in/sites/default/files/2026-12/noti-228-26.pdf",
+     "primary": true
+    },
+    {
+     "label": "Official notification (Cat. 229 PDF)",
+     "url": "https://www.keralapsc.gov.in/sites/default/files/2026-12/noti-229-26.pdf",
+     "primary": false
+    },
+    {
      "label": "Official notification (Cat. 230 PDF)",
      "url": "https://www.keralapsc.gov.in/sites/default/files/2026-12/noti-230-26.pdf",
-     "primary": true
+     "primary": false
     }
    ],
    "grad": 0
