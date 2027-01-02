@@ -48,7 +48,7 @@
     });
     document.querySelectorAll("[data-user-bio]").forEach(function (el) {
       el.textContent = isAdmin() ? "Founder of Academia. Building tools for students."
-        : "Learning with Academia — jobs, events, dissertation & CV support.";
+        : "Learning with Academia — jobs, dissertation & CV support.";
     });
     document.querySelectorAll("[data-user-badge]").forEach(function (el) {
       el.style.display = isAdmin() ? "" : "none";
@@ -131,7 +131,7 @@
     if (!user) {
       el.innerHTML =
         '<h2 style="margin:0 0 6px;color:#162A43;font-size:19px">Sign in to Academia</h2>' +
-        '<p style="margin:0 0 14px;color:#5b6b7a;font-size:14px">Your saved jobs &amp; events follow you on any phone.</p>' +
+        '<p style="margin:0 0 14px;color:#5b6b7a;font-size:14px">Your saved jobs follow you on any phone.</p>' +
         '<button id="academiaSignIn" data-academia-signin style="display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid #d7e2e8;border-radius:999px;background:#fff;color:#162A43;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer">' +
         '<span style="font-weight:800;color:#14607A">G</span> Continue with Google</button>' +
         '<p style="margin:12px 0 0;color:#8496a5;font-size:12px">We save your name, email and saved items so Academia can help you. Only Academia can see them.</p>';
@@ -174,7 +174,7 @@
   }
 
 
-  /* ---------- Job/Event submissions: admin approval first ----------
+  /* ---------- Job submissions: admin approval first ----------
      Students submit to pendingPosts (status pending, invisible).
      Only admin can approve/reject. Approved posts merge into Feed.
      Personal "My posts" stay personal (own phone/account only, not
@@ -186,8 +186,8 @@
     var when = f.when || (f.lastDate ? "Last date " + f.lastDate : "");
     return '<div style="padding:12px 0;border-top:1px solid #eef3f6">' +
       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
-      '<span style="background:' + (d.type === "job" ? "#14607A" : "#162A43") + ';color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700">' +
-      (d.type === "job" ? "💼 JOB" : "📅 EVENT") + '</span>' +
+      '<span style="background:#14607A;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700">' +
+      "💼 JOB" + '</span>' +
       '<span style="color:' + chip + ';font-size:12px;font-weight:800;text-transform:uppercase">' + esc(status) + "</span></div>" +
       '<b style="display:block;color:#162A43;font-size:15px;margin:6px 0 2px">' + esc(f.title || "Untitled") + "</b>" +
       '<div style="color:#5b6b7a;font-size:13px">' + esc(f.org || "") + (f.place ? " · " + esc(f.place) : "") +
@@ -209,7 +209,7 @@
         var list = [];
         snap.forEach(function (doc) {
           var d = doc.data() || {};
-          list.push({ id: doc.id, type: d.type, fields: d.fields || {} });
+          if (d.type === "job") list.push({ id: doc.id, type: d.type, fields: d.fields || {} });
         });
         window.__approvedCommunityPosts = list;
         if (typeof window.__mergeApprovedCommunityPosts === "function") {
@@ -226,14 +226,14 @@
     db.collection("pendingPosts").where("uid", "==", user.uid).limit(50).get()
       .then(function (snap) {
         var docs = [];
-        snap.forEach(function (doc) { docs.push(doc); });
+        snap.forEach(function (doc) { if ((doc.data() || {}).type === "job") docs.push(doc); });
         docs.sort(function (a, b) {
           var ta = a.data().createdAt, tb = b.data().createdAt;
           return ((tb && tb.toMillis ? tb.toMillis() : 0) - (ta && ta.toMillis ? ta.toMillis() : 0));
         });
         host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My submissions (' + docs.length + ")</h3>" +
           (docs.length ? docs.map(function (doc) { return postRow(doc, false); }).join("")
-                       : '<p style="color:#5b6b7a;font-size:13px">No job/event submitted yet. Submit one from Feed — admin approves before it shows.</p>');
+                       : '<p style="color:#5b6b7a;font-size:13px">No job submitted yet. Submit one from Feed — admin approves before it shows.</p>');
       })
       .catch(function (err) {
         host.innerHTML = '<h3 style="margin:0 0 4px;color:#162A43">My submissions</h3>' +
@@ -257,7 +257,7 @@
   function markTourDone() { try { localStorage.setItem(tourKey(), "1"); } catch (e) {} }
   var TOUR = [
     { icon: "💼", title: "Find jobs", line: "Kerala teaching, admin & online jobs. Fresher-friendly, with deadline alerts." },
-    { icon: "📅", title: "Join events", line: "Programmes, workshops & scholarships. Tap View to register." },
+    { icon: "🔖", title: "Save & get alerts", line: "Bookmark jobs and set reminders before last dates." },
     { icon: "🎓", title: "CV & dissertation help", line: "ATS CV made for you, dissertation & presentation support on WhatsApp." }
   ];
   function closeTour() {
@@ -322,7 +322,7 @@
       var sug = document.getElementById("academiaSuggestions");
       if (sug && sug.nextSibling) host.insertBefore(el, sug.nextSibling); else host.appendChild(el);
     }
-    el.innerHTML = '<div><b style="color:#162A43">👋 Welcome tour</b><div style="color:#5b6b7a;font-size:13px">Jobs · Events · CV &amp; dissertation help</div></div>' +
+    el.innerHTML = '<div><b style="color:#162A43">👋 Welcome tour</b><div style="color:#5b6b7a;font-size:13px">Jobs · CV &amp; dissertation help</div></div>' +
       '<button type="button" data-tour-replay style="min-height:46px;border:0;border-radius:999px;background:#14607A;color:#fff;padding:11px 18px;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer;white-space:nowrap">See welcome tour</button>';
     el.querySelector("[data-tour-replay]").addEventListener("click", function () { showTour(true); });
   }
@@ -349,7 +349,7 @@
     if (!el) return;
     if (!user) { el.style.display = "none"; return; }
     el.style.display = "";
-    var cats = ["App improvement", "Jobs", "Events", "CV / Dissertation", "Other"];
+    var cats = ["App improvement", "Jobs", "CV / Dissertation", "Other"];
     var stars = "";
     for (var i = 1; i <= 5; i++) {
       stars += '<button type="button" data-suggest-rating="' + i + '" aria-label="' + i + ' stars" ' +
@@ -534,6 +534,7 @@
     var joinedToday = st.filter(function (s) { return tsMs(s.joinedAt) >= today; }).length;
     var joinedWeek = st.filter(function (s) { return tsMs(s.joinedAt) >= week; }).length;
     var activeToday = st.filter(function (s) { return tsMs(s.lastActive) >= today; }).length;
+    posts = posts.filter(function (d) { return (d.data() || {}).type === "job"; }); /* Events removed */
     var pending = posts.filter(function (d) { return (d.data().status || "pending") === "pending"; });
     var approved = posts.filter(function (d) { return d.data().status === "approved"; });
     var rejected = posts.filter(function (d) { return d.data().status === "rejected"; });
@@ -566,7 +567,7 @@
       '<h3 style="margin:22px 0 4px;color:#162A43">⏳ Post requests waiting (' + pending.length + ")</h3>" +
       (dash.errors.posts ? rulesError(dash.errors.posts)
         : pending.length ? pending.map(function (doc) { return postRow(doc, true); }).join("")
-        : '<p style="color:#5b6b7a;font-size:13px">Nothing waiting. New job/event submissions come here for your approval.</p>') +
+        : '<p style="color:#5b6b7a;font-size:13px">Nothing waiting. New job submissions come here for your approval.</p>') +
       '<h3 style="margin:22px 0 8px;color:#162A43">🎓 Students (' + (dash.students ? st.length : "—") + ")</h3>" +
       (dash.errors.students ? rulesError(dash.errors.students)
         : '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">' +
@@ -632,7 +633,7 @@
     submit: function (type, fields) {
       if (!db || !user) return Promise.reject({ code: "auth/not-signed-in" });
       return db.collection("pendingPosts").add({
-        type: type, fields: fields, status: "pending",
+        type: "job", fields: fields, status: "pending",
         uid: user.uid, submitterName: user.displayName || "", submitterEmail: user.email || "",
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       }).then(function (ref) { renderMySubs(); return ref; });

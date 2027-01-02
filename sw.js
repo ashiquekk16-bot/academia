@@ -1,5 +1,5 @@
 /* Academia service worker — offline app shell, always-fresh data */
-const CACHE = "academia-v78";
+const CACHE = "academia-v79";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg", "./auth-config.js", "./auth.js"];
 
 self.addEventListener("install", (event) => {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Jobs/programmes data: network first so daily updates arrive immediately.
+  // Jobs data: network first so daily updates arrive immediately.
   if (url.pathname.includes("/data/") && url.pathname.endsWith(".json")) {
     event.respondWith(
       fetch(request)
