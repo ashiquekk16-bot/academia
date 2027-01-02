@@ -214,9 +214,8 @@
         window.__approvedCommunityPosts = list;
         if (typeof window.__mergeApprovedCommunityPosts === "function") {
           window.__mergeApprovedCommunityPosts();
-          ["renderFeed", "renderJobs", "renderProgrammes", "renderSearch", "renderDataBar"].forEach(function (fn) {
-            if (typeof window[fn] === "function") { try { window[fn](); } catch (e) {} }
-          });
+          if (typeof window.__renderCurrentView === "function") { try { window.__renderCurrentView(); } catch (e) {} }
+          if (typeof window.renderDataBar === "function") { try { window.renderDataBar(); } catch (e) {} }
         }
       }).catch(function () { /* rules not republished yet: approved simply absent */ });
   }

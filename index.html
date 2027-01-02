@@ -1297,6 +1297,18 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;color:#162A43}
 .infeed-ats button:active{transform:scale(.97)}
 /* Contrast fix 2026-12-29: global navy h1/h2/h3 must not sit on dark gradient cards */
 .infeed-ats h3,.cv-prompt h3,.cv-results-head h2,.hero-body h3,.hero-text h2,.sv-caption h3,#academiaGate h1{color:#fff}
+/* ===== Scroll performance (2027-01-01): 249 jobs must scroll like 20.
+   Batched rendering in JS + cheaper paint here. Design unchanged. ===== */
+html{scroll-behavior:auto}
+.poster-card{content-visibility:auto;contain-intrinsic-size:auto 360px;box-shadow:0 10px 26px rgba(2,20,50,.16)}
+.poster-chip,.poster-save{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,22,42,.72)}
+.poster-save.on{background:#9CC63B}
+.tile{content-visibility:auto;contain-intrinsic-size:auto 240px;animation:none;box-shadow:0 4px 14px -6px rgba(16,24,40,.14)}
+.tile-dot{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,14,28,.45)}
+.bottomnav{-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
+.load-more{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0 6px;color:var(--ink2);font-size:13px;font-weight:600}
+.load-more button{min-height:48px;padding:12px 28px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-weight:800;cursor:pointer}
+@media(max-width:374px){.poster-card{contain-intrinsic-size:auto 340px}}
 </style>
 </head>
 <body>
@@ -1948,9 +1960,21 @@ function loadExternalData(manual){
     return false;
   });
 }
+function renderCurrentView(){
+  if(state.view === "home"){ renderFeed(); renderRail(); }
+  else if(state.view === "programmes") renderProgrammes();
+  else if(state.view === "search") renderSearch();
+  else if(state.view === "alerts") renderNotifs();
+  else if(state.view === "profile") renderProfile();
+  else { renderJobs(); renderCVResults(); }
+  renderNav();
+}
+window.__renderCurrentView = renderCurrentView;
 function renderAllData(){
-  renderFeed(); renderRail(); renderSearch(); renderProgrammes();
-  renderJobs(); renderCVResults(); renderProfile(); renderDataBar();
+  /* Only the visible section re-renders; hidden sections render on entry
+     (go()). Rendering all 249 job cards + 270 search tiles off-screen
+     was the main scroll/startup cost. */
+  renderCurrentView(); renderDataBar();
 }
 function dataSourceText(){
   if(DATA.source === "github") return "Auto-updated from data/jobs.json (GitHub)";
@@ -2219,7 +2243,9 @@ function go(view, fromBack){
     if(on) v.setAttribute("data-dir", nextIdx >= prevIdx ? "fwd" : "back");
   });
   renderNav();
-  if(!window.__ilmTabDragging) window.scrollTo({top:0, behavior:"smooth"});
+  if(!window.__ilmTabDragging) window.scrollTo(0,0);
+  if(view === "home"){ renderFeed(); renderRail(); }
+  if(view === "programmes") renderProgrammes();
   if(view === "profile") renderProfile();
   if(view === "jobs") renderJobs();
   if(view === "search"){ renderSearch(); if(!window.__ilmTabDragging){ var si=$("#searchInput"); if(si) setTimeout(function(){ try{si.focus({preventScroll:true});}catch(e){} }, 350); } }
@@ -2298,7 +2324,7 @@ function orgAvatar(o, grad, cls){
   var logo = orgLogoOf(o);
   return '<span class="avatar org-av '+(cls||"")+'" role="img" aria-label="'+esc(name)+' logo" style="background:'+GRADS[(grad||0) % GRADS.length]+'">'+
     '<span class="org-mono" style="background:'+GRADS[(grad||0) % GRADS.length]+'">'+esc(initials(name))+"</span>"+
-    (logo ? '<img src="'+esc(logo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "")+
+    (logo ? '<img src="'+esc(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "")+
     "</span>";
 }
 /* Card photos (Sinan 2026-12-28): real institution photo first
@@ -2388,11 +2414,23 @@ function photoFor(o){
   var alloc=buildPhotoAlloc();
   return alloc[photoKey(o)] || ownPhoto(o) || (ORG_PHOTOS[o.org]||[])[0] || catPhoto(o);
 }
+function shrinkPhoto(src){
+  /* Card is ~360px wide; many pool URLs ask Pexels for 1260-3840px.
+     Cap at 800px so decode + bandwidth stay light while scrolling. */
+  if(!src || src.indexOf("images.pexels.com") === -1) return src;
+  try{
+    var u = new URL(src);
+    u.searchParams.set("w","800");
+    if(u.searchParams.get("dpr") === "2") u.searchParams.set("dpr","1");
+    var h = parseInt(u.searchParams.get("h") || "0", 10);
+    if(h > 1000) u.searchParams.set("h","1000");
+    return u.toString();
+  }catch(e){ return src; }
+}
 function photoImg(o){
-  var src = photoFor(o), fb = catPhoto(o);
-  return '<img class="card-photo" src="'+esc(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"'+
-    (fb && fb !== src ? ' data-fb="'+esc(fb)+'"' : "")+
-    ' onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute(\'data-fb\');}else{this.remove();}"><span class="photo-scrim"></span>';
+  var src = shrinkPhoto(photoFor(o));
+  if(!src) return '<span class="photo-scrim"></span>'; /* gradient card, no broken img */
+  return '<img class="card-photo" src="'+esc(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="photo-scrim"></span>';
 }
 
 
@@ -2707,7 +2745,59 @@ function progDateChip(p){
   if(!p.dateD || p.dateD==="—") return "";
   return '<span class="tile-date">'+esc(p.dateD)+"<small>"+esc(p.dateM||"")+"</small></span>";
 }
+/* ===== Batched list rendering (scroll fix) =====
+   First paint = one batch; more cards append as the student nears the
+   end (IntersectionObserver, Show-more button as fallback). */
+var BATCH_SIZE = {jobs:18, search:30, progs:12};
+var batchState = {jobs:{list:[],shown:0}, search:{list:[],shown:0}, progs:{list:[],shown:0}};
+var batchObservers = {};
+function loadMoreHTML(key){
+  var b = batchState[key], left = b.list.length - b.shown;
+  if(left <= 0) return "";
+  return '<div class="load-more" data-batch-sentinel="'+key+'"><span>Showing '+b.shown+' of '+b.list.length+'</span>'+
+    '<button type="button" data-load-more="'+key+'">Show more ('+left+' left)</button></div>';
+}
+function watchBatch(key, appendFn){
+  if(batchObservers[key]){ batchObservers[key].disconnect(); batchObservers[key] = null; }
+  var el = document.querySelector('[data-batch-sentinel="'+key+'"]');
+  if(!el || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    if(entries.some(function(en){ return en.isIntersecting; })){ io.disconnect(); appendFn(); }
+  }, {rootMargin:"1000px 0px"});
+  batchObservers[key] = io;
+  io.observe(el);
+}
+function appendBatch(key, containerSel, htmlForSlice){
+  var b = batchState[key];
+  if(b.shown >= b.list.length) return;
+  var start = b.shown;
+  b.shown = Math.min(b.list.length, b.shown + BATCH_SIZE[key]);
+  var box = $(containerSel); if(!box) return;
+  var sentinel = box.querySelector('[data-batch-sentinel="'+key+'"]');
+  if(sentinel) sentinel.remove();
+  box.insertAdjacentHTML("beforeend", htmlForSlice(b.list.slice(start, b.shown), start) + loadMoreHTML(key));
+  watchBatch(key, function(){ appendBatch(key, containerSel, htmlForSlice); });
+}
+function syncToggleButtons(attr, id, on){
+  document.querySelectorAll("["+attr+'="'+id+'"]').forEach(function(b){
+    b.classList.toggle("on", !!on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    if(b.classList.contains("poster-remind")) b.innerHTML = icon("bell") + (on ? "Reminder on" : "Remind");
+    else if(b.classList.contains("btn") && /notify/.test(attr)) b.innerHTML = icon("bell") + (on ? "Reminder on" : "Remind me");
+    else if(b.classList.contains("btn")) b.innerHTML = icon("bookmark") + (on ? "Saved" : "Save");
+  });
+}
 var searchCats = ["All","Kerala","Out of State","GCC","NGO","Remote","Arabic & Islamic Studies","Programmes","Jobs","Fresher","Closing soon"];
+function searchTilesHTML(list, start){
+  return list.map(function(t, k){
+    var i = start + k;
+    return '<button class="tile'+(i===0?" wide":"")+'" '+t.action+' aria-label="'+esc(t.kind+": "+t.title)+'">'+
+      '<span class="tile-media" style="background:'+PROG_GRADS[t.grad % PROG_GRADS.length]+';--px:'+t.px+';--py:'+t.py+'">'+photoImg(t)+
+        '<span class="tile-top">'+(t.dateChip||"<span></span>")+'<span class="tile-dot">'+icon(t.icon)+"</span></span>"+
+        '<span class="tile-motif">'+icon(t.icon)+'</span><span class="tile-org">'+orgAvatar(t,t.grad,"sm")+"</span></span>"+
+      '<span class="tile-info"><b>'+esc(t.title)+'</b><span class="tile-meta">'+icon(t.metaIcon)+esc(t.meta)+"</span></span></button>";
+  }).join("");
+}
 function renderSearch(){
   $("#searchChips").innerHTML = searchCats.map(function(c){
     return '<button class="chip'+(state.searchFilter===c?" active":"")+'" data-search-chip="'+esc(c)+'" aria-pressed="'+(state.searchFilter===c)+'">'+esc(c)+"</button>";
@@ -2717,7 +2807,7 @@ function renderSearch(){
   programmes.forEach(function(p){
     var v=progVisual(p);
     tiles.push({id:p.id, title:p.title, org:p.org, logo:p.logo, photo:p.photo, img:p.img, kind:p.kind, arabic:p.arabic, meta:shortPlace(p), metaIcon:"pin", icon:v.icon, grad:v.grad, px:v.px, py:v.py,
-      dateChip:progDateChip(p), cats:p.arabic?["Programmes","Arabic & Islamic Studies"]:["Programmes"], kind:"Programme",
+      dateChip:progDateChip(p), cats:["Programmes","Kerala"].concat(p.arabic?["Arabic & Islamic Studies"]:[]), kind:"Programme",
       search:p.title+" "+p.org+" "+p.place+" "+p.kind, action:'data-open-programme="'+p.id+'"'});
   });
   openJobs().forEach(function(j){
@@ -2740,13 +2830,11 @@ function renderSearch(){
   });
   var countLine=$("#searchCountLine");
   if(countLine) countLine.textContent = programmes.length+" programmes • "+openJobs().length+" jobs • Kerala + Out of State + GCC + NGO + Remote";
-  $("#searchGrid").innerHTML = shown.length ? shown.map(function(t, i){
-    return '<button class="tile'+(i===0?" wide":"")+'" '+t.action+' aria-label="'+esc(t.kind+": "+t.title)+'" style="animation-delay:'+Math.min(i,10)*45+'ms">'+
-      '<span class="tile-media" style="background:'+PROG_GRADS[t.grad % PROG_GRADS.length]+';--px:'+t.px+';--py:'+t.py+'">'+photoImg(t)+
-        '<span class="tile-top">'+(t.dateChip||"<span></span>")+'<span class="tile-dot">'+icon(t.icon)+"</span></span>"+
-        '<span class="tile-motif">'+icon(t.icon)+'</span><span class="tile-org">'+orgAvatar(t,t.grad,"sm")+"</span></span>"+
-      '<span class="tile-info"><b>'+esc(t.title)+'</b><span class="tile-meta">'+icon(t.metaIcon)+esc(t.meta)+"</span></span></button>";
-  }).join("") : '<div class="empty" style="grid-column:1/-1"><b>Nothing matches</b>Try another search or filter.</div>';
+  batchState.search = {list:shown, shown:Math.min(BATCH_SIZE.search, shown.length)};
+  $("#searchGrid").innerHTML = shown.length
+    ? searchTilesHTML(shown.slice(0, batchState.search.shown), 0) + loadMoreHTML("search")
+    : '<div class="empty" style="grid-column:1/-1"><b>Nothing matches</b>Try another search or filter.</div>';
+  watchBatch("search", function(){ appendBatch("search", "#searchGrid", searchTilesHTML); });
 }
 
 /* ================= programmes ================= */
@@ -2758,14 +2846,14 @@ function progCard(p){
   var v = progVisual(p);
   return '<article class="poster-card" data-open-programme="'+p.id+'" style="background:'+PROG_GRADS[v.grad]+'">'+photoImg(p)+
     '<div class="poster-top"><span class="poster-chip">'+esc(p.kind)+'</span>'+
-      '<button class="poster-save'+(saved?" on":"")+'" data-save-prog="'+p.id+'" aria-label="Save '+esc(p.title)+'" title="Save">'+icon("bookmark")+'</button></div>'+
+      '<button class="poster-save'+(saved?" on":"")+'" data-save-prog="'+p.id+'" aria-pressed="'+(!!saved)+'" aria-label="Save '+esc(p.title)+'" title="Save">'+icon("bookmark")+'</button></div>'+
     '<div class="poster-body">'+
       '<div class="poster-org">'+orgAvatar(p,v.grad,"sm")+'<span>'+esc(p.org)+'</span></div>'+
       '<p class="poster-date">'+icon("clock")+esc(p.when)+'</p>'+
       '<h3>'+esc(p.title)+'</h3>'+
       '<p class="poster-place">'+esc(shortPlace(p))+'</p>'+
       '<div class="poster-foot">'+
-        '<button class="poster-remind'+(notified?" on":"")+'" data-notify-prog="'+p.id+'" aria-label="Remind me about '+esc(p.title)+'">'+icon("bell")+(notified?"Reminder on":"Remind")+'</button>'+
+        '<button class="poster-remind'+(notified?" on":"")+'" data-notify-prog="'+p.id+'" aria-pressed="'+(!!notified)+'" aria-label="Remind me about '+esc(p.title)+'">'+icon("bell")+(notified?"Reminder on":"Remind")+'</button>'+
         '<button class="poster-view" data-open-programme="'+p.id+'">View</button>'+
       '</div>'+
     '</div></article>';
@@ -2785,11 +2873,13 @@ function renderProgrammes(){
     return okKind && okDist && okQ;
   });
   var cc=$("#progCountChip"); if(cc) cc.textContent = programmes.length+" events";
+  batchState.progs = {list:shown, shown:Math.min(BATCH_SIZE.progs, shown.length)};
   $("#progList").innerHTML =
     '<p class="updated-chip">Updated '+esc(String(dataDateLabel()).replace(/ilm\./gi,"Academia"))+" · "+shown.length+" shown</p>"+
     (shown.length
-      ? '<div class="cards-grid">'+shown.map(progCard).join("")+"</div>"
+      ? '<div class="cards-grid" id="progGrid">'+shown.slice(0,batchState.progs.shown).map(progCard).join("")+"</div>"+loadMoreHTML("progs")
       : '<div class="empty"><b>No programmes match</b>Try another district or category.</div>');
+  watchBatch("progs", function(){ appendBatch("progs", "#progList", function(list){ return '<div class="cards-grid">'+list.map(progCard).join("")+"</div>"; }); });
 }
 
 /* ================= jobs ================= */
@@ -2852,14 +2942,14 @@ function jobCard(j){
   var dateLine = j.lastDate ? ("Last date "+j.lastDateLabel+" \u00b7 "+deadlineText(j)) : deadlineText(j);
   return '<article class="poster-card" data-open-job="'+j.id+'" style="background:'+PROG_GRADS[j.grad % PROG_GRADS.length]+'">'+photoImg(j)+
     '<div class="poster-top"><span class="poster-chip">'+esc(chip)+'</span>'+
-      '<button class="poster-save'+(saved?" on":"")+'" data-save-job="'+j.id+'" aria-label="Save job" title="Save">'+icon("bookmark")+'</button></div>'+
+      '<button class="poster-save'+(saved?" on":"")+'" data-save-job="'+j.id+'" aria-pressed="'+(!!saved)+'" aria-label="Save job" title="Save">'+icon("bookmark")+'</button></div>'+
     '<div class="poster-body">'+
       '<div class="poster-org">'+orgAvatar(j,j.grad,"sm")+'<span>'+esc(j.org)+'</span></div>'+
       '<p class="poster-date">'+icon("clock")+esc(dateLine)+'</p>'+
       '<h3>'+esc(j.title)+'</h3>'+
       '<p class="poster-place">'+esc(j.place)+'</p>'+
       '<div class="poster-foot">'+
-        '<button class="poster-remind'+(notified?" on":"")+'" data-notify-job="'+j.id+'" aria-label="Remind me about '+esc(j.title)+'">'+icon("bell")+(notified?"Reminder on":"Remind")+'</button>'+
+        '<button class="poster-remind'+(notified?" on":"")+'" data-notify-job="'+j.id+'" aria-pressed="'+(!!notified)+'" aria-label="Remind me about '+esc(j.title)+'">'+icon("bell")+(notified?"Reminder on":"Remind")+'</button>'+
         '<button class="poster-view" data-open-job="'+j.id+'">View</button>'+
       '</div>'+
     '</div></article>';
@@ -2894,6 +2984,14 @@ function renderJobHubs(){
         '<a class="btn primary" href="'+hub.url+'" target="_blank" rel="noopener">Open portal '+icon("external")+"</a></article>";
     }).join("")+"</div>";
 }
+function jobCardsHTML(list, start, total){
+  var cards = list.map(jobCard);
+  var atsPromo = '<section class="infeed-ats" aria-label="ATS-friendly CV service"><p class="eyebrow">ACADEMIA · CAREER DOCUMENTS</p><h3>Want an <em>ATS-friendly CV?</em></h3><p>Made manually for you. Ready to apply.</p><button type="button" data-cv-req>💼 Request my ATS CV</button></section>';
+  var atsTeaser = '<section class="infeed-ats" aria-label="Quick ATS self-check"><p class="eyebrow">✓ QUICK ATS SELF-CHECK</p><h3>Will your CV <em>pass ATS?</em></h3><p>Tick 8 points. See your score in seconds.</p><button type="button" data-ats-scroll>Check my CV</button></section>';
+  if(total > 5 && start <= 5 && start + list.length > 5) cards.splice(5 - start, 0, atsPromo);
+  if(total > 15 && start <= 15 && start + list.length > 15) cards.splice(15 - start + (start <= 5 ? 1 : 0), 0, atsTeaser);
+  return cards.join("");
+}
 function renderJobs(){
   var jc=$("#jobsCountLine"); if(jc) jc.textContent = openJobs().length+" jobs";
   syncJobControls();
@@ -2912,13 +3010,11 @@ function renderJobs(){
   $("#jobSummary").innerHTML = "<b>"+shown.length+" of "+openJobs().length+" open real jobs</b>"+
     (closedCount ? "<span>"+closedCount+" closed (last date passed) hidden</span>" : "")+
     (active.length ? "<span>"+esc(active.join(" • "))+"</span>" : "<span>Sorted by last date, closing soonest first</span>");
-  var cards = shown.map(jobCard);
-  var atsPromo = '<section class="infeed-ats" aria-label="ATS-friendly CV service"><p class="eyebrow">ACADEMIA · CAREER DOCUMENTS</p><h3>Want an <em>ATS-friendly CV?</em></h3><p>Made manually for you. Ready to apply.</p><button type="button" data-cv-req>💼 Request my ATS CV</button></section>';
-  var atsTeaser = '<section class="infeed-ats" aria-label="Quick ATS self-check"><p class="eyebrow">✓ QUICK ATS SELF-CHECK</p><h3>Will your CV <em>pass ATS?</em></h3><p>Tick 8 points. See your score in seconds.</p><button type="button" data-ats-scroll>Check my CV</button></section>';
-  if(cards.length > 5) cards.splice(5,0,atsPromo);
-  if(cards.length > 16) cards.splice(16,0,atsTeaser);
-  $("#jobList").innerHTML = shown.length ? cards.join("")
+  batchState.jobs = {list:shown, shown:Math.min(BATCH_SIZE.jobs, shown.length)};
+  $("#jobList").innerHTML = shown.length
+    ? jobCardsHTML(shown.slice(0, batchState.jobs.shown), 0, shown.length) + loadMoreHTML("jobs")
     : '<div class="empty"><b>No real jobs match these filters</b>Clear a filter or try a wider district, category or qualification. Gulf listings are in the 500+ Job Access portals below.<br><br><button class="btn primary" data-clear-job-filters>Clear all filters</button></div>';
+  watchBatch("jobs", function(){ appendBatch("jobs", "#jobList", function(list, start){ return jobCardsHTML(list, start, batchState.jobs.list.length); }); });
 }
 function clearJobFilters(){
   state.jobQuery = ""; state.jobCategory = "All categories"; state.jobDistrict = "All districts";
@@ -3578,6 +3674,13 @@ document.addEventListener("click", function(e){
   var el;
   function hit(sel){ el = e.target.closest(sel); return !!el; }
 
+  if(hit("[data-load-more]")){
+    var bk = el.getAttribute("data-load-more");
+    if(bk === "jobs") appendBatch("jobs", "#jobList", function(list, start){ return jobCardsHTML(list, start, batchState.jobs.list.length); });
+    else if(bk === "search") appendBatch("search", "#searchGrid", searchTilesHTML);
+    else if(bk === "progs") appendBatch("progs", "#progList", function(list){ return '<div class="cards-grid">'+list.map(progCard).join("")+"</div>"; });
+    return;
+  }
   if(hit("[data-delete-post]")){
     var dpi = parseInt(el.getAttribute("data-delete-post"), 10);
     if(isNaN(dpi) || !userPosts[dpi]) return;
@@ -3590,7 +3693,7 @@ document.addEventListener("click", function(e){
   }
   if(hit("[data-apply-link]")){
     state.applied[el.getAttribute("data-apply-link")] = true;
-    setTimeout(function(){ renderJobs(); if(state.view === "profile") renderProfile(); }, 50);
+    if(state.view === "profile") setTimeout(renderProfile, 50);
     return;
   }
   if(hit("[data-feed-stream]")){ go(el.getAttribute("data-feed-stream")); return; }
@@ -3725,7 +3828,7 @@ document.addEventListener("click", function(e){
       if(item.type === "job") state.savedJobs[item.refId] = !state.savedJobs[item.refId];
       else state.registered[item.refId] = !state.registered[item.refId];
       toast("Saved alerts are in your profile");
-      renderFeed(); renderJobs(); renderProgrammes(); return;
+      renderFeed(); return;
     }
     state.notified[item.refId] = !state.notified[item.refId];
     toast(state.notified[item.refId] ? "Reminder set for this deadline" : "Reminder removed");
@@ -3738,7 +3841,7 @@ document.addEventListener("click", function(e){
     var pr2 = progById(pid);
     toast(state.notified[pid] ? "We'll notify you before the deadline" : "Notifications off for this programme");
     if(state.notified[pid] && pr2) notifications.unshift({icon:"bell", cls:"gold", html:"Reminder set for <b>"+esc(pr2.title)+"</b>.", time:"Just now", unread:true, go:"programmes"});
-    renderProgrammes(); renderFeed(); renderNav(); return;
+    syncToggleButtons("data-notify-prog", pid, state.notified[pid]); renderNav(); return;
   }
   if(hit("[data-share-prog]")){
     var pr3 = progById(el.getAttribute("data-share-prog"));
@@ -3749,7 +3852,9 @@ document.addEventListener("click", function(e){
     var pid2 = el.getAttribute("data-save-prog");
     state.registered[pid2] = !state.registered[pid2];
     toast(state.registered[pid2] ? "Saved to My Programmes" : "Removed from My Programmes");
-    renderProgrammes(); renderFeed(); return;
+    syncToggleButtons("data-save-prog", pid2, state.registered[pid2]);
+    if(state.view === "profile") renderProfile();
+    return;
   }
   if(hit("[data-register-own]")){
     state.registered[el.getAttribute("data-register-own")] = true;
@@ -3761,9 +3866,8 @@ document.addEventListener("click", function(e){
     var jid = el.getAttribute("data-save-job");
     state.savedJobs[jid] = !state.savedJobs[jid];
     toast(state.savedJobs[jid] ? "Job saved — find it in your profile" : "Removed from saved jobs");
-    renderJobs(); renderFeed(); if(state.view==="profile") renderProfile();
-    var openJob = jobById(jid);
-    if($("#modalWrap").classList.contains("on") && openJob) openJobDetail(openJob);
+    syncToggleButtons("data-save-job", jid, state.savedJobs[jid]);
+    if(state.view==="profile") renderProfile();
     return;
   }
   if(hit("[data-notify-job]")){
@@ -3772,8 +3876,7 @@ document.addEventListener("click", function(e){
     var job2 = jobById(jid2);
     toast(state.notified[jid2] ? "Reminder set for this job deadline" : "Reminder removed");
     if(state.notified[jid2] && job2) notifications.unshift({icon:"bell", cls:"gold", html:"Reminder set for <b>"+esc(job2.title)+"</b> — "+esc(job2.lastDateLabel)+".", time:"Just now", unread:true, go:"jobs"});
-    renderJobs(); renderFeed(); renderNav();
-    if($("#modalWrap").classList.contains("on") && job2) openJobDetail(job2);
+    syncToggleButtons("data-notify-job", jid2, state.notified[jid2]); renderNav();
     return;
   }
   if(hit("[data-share-job]")){
@@ -3868,9 +3971,10 @@ document.addEventListener("change", function(e){
     e.target.value = "";
   }
 });
-$("#searchInput").addEventListener("input", renderSearch);
-$("#progSearch").addEventListener("input", renderProgrammes);
-$("#jobSearch").addEventListener("input", function(){ state.jobQuery = this.value; renderJobs(); });
+function debounce(fn, ms){ var t; return function(){ var a = arguments, self = this; clearTimeout(t); t = setTimeout(function(){ fn.apply(self, a); }, ms); }; }
+$("#searchInput").addEventListener("input", debounce(renderSearch, 140));
+$("#progSearch").addEventListener("input", debounce(renderProgrammes, 140));
+$("#jobSearch").addEventListener("input", debounce(function(){ state.jobQuery = this.value; renderJobs(); }, 140));
 $("#jobCategory").addEventListener("change", function(){ state.jobCategory = this.value; renderJobs(); });
 $("#jobDistrict").addEventListener("change", function(){ state.jobDistrict = this.value; renderJobs(); });
 $("#jobQualification").addEventListener("change", function(){ state.jobQualification = this.value; renderJobs(); });
@@ -3889,16 +3993,10 @@ document.addEventListener("keydown", function(e){
 /* ================= init ================= */
 renderNav();
 renderStories();
-renderFeed();
-renderRail();
-renderSearch();
-renderProgrammes();
-renderJobs();
 renderATSCheck();
 renderCVResults();
-renderProfile();
 renderDataBar();
-go("jobs"); /* Feed first on open — Home is one tap in the bottom bar */
+go("jobs"); /* renders Feed Jobs only; other sections render on entry */ /* Feed first on open — Home is one tap in the bottom bar */
 loadExternalData(false);
 
 </script>

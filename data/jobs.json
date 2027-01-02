@@ -1,7 +1,453 @@
 {
- "updated_at": "2027-01-01",
- "source_note": "Academia jobs checked 1 Jan 2027 — Kerala + Out of State + NGO + Remote. Official sites, Naukri, LinkedIn, Apna, Shine, NGO Box, DevNetJobs and school listings checked; expired listings removed. Kerala PSC LDC was reported in secondary sources but was not yet on the official keralapsc.gov.in notifications page this morning (latest official gazette 30 Dec 2026, Cat. 255–302/2026), so it is not listed as open yet.",
+ "updated_at": "2027-01-02",
+ "source_note": "Academia jobs checked 2 Jan 2027 — Kerala + Out of State + NGO + GCC + Remote. Official institution sites, Naukri, LinkedIn and school listings checked; expired listings removed. Kerala PSC LDC Cat. 398/2026 is claimed by secondary sites but was still not on the official keralapsc.gov.in notifications page on 2 Jan morning (latest official gazette 30 Dec 2026, Cat. 255-302/2026), so it is not listed as open yet.",
  "jobs": [
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": "2027-01-11",
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": true,
+   "anyQual": false,
+   "grad": 4,
+   "salary": "Salary not stated",
+   "districts": [
+    "Malappuram"
+   ],
+   "fresher": false,
+   "experience": "Experience not stated — B.Ed + NET/Ph.D. required, not fresher-eligible",
+   "qualification": "PG + B.Ed. + NET/Ph.D. in concerned subject or Education (Arabic, English and other ITEP subjects)",
+   "quals": [
+    "PG",
+    "BEd",
+    "Arabic / Islamic Studies",
+    "English"
+   ],
+   "lastDateLabel": "Last date 11 Jan 2027 (official college notification)",
+   "tags": [
+    "College",
+    "Arabic",
+    "English",
+    "NET/Ph.D. required"
+   ],
+   "desc": "Assistant Professor posts for the Integrated Teacher Education Programme (ITEP), including Arabic and English. Apply through the official college notification link before 11 Jan 2027.",
+   "links": [
+    {
+     "label": "Official notification",
+     "url": "https://www.emeacollege.ac.in/blog/newshome-53/recruitment-notification-for-integrated-teacher-education-programme-itep-622",
+     "primary": true
+    },
+    {
+     "label": "Apply (Google Form)",
+     "url": "https://forms.gle/gqu2fXxyoffyaS7d7"
+    }
+   ],
+   "id": "emea-kondotty-itep-assistant-professor-2027",
+   "title": "Assistant Professors — ITEP (incl. Arabic & English)",
+   "org": "EMEA College of Arts and Science, Kondotty",
+   "place": "Kondotty, Malappuram",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Colleges & Institutions",
+    "Arabic & Islamic Studies"
+   ]
+  },
+  {
+   "fee": "Application fee ₹2,000 by DD (official notice)",
+   "lastDate": "2027-01-28",
+   "warning": "Verify exact qualification/pay in the official notice before paying the fee.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 5,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fresher": false,
+   "experience": "NET/Ph.D. route as per norms — not fresher-eligible without NET/Ph.D.",
+   "qualification": "As per MG University Statutes / UGC / Govt. norms (PG English + NET/Ph.D. route)",
+   "quals": [
+    "PG",
+    "English"
+   ],
+   "lastDateLabel": "Last date 28 Jan 2027 (advertisement 30 Dec 2026)",
+   "tags": [
+    "College",
+    "English",
+    "Aided college"
+   ],
+   "desc": "One Open Merit Assistant Professor (English) post at UC College Aluva. Apply through the college site before 28 Jan 2027.",
+   "links": [
+    {
+     "label": "Official notice",
+     "url": "https://uccollege.edu.in/news/vacancies-for-the-posts-of-assistant-professor-and-office-attendants/",
+     "primary": true
+    }
+   ],
+   "id": "ucc-aluva-assistant-professor-english-2027",
+   "title": "Assistant Professor — English (1 post, Open Merit)",
+   "org": "Union Christian College, Aluva",
+   "place": "Aluva, Ernakulam",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Colleges & Institutions"
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": null,
+   "warning": "Combined listing — confirm exact role, qualification (incl. B.Ed.) and salary with the school. Never pay anyone for a job.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 2,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fresher": true,
+   "experience": "0 years — freshers can apply (stated in listing)",
+   "qualification": "Qualification/B.Ed. not stated in listing — confirm with school",
+   "quals": [
+    "Degree",
+    "English"
+   ],
+   "lastDateLabel": "Posted 1 Jan 2027 for 2027–28 — no deadline stated",
+   "tags": [
+    "Freshers welcome",
+    "School",
+    "2027–28"
+   ],
+   "desc": "Hiring for 2027–28 including PGT English (also Physics, Chemistry, Hindi TGT, Montessori, PT, Computer). Apply through the listing and confirm which post is open.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.jobsshala.com/jobs/physics-teacher-pgt-chemistry-teacher-pgt-english-teacher-pgt-hindi-teacher-tgt-montessori-teacher-pt-teacher-computer-t/ryan-international-school-cochin/ld_48b85e24ab367b3a6dccabf8",
+     "primary": true
+    }
+   ],
+   "id": "ryan-cochin-teachers-2027-28",
+   "title": "Teachers 2027–28 — PGT English & other subjects",
+   "org": "Ryan International School, Cochin",
+   "place": "Kunnukara, Ernakulam",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Schools"
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 3,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fresher": false,
+   "experience": "Minimum 1 year (stated) — not fresher-eligible",
+   "qualification": "Bachelor's degree minimum (stated); B.Ed. not stated — confirm with school",
+   "quals": [
+    "Degree",
+    "English"
+   ],
+   "lastDateLabel": "Posted 30 Dec 2026 — no deadline stated",
+   "tags": [
+    "School",
+    "CBSE",
+    "English"
+   ],
+   "desc": "PGT English post at Najath Public School, Kalamassery. Apply through the listing; confirm B.Ed. requirement and salary with the school.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://schoolnaukri.com/jobs/detail/24268",
+     "primary": true
+    }
+   ],
+   "id": "najath-kalamassery-pgt-english-2027",
+   "title": "PGT English Teacher",
+   "org": "Najath Public School (CBSE)",
+   "place": "South Kalamassery, Kochi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Schools"
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 4,
+   "salary": "Salary not stated",
+   "districts": [
+    "Ernakulam"
+   ],
+   "fresher": false,
+   "experience": "Minimum 1 year (stated) — not fresher-eligible",
+   "qualification": "Bachelor's degree minimum (stated); B.Ed. not stated — confirm with school",
+   "quals": [
+    "Degree",
+    "English"
+   ],
+   "lastDateLabel": "Posted 30 Dec 2026 — no deadline stated",
+   "tags": [
+    "School",
+    "CBSE",
+    "English"
+   ],
+   "desc": "TGT English (Classes 6–10) at Campion School, Edapally. Apply through the listing; confirm B.Ed. requirement and salary with the school.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "http://schoolnaukri.com/jobs/detail/24267",
+     "primary": true
+    }
+   ],
+   "id": "campion-edapally-tgt-english-2027",
+   "title": "TGT English Teacher (Classes 6–10)",
+   "org": "Campion School (CBSE), Edapally",
+   "place": "Edapally, Kochi",
+   "fields": [
+    "Teaching"
+   ],
+   "categories": [
+    "Teaching",
+    "Schools"
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": "2027-01-11",
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": false,
+   "grad": 0,
+   "salary": "₹34,180/month consolidated (stated)",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "fresher": false,
+   "experience": "Minimum 2 years (incl. 1 year Govt./institution) — not fresher-eligible",
+   "qualification": "Regular-mode PG in Management/Administration/Commerce, first class in any one programme; age ≤36 as on 1 Jan 2027",
+   "quals": [
+    "PG"
+   ],
+   "lastDateLabel": "Last date 11 Jan 2027, 5:00 PM (Notification NISH/154/HR/2026)",
+   "tags": [
+    "Administration",
+    "Leave vacancy",
+    "Experienced"
+   ],
+   "desc": "90-day leave-vacancy Assistant post at NISH, Akkulam. Email bio-data with photo as directed in the official notification before 11 Jan 2027, 5 PM.",
+   "links": [
+    {
+     "label": "Official notification",
+     "url": "https://www.nish.ac.in/others/career/1240-assistant-leave-vacancy-2027",
+     "primary": true
+    }
+   ],
+   "id": "nish-thiruvananthapuram-assistant-2027",
+   "title": "Assistant (90-day leave vacancy)",
+   "org": "National Institute of Speech and Hearing (NISH)",
+   "place": "Akkulam, Thiruvananthapuram",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ]
+  },
+  {
+   "fee": "Application fee ₹500 General / ₹250 SC-ST (notice)",
+   "lastDate": "2027-01-16",
+   "warning": "Fresher-eligible only with KGTE typewriting + shorthand certificates. Apply only via the official form/fee route (www.simet.in).",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 1,
+   "salary": "₹24,590/month consolidated (stated) — 1 post, 1-year contract",
+   "districts": [
+    "Kollam"
+   ],
+   "fresher": false,
+   "experience": "No experience required — KGTE certificates required",
+   "qualification": "Any degree + KGTE Lower English & Malayalam typewriting with computer word processing + KGTE Lower English & Malayalam shorthand (or equivalent); age ≤40; Kollam-district preference",
+   "quals": [
+    "Degree"
+   ],
+   "lastDateLabel": "Application must reach SI-MET by 16 Jan 2027, 5:00 PM (notice 1 Jan 2027)",
+   "tags": [
+    "Government",
+    "KGTE required",
+    "Contract"
+   ],
+   "desc": "Confidential Assistant to the Principal at SIMET Chavara, Kollam, 1-year contract. Offline application to the Director, SI-MET, Thiruvananthapuram by 16 Jan 2027; read the official notice first.",
+   "links": [
+    {
+     "label": "View notice",
+     "url": "https://sarkaripoint.com/si-met-confidential-assistant-to-principal-recruitment-2027",
+     "primary": true
+    }
+   ],
+   "id": "simet-confidential-assistant-kollam-2027",
+   "title": "Confidential Assistant to Principal — SI-MET Chavara",
+   "org": "State Institute of Medical Education and Technology (SI-MET)",
+   "place": "Chavara, Kollam",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Colleges & Institutions"
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": null,
+   "warning": "",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 2,
+   "salary": "Salary not stated",
+   "districts": [
+    "Kozhikode"
+   ],
+   "fresher": true,
+   "experience": "0 years — freshers can apply (stated)",
+   "qualification": "Qualification not stated in listing — confirm with employer",
+   "quals": [
+    "Plus Two",
+    "Degree"
+   ],
+   "lastDateLabel": "Posted 30 Dec 2026 — no deadline stated",
+   "tags": [
+    "Freshers welcome",
+    "Front office",
+    "Receptionist"
+   ],
+   "desc": "Full-time front office / receptionist post at Santhigiri hospital, East Nadakkav, Kozhikode. Apply through the listing; never pay a fee.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://hr.jobsshala.com/jobs/front-office-staff-receptionist/santhigiri-kozhikode-santhigiri-ayurveda-siddha-hospital/ld_b8cb99cc01d8184f31d10081",
+     "primary": true
+    }
+   ],
+   "id": "santhigiri-kozhikode-front-office-2027",
+   "title": "Front Office Staff / Receptionist",
+   "org": "Santhigiri Ayurveda & Siddha Hospital, Kozhikode",
+   "place": "East Nadakkav, Kozhikode",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Companies"
+   ]
+  },
+  {
+   "fee": "Application fee not stated — check listing",
+   "lastDate": null,
+   "warning": "Listing salary figures conflict, so no salary is shown — confirm pay and hours with the employer. Never pay anyone for a job.",
+   "regions": [
+    "Kerala",
+    "India"
+   ],
+   "remote": false,
+   "arabic": false,
+   "anyQual": true,
+   "grad": 3,
+   "salary": "Salary not stated",
+   "districts": [
+    "Thiruvananthapuram"
+   ],
+   "fresher": true,
+   "experience": "Fresher (stated); 10 hrs/day, 1 weekly off",
+   "qualification": "10th pass (stated); male candidates only",
+   "quals": [
+    "Plus Two"
+   ],
+   "lastDateLabel": "Posted 31 Dec 2026 — no deadline stated",
+   "tags": [
+    "Freshers welcome",
+    "Front office",
+    "Hotel"
+   ],
+   "desc": "Front office executive role (reception, admin/attendance, email/back-office) at Treebo West Fort Divine, Thiruvananthapuram. Apply through the listing.",
+   "links": [
+    {
+     "label": "Apply / View listing",
+     "url": "https://www.workindia.in/jobs/front_office_executive-eanchakkal-trivandrum-12348841/",
+     "primary": true
+    }
+   ],
+   "id": "treebo-west-fort-front-office-2027",
+   "title": "Front Office Executive (Male candidates)",
+   "org": "Treebo West Fort Divine",
+   "place": "Eanchakkal, Thiruvananthapuram",
+   "fields": [
+    "Administration"
+   ],
+   "categories": [
+    "Administration",
+    "Companies"
+   ]
+  },
   {
    "fee": "Application fee not stated — check listing",
    "lastDate": null,
@@ -6341,106 +6787,6 @@
     {
      "label": "Apply on Naukri",
      "url": "https://www.naukri.com/job-listings-Walk-in-Admission-Counsellor-Chennai-DOT-School-Of-Design-0-0-to-4-0-years-231226022537",
-     "primary": true
-    }
-   ]
-  },
-  {
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": "2027-01-01",
-   "warning": "Eligibility text in listing is unclear — confirm qualification/experience before applying.",
-   "regions": [
-    "India",
-    "Out of State"
-   ],
-   "remote": false,
-   "arabic": false,
-   "anyQual": true,
-   "grad": 0,
-   "salary": "₹15,000–₹20,000/month (stated)",
-   "districts": [
-    "Out of State"
-   ],
-   "id": "shiksha-niketan-admin-exec-bengaluru",
-   "title": "Admin Executive (Female candidates)",
-   "org": "Shiksha Niketan School",
-   "place": "Nandini Layout, Bengaluru, Karnataka",
-   "fields": [
-    "Administration"
-   ],
-   "categories": [
-    "Administration",
-    "Schools",
-    "Out of State"
-   ],
-   "fresher": true,
-   "experience": "Experience not clearly stated — confirm on Apna",
-   "qualification": "Female candidates only, as stated in listing",
-   "quals": [
-    "Degree"
-   ],
-   "lastDateLabel": "Apply by 1 Jan 2027",
-   "tags": [
-    "Out of State",
-    "Urgent",
-    "Female only"
-   ],
-   "desc": "School admin executive role in Nandini Layout, Bengaluru. Apply on Apna before 1 Jan 2027.",
-   "links": [
-    {
-     "label": "Apply on Apna",
-     "url": "https://apna.co/job/bengaluru-bangalore/admin-executive-609888214",
-     "primary": true
-    }
-   ]
-  },
-  {
-   "fee": "Application fee not stated — check official notice",
-   "lastDate": "2027-01-01",
-   "warning": "Verify walk-in is still running on Apna before travelling.",
-   "regions": [
-    "India",
-    "Out of State"
-   ],
-   "remote": false,
-   "arabic": false,
-   "anyQual": true,
-   "grad": 1,
-   "salary": "₹12,000–₹30,000/month (stated)",
-   "districts": [
-    "Out of State"
-   ],
-   "id": "hyder-garden-teachers-front-office-chennai",
-   "title": "Teachers + Front Office Executive",
-   "org": "Hyder Garden Matriculation School (Wadi E Hikmath Educational Trust)",
-   "place": "Jamalia, Chennai, Tamil Nadu",
-   "fields": [
-    "Teaching",
-    "Administration"
-   ],
-   "categories": [
-    "Teaching",
-    "Administration",
-    "Schools",
-    "Out of State"
-   ],
-   "fresher": false,
-   "experience": "Not stated in listing — confirm at walk-in",
-   "qualification": "Not stated in listing — carry certificates",
-   "quals": [
-    "Degree"
-   ],
-   "lastDateLabel": "Walk-in to 1 Jan 2027",
-   "tags": [
-    "Out of State",
-    "Urgent",
-    "Walk-in"
-   ],
-   "desc": "Teaching and front-office roles at an Islamic trust school in Chennai. Walk-in to 1 Jan 2027; check Apna listing first.",
-   "links": [
-    {
-     "label": "Listing on Apna",
-     "url": "https://apna.co/job/chennai/teachers-and-front-office-executive-390692595",
      "primary": true
     }
    ]
